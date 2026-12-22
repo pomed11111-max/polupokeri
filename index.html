@@ -3,39 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ФИШКИ КЛУБА — Трекер дружеских покерных игр</title>
+<title>Гаражный Покер — Трекер дружеских игр</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: {
-          sans: ['Manrope', 'system-ui', 'sans-serif'],
-          mono: ['JetBrains Mono', 'monospace'],
-        },
-        colors: {
-          club: {
-            bg: '#08110e',
-            panel: '#0e1b17',
-            card: 'rgba(17, 33, 28, 0.72)',
-            gold: '#e8b95b',
-            emerald: '#22c58b',
-            coral: '#f06a6a',
+  try {
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            garage: {
+              bg: '#090f0d',
+              panel: '#101a16',
+              card: 'rgba(16, 26, 22, 0.80)',
+              brass: '#e2b153',
+              emerald: '#22c58b',
+              coral: '#f06a6a',
+            }
           }
         }
       }
-    }
-  }
+    };
+  } catch (e) {}
 </script>
 <style>
   :root {
-    --bg: #08110e;
-    --felt-1: #0b1914;
-    --felt-2: #07100d;
-    --gold: #e8b95b;
+    --bg: #090f0d;
+    --felt-1: #0c1713;
+    --felt-2: #070c0a;
+    --brass: #e2b153;
     --emerald: #22c58b;
     --coral: #f06a6a;
   }
@@ -51,20 +53,20 @@
     min-height: 100%;
     background-color: var(--bg);
     color: #ecf3f0;
-    font-family: 'Manrope', system-ui, sans-serif;
+    font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
   }
 
-  /* Emerald-graphite felt background with subtle suit watermark */
+  /* Deep asphalt + emerald felt + warm brass glow */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
     background:
-      radial-gradient(circle at 18% 12%, rgba(34, 197, 139, 0.14), transparent 42%),
-      radial-gradient(circle at 82% 8%, rgba(232, 185, 91, 0.10), transparent 36%),
-      radial-gradient(circle at 50% 90%, rgba(16, 110, 82, 0.18), transparent 48%),
+      radial-gradient(circle at 16% 10%, rgba(34, 197, 139, 0.13), transparent 42%),
+      radial-gradient(circle at 86% 6%, rgba(226, 177, 83, 0.11), transparent 36%),
+      radial-gradient(circle at 50% 94%, rgba(16, 100, 76, 0.18), transparent 48%),
       linear-gradient(160deg, var(--felt-1) 0%, var(--felt-2) 100%);
   }
 
@@ -73,22 +75,22 @@
     position: fixed;
     inset: 0;
     z-index: -1;
-    opacity: 0.045;
+    opacity: 0.04;
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23d7ede4' font-family='serif' font-size='22' text-anchor='middle'%3E%3Ctext x='24' y='34'%3E%E2%99%A0%3C/text%3E%3Ctext x='86' y='34'%3E%E2%99%A5%3C/text%3E%3Ctext x='24' y='96'%3E%E2%99%A6%3C/text%3E%3Ctext x='86' y='96'%3E%E2%99%A3%3C/text%3E%3C/g%3E%3C/svg%3E");
     background-size: 120px 120px;
   }
 
   .glass {
-    background: rgba(14, 27, 23, 0.76);
+    background: rgba(14, 24, 20, 0.80);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.36);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
   }
 
   .glass-soft {
-    background: rgba(18, 34, 29, 0.56);
+    background: rgba(18, 30, 25, 0.62);
     border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
@@ -96,10 +98,9 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Custom scrollbars */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
     background: rgba(255, 255, 255, 0.03);
@@ -115,20 +116,20 @@
   /* Rarity styles */
   .rarity-common {
     border-color: rgba(148, 163, 184, 0.25);
-    background: linear-gradient(145deg, rgba(30, 41, 59, 0.45), rgba(14, 27, 23, 0.8));
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.45), rgba(14, 24, 20, 0.85));
   }
   .rarity-rare {
     border-color: rgba(45, 212, 191, 0.38);
-    background: linear-gradient(145deg, rgba(13, 148, 136, 0.2), rgba(14, 27, 23, 0.85));
+    background: linear-gradient(145deg, rgba(13, 148, 136, 0.20), rgba(14, 24, 20, 0.88));
   }
   .rarity-epic {
     border-color: rgba(192, 132, 252, 0.42);
-    background: linear-gradient(145deg, rgba(126, 34, 206, 0.22), rgba(14, 27, 23, 0.88));
+    background: linear-gradient(145deg, rgba(126, 34, 206, 0.22), rgba(14, 24, 20, 0.90));
   }
   .rarity-legendary {
-    border-color: rgba(232, 185, 91, 0.55);
-    background: linear-gradient(145deg, rgba(180, 125, 24, 0.25), rgba(14, 27, 23, 0.9));
-    box-shadow: 0 0 24px rgba(232, 185, 91, 0.14);
+    border-color: rgba(226, 177, 83, 0.55);
+    background: linear-gradient(145deg, rgba(180, 125, 24, 0.26), rgba(14, 24, 20, 0.92));
+    box-shadow: 0 0 24px rgba(226, 177, 83, 0.14);
   }
 
   .locked-badge {
@@ -136,78 +137,164 @@
     opacity: 0.62;
   }
 
-  /* Animations */
   @keyframes toastIn {
-    0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+    0% { opacity: 0; transform: translateY(16px) scale(0.96); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
   .toast-enter {
-    animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  /* Chip icon inline SVG sizing */
-  .chip-icon {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.14em;
-    flex-shrink: 0;
-  }
-
-  /* Date input dark calendar icon */
   input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(0.85);
     cursor: pointer;
   }
 
-  /* Podium glow */
   .podium-1 {
-    background: linear-gradient(180deg, rgba(232, 185, 91, 0.22) 0%, rgba(14, 27, 23, 0.88) 100%);
-    border-color: rgba(232, 185, 91, 0.55);
-    box-shadow: 0 0 32px rgba(232, 185, 91, 0.16);
+    background: linear-gradient(180deg, rgba(226, 177, 83, 0.22) 0%, rgba(14, 24, 20, 0.90) 100%);
+    border-color: rgba(226, 177, 83, 0.55);
+    box-shadow: 0 0 32px rgba(226, 177, 83, 0.16);
   }
   .podium-2 {
-    background: linear-gradient(180deg, rgba(203, 213, 225, 0.16) 0%, rgba(14, 27, 23, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(203, 213, 225, 0.16) 0%, rgba(14, 24, 20, 0.86) 100%);
     border-color: rgba(203, 213, 225, 0.35);
   }
   .podium-3 {
-    background: linear-gradient(180deg, rgba(217, 119, 6, 0.18) 0%, rgba(14, 27, 23, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(217, 119, 6, 0.18) 0%, rgba(14, 24, 20, 0.86) 100%);
     border-color: rgba(217, 119, 6, 0.35);
+  }
+
+  .dropzone-active {
+    border-color: #22c58b !important;
+    background: rgba(34, 197, 139, 0.10) !important;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 </style>
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
 
-<!-- SVG Definitions for chip icon -->
-<svg class="hidden" aria-hidden="true">
-  <defs>
-    <symbol id="icon-chip" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/>
-      <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2"/>
-      <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- Connection / Loading Overlay -->
+<!-- Loading Indicator -->
 <div id="loadingBanner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 hidden">
   <div class="glass px-4 py-2 rounded-full flex items-center gap-2.5 text-xs font-semibold text-emerald-200 border border-emerald-500/30">
     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span id="loadingText">Синхронизация с клубом...</span>
+    <span id="loadingText">Загрузка...</span>
   </div>
 </div>
 
-<!-- Toast Container -->
+<!-- Toast Notifications -->
 <div id="toastContainer" class="fixed bottom-24 sm:bottom-6 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2.5 sm:max-w-sm pointer-events-none"></div>
 
-<!-- Confirm Modal -->
-<div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-  <div class="glass rounded-2xl p-6 w-full max-w-sm border border-white/10">
+<!-- Confirm Modal (No window.confirm / window.alert) -->
+<div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+  <div class="glass rounded-2xl p-6 w-full max-w-sm border border-white/10 max-h-[90vh] overflow-y-auto">
     <h3 id="confirmTitle" class="text-lg font-extrabold text-white mb-2">Подтверждение</h3>
     <p id="confirmMessage" class="text-sm text-slate-300 mb-6 leading-relaxed">Вы уверены?</p>
     <div class="flex gap-2.5 justify-end">
-      <button id="confirmCancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 transition">Отмена</button>
-      <button id="confirmOk" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-500/90 hover:bg-rose-500 text-white transition">Подтвердить</button>
+      <button id="confirmCancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 transition">Отмена</button>
+      <button id="confirmOk" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-500/90 hover:bg-rose-500 text-white transition">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Data & Settings Modal -->
+<div id="dataModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+  <div class="glass rounded-3xl p-5 sm:p-6 w-full max-w-lg border border-white/10 max-h-[90vh] overflow-y-auto space-y-5">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <h3 class="text-lg font-extrabold text-white">Данные и настройки</h3>
+        <p class="text-xs text-slate-400">Экспорт, импорт, демо-данные и облако</p>
+      </div>
+      <button id="closeDataModalBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">✕</button>
+    </div>
+
+    <!-- Current storage status -->
+    <div id="dataStorageStatusCard" class="glass-soft rounded-2xl p-3.5 flex items-start gap-3">
+      <span id="dataStorageDot" class="w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-amber-400"></span>
+      <div class="min-w-0">
+        <div id="dataStorageTitle" class="text-sm font-bold text-white">Режим: Локально</div>
+        <p id="dataStorageDesc" class="text-xs text-slate-400 mt-0.5 leading-relaxed">Данные сохраняются в вашем браузере (LocalStorage). Используйте экспорт JSON для резервной копии или переноса на другое устройство.</p>
+      </div>
+    </div>
+
+    <!-- Export / Import JSON -->
+    <div class="space-y-2.5">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Резервная копия (JSON)</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 transition">
+          ⬇ Экспорт всех данных
+        </button>
+        <label class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-center cursor-pointer transition">
+          ⬆ Импорт из JSON
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Demo Data Controls -->
+    <div class="space-y-2.5 pt-2 border-t border-white/10">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Демо-данные</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="modalLoadDemoBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 transition">
+          ✨ Загрузить демо-данные
+        </button>
+        <button id="modalClearDemoBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 transition">
+          🧹 Удалить демо-данные
+        </button>
+      </div>
+    </div>
+
+    <!-- Optional Manual Firebase Config -->
+    <div class="space-y-2.5 pt-2 border-t border-white/10">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Своя конфигурация Firebase (необязательно)</div>
+      </div>
+      <p class="text-[11px] text-slate-400 leading-relaxed">Если вы разместили файл на GitHub Pages и хотите синхронизацию между устройствами, вставьте JSON-объект `firebaseConfig` из консоли Firebase.</p>
+      <textarea
+        id="manualFirebaseConfigInput"
+        rows="4"
+        placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'
+        class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs font-mono text-slate-200 placeholder-slate-600"
+      ></textarea>
+      <div class="flex flex-wrap gap-2">
+        <button id="connectFirebaseBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+          Подключить
+        </button>
+        <button id="resetToLocalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+          Сбросить в локальный режим
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Modal for Photos -->
+<div id="lightboxModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
+  <button id="lbCloseBtn" type="button" aria-label="Закрыть" class="absolute top-3 right-3 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition z-10">✕</button>
+  <button id="lbPrevBtn" type="button" aria-label="Назад" class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition z-10">‹</button>
+  <button id="lbNextBtn" type="button" aria-label="Вперёд" class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition z-10">›</button>
+
+  <div class="w-full max-w-4xl max-h-[92vh] flex flex-col items-center gap-3 overflow-y-auto">
+    <img id="lbImage" src="" alt="" class="max-h-[68vh] w-auto max-w-full rounded-2xl object-contain border border-white/10 shadow-2xl bg-black/40" />
+    <div class="glass w-full max-w-2xl rounded-2xl p-4 border border-white/10">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lbAuthorAvatar" class="w-7 h-7 rounded-full flex items-center justify-center text-sm shrink-0">♠</span>
+          <div class="min-w-0">
+            <div id="lbAuthorName" class="text-sm font-bold text-white truncate"></div>
+            <div id="lbMeta" class="text-[11px] text-slate-400"></div>
+          </div>
+        </div>
+        <span id="lbTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25"></span>
+      </div>
+      <p id="lbCaption" class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words"></p>
+      <div id="lbReactions" class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-white/10"></div>
     </div>
   </div>
 </div>
@@ -218,12 +305,19 @@
     <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
 
+    <div class="flex justify-center mb-4">
+      <button type="button" class="open-data-modal-btn inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition storage-badge-pill">
+        <span class="storage-badge-dot w-2 h-2 rounded-full"></span>
+        <span class="storage-badge-text">Локально</span>
+      </button>
+    </div>
+
     <div class="text-center mb-7">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-[11px] font-bold tracking-wider uppercase text-emerald-300 mb-4">
-        <svg class="chip-icon text-club-gold"><use href="#icon-chip"></use></svg>
-        Условные фишки • Клуб друзей
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-[11px] font-bold tracking-wider uppercase text-emerald-300 mb-3">
+        <span>♠</span>
+        <span>Условные фишки (₽) • Дружеский клуб</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">ФИШКИ КЛУБА</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Гаражный Покер</h1>
       <p class="text-sm text-slate-300/80 mt-2">Просто введите свой логин — без пароля и регистрации</p>
     </div>
 
@@ -242,10 +336,9 @@
       <p id="loginError" class="text-xs text-rose-400 hidden ml-1 font-medium"></p>
       <button
         type="submit"
-        id="loginSubmitBtn"
         class="w-full py-3.5 rounded-2xl font-extrabold text-sm tracking-wide bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition transform active:scale-[0.98]"
       >
-        Войти в клуб
+        Войти в Гаражный Покер
       </button>
     </form>
 
@@ -255,64 +348,72 @@
       <div id="quickLoginChips" class="flex flex-wrap gap-2"></div>
     </div>
 
-    <div class="mt-5 text-center">
-      <button id="loginDemoBtn" class="hidden text-xs font-semibold text-club-gold/90 hover:text-club-gold underline underline-offset-4 transition">
-        Загрузить демо-игроков для теста
+    <div class="mt-5 flex flex-col items-center gap-2">
+      <button id="loginDemoBtn" type="button" class="text-xs font-semibold text-garage-brass hover:text-amber-300 underline underline-offset-4 transition">
+        Загрузить демо-данные (5 игроков, партии и фото)
+      </button>
+      <button type="button" class="open-data-modal-btn text-[11px] text-slate-400 hover:text-slate-200 transition">
+        ⚙ Данные и настройки
       </button>
     </div>
   </div>
 </div>
 
 <!-- Main App Shell -->
-<div id="appShell" class="hidden min-h-screen pb-24 sm:pb-10">
+<div id="appShell" class="hidden min-h-screen flex flex-col pb-24 md:pb-8">
   <!-- Header -->
   <header class="sticky top-0 z-30 glass border-b border-white/10 border-t-0 border-x-0 rounded-none">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-400/20 border border-club-gold/30 flex items-center justify-center text-club-gold shrink-0">
-          <svg class="w-5 h-5"><use href="#icon-chip"></use></svg>
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-400/20 border border-garage-brass/35 flex items-center justify-center text-garage-brass shrink-0 text-lg font-bold">
+          ♠
         </div>
         <div class="min-w-0">
-          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight truncate">ФИШКИ КЛУБА</div>
-          <div class="text-[10px] sm:text-[11px] text-emerald-300/75 font-medium truncate">Условные фишки • Клуб друзей</div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight truncate">Гаражный Покер</div>
+          <div class="text-[10px] sm:text-[11px] text-emerald-300/75 font-medium truncate">условные фишки (₽)</div>
         </div>
       </div>
 
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-1 bg-black/25 p-1 rounded-xl border border-white/5">
-        <button data-tab="cabinet" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-bold transition">Кабинет</button>
-        <button data-tab="rating" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-bold transition">Рейтинг</button>
-        <button data-tab="achievements" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-bold transition">Ачивки</button>
+        <button data-tab="cabinet" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Кабинет</button>
+        <button data-tab="rating" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Рейтинг</button>
+        <button data-tab="photos" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap inline-flex items-center gap-1.5">
+          <span>Лента фото</span>
+          <span id="navPhotoCountDesktop" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-white/10 text-slate-200">0</span>
+        </button>
+        <button data-tab="achievements" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Ачивки</button>
       </nav>
 
-      <!-- Current User Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="headerProfileBtn" class="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
-          <span id="headerAvatar" class="w-7 h-7 rounded-full flex items-center justify-center text-sm bg-emerald-500/20">♠</span>
-          <span id="headerUserName" class="text-xs font-bold text-white max-w-[100px] truncate">Игрок</span>
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" class="open-data-modal-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition storage-badge-pill" title="Режим хранения и настройки">
+          <span class="storage-badge-dot w-2 h-2 rounded-full"></span>
+          <span class="storage-badge-text hidden sm:inline">Локально</span>
         </button>
-        <button id="logoutBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
-          Сменить игрока
+        <button type="button" class="open-data-modal-btn w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm flex items-center justify-center transition" title="Данные и настройки">
+          ⚙
+        </button>
+        <button id="headerProfileBtn" type="button" class="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
+          <span id="headerAvatar" class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-emerald-500/20">♠</span>
+          <span id="headerUserName" class="text-xs font-bold text-white max-w-[96px] truncate">Игрок</span>
+        </button>
+        <button id="logoutBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition whitespace-nowrap">
+          Выйти
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 pt-5 sm:pt-7 space-y-6">
-    <!-- Connection Error Notice -->
-    <div id="errorNotice" class="hidden glass rounded-2xl p-4 border border-rose-500/40 bg-rose-950/30 flex items-center justify-between gap-3">
-      <div class="text-sm text-rose-200 font-medium" id="errorNoticeText">Ошибка подключения к облаку.</div>
-      <button id="retrySyncBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 shrink-0">Повторить</button>
-    </div>
-
-    <!-- Demo Data Banner (shown when demo records exist) -->
+  <main class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-5 sm:pt-7 space-y-6 flex-1">
+    <!-- Demo Banner -->
     <div id="demoBanner" class="hidden glass-soft rounded-2xl px-4 py-2.5 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="text-amber-200/90 font-medium flex items-center gap-2">
         <span>✨</span>
-        <span>В таблице сейчас загружены демонстрационные игроки и партии.</span>
+        <span>В «Гаражном Покере» загружены демо-данные (игроки, партии и SVG-фото).</span>
       </div>
-      <button id="clearDemoBtn" class="px-3 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-bold transition">
+      <button id="clearDemoBtn" type="button" class="px-3 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-bold transition">
         Удалить демо-данные
       </button>
     </div>
@@ -323,21 +424,18 @@
       <div class="glass rounded-3xl p-5 sm:p-7 border border-white/10">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Записать игру</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Укажите, сколько фишек завели за стол и сколько вывели в конце</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Записать партию</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Условные фишки (₽) — дата автоматически сегодняшняя</p>
           </div>
-          <div id="liveCalcBadge" class="px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-right min-w-[140px]">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Итог партии</div>
-            <div id="liveCalcValue" class="text-lg font-extrabold font-mono tabular-nums text-slate-200 flex items-center justify-end gap-1.5">
-              <span>0 фиш.</span>
-              <svg class="chip-icon text-slate-400"><use href="#icon-chip"></use></svg>
-            </div>
+          <div class="px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-right min-w-[140px]">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Результат партии</div>
+            <div id="liveCalcValue" class="text-lg font-extrabold font-mono tabular-nums text-slate-200">0 ₽</div>
           </div>
         </div>
 
         <form id="sessionForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
           <div class="sm:col-span-3">
-            <label for="gameDate" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Дата игры</label>
+            <label for="gameDate" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Дата</label>
             <input
               id="gameDate"
               type="date"
@@ -346,26 +444,22 @@
             />
           </div>
           <div class="sm:col-span-3">
-            <label for="buyInInput" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Завёл (фиш.)</label>
+            <label for="buyInInput" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Завёл (₽)</label>
             <input
               id="buyInInput"
-              type="number"
-              min="0"
-              step="1"
-              inputmode="numeric"
+              type="text"
+              inputmode="decimal"
               placeholder="1000"
               required
               class="w-full px-3.5 py-3 rounded-2xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-white font-mono text-base font-bold tabular-nums"
             />
           </div>
           <div class="sm:col-span-3">
-            <label for="cashOutInput" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Вывел (фиш.)</label>
+            <label for="cashOutInput" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Вывел (₽)</label>
             <input
               id="cashOutInput"
-              type="number"
-              min="0"
-              step="1"
-              inputmode="numeric"
+              type="text"
+              inputmode="decimal"
               placeholder="1500"
               required
               class="w-full px-3.5 py-3 rounded-2xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-white font-mono text-base font-bold tabular-nums"
@@ -381,46 +475,53 @@
             </button>
           </div>
         </form>
+        <p id="sessionFormError" class="hidden text-xs text-rose-400 mt-2 ml-1 font-medium"></p>
       </div>
 
-      <!-- Compact Stats Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         <div class="glass rounded-2xl p-4">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Общий баланс</div>
-          <div id="statBalance" class="mt-1.5 text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-white flex items-center gap-1.5">0</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Итоговый баланс</div>
+          <div id="statBalance" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white">0 ₽</div>
         </div>
         <div class="glass rounded-2xl p-4">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Место в клубе</div>
-          <div id="statRank" class="mt-1.5 text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-club-gold">—</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Всего игр</div>
+          <div id="statGames" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white">0</div>
         </div>
         <div class="glass rounded-2xl p-4">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Сыграно игр</div>
-          <div id="statGames" class="mt-1.5 text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-white">0</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Винрейт</div>
+          <div id="statWinrate" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-emerald-300">0%</div>
         </div>
         <div class="glass rounded-2xl p-4">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Винрейт</div>
-          <div id="statWinrate" class="mt-1.5 text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-emerald-300">0%</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Лучшая сессия</div>
+          <div id="statBestGame" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-garage-brass">0 ₽</div>
         </div>
-        <div class="glass rounded-2xl p-4 col-span-2 lg:col-span-1">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Лучшая игра</div>
-          <div id="statBestGame" class="mt-1.5 text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-white">0</div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Серия побед</div>
+          <div id="statStreak" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white">0</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ачивки</div>
+          <div id="statAchCount" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-garage-brass">0 / 26</div>
         </div>
       </div>
 
-      <!-- Chart + History Grid -->
+      <!-- Chart + History -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 glass rounded-3xl p-5">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-extrabold text-white">Динамика баланса</h3>
-            <span class="text-[11px] font-semibold text-slate-400">кумулятивная кривая</span>
+            <span class="text-[11px] font-semibold text-slate-400">кумулятивная кривая (₽)</span>
           </div>
           <div id="cabinetChart" class="w-full h-60 sm:h-64 relative"></div>
         </div>
 
         <div class="lg:col-span-5 glass rounded-3xl p-5 flex flex-col">
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 class="text-base font-extrabold text-white">История моих игр</h3>
-            <span id="myHistoryCount" class="text-[11px] font-bold text-slate-400 tabular-nums">0 игр</span>
+            <button id="myHistorySortBtn" type="button" class="text-[11px] font-bold text-slate-300 bg-white/5 hover:bg-white/10 px-2.5 py-1 rounded-lg transition">
+              ↓ Сначала новые
+            </button>
           </div>
           <div id="myHistoryList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
         </div>
@@ -429,13 +530,12 @@
 
     <!-- TAB 2: RATING -->
     <section id="tab-rating" class="tab-panel hidden space-y-6">
-      <!-- Empty State when no players/sessions -->
       <div id="emptyClubState" class="hidden glass rounded-3xl p-8 text-center">
         <div class="text-4xl mb-3">♠</div>
-        <h3 class="text-xl font-extrabold text-white">Клуб пока пуст</h3>
-        <p class="text-sm text-slate-400 max-w-md mx-auto mt-1.5 mb-5">Запишите первую партию в личном кабинете или загрузите демо-игроков, чтобы посмотреть подиум, графики и бейджи.</p>
-        <button id="loadDemoEmptyBtn" class="px-5 py-2.5 rounded-2xl bg-club-gold hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
-          Загрузить демо-игроков
+        <h3 class="text-xl font-extrabold text-white">Таблица пока пуста</h3>
+        <p class="text-sm text-slate-400 max-w-md mx-auto mt-1.5 mb-5">Запишите первую партию в кабинете или загрузите демо-данные, чтобы увидеть подиум, рейтинг и ленту фото.</p>
+        <button id="loadDemoEmptyBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-garage-brass hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
+          Загрузить демо-данные
         </button>
       </div>
 
@@ -447,23 +547,24 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 class="text-lg font-extrabold text-white">Турнирная таблица</h2>
           <div class="flex flex-wrap gap-1.5">
-            <button data-sort="net" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По итогу</button>
-            <button data-sort="games" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По играм</button>
-            <button data-sort="winrate" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По винрейту</button>
-            <button data-sort="best" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По рекорду</button>
+            <button data-sort="net" type="button" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По итогу ₽</button>
+            <button data-sort="games" type="button" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По играм</button>
+            <button data-sort="winrate" type="button" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По винрейту</button>
+            <button data-sort="best" type="button" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По рекорду</button>
+            <button data-sort="badges" type="button" class="sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">По ачивкам</button>
           </div>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[640px]">
+          <table class="w-full text-left border-collapse min-w-[660px]">
             <thead>
               <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                 <th class="py-2.5 px-3">Место</th>
                 <th class="py-2.5 px-3">Игрок</th>
-                <th class="py-2.5 px-3 text-right">Итого фишек</th>
+                <th class="py-2.5 px-3 text-right">Итого ₽</th>
                 <th class="py-2.5 px-3 text-right">Игр</th>
                 <th class="py-2.5 px-3 text-right">Винрейт</th>
                 <th class="py-2.5 px-3 text-right">Лучшая</th>
-                <th class="py-2.5 px-3">Бейджи</th>
+                <th class="py-2.5 px-3">Ачивки</th>
               </tr>
             </thead>
             <tbody id="leaderboardBody" class="divide-y divide-white/5 text-sm"></tbody>
@@ -471,36 +572,125 @@
         </div>
       </div>
 
-      <!-- Club Feed -->
+      <!-- Recent Club Games Feed -->
       <div class="glass rounded-3xl p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-extrabold text-white">Живая лента последних партий</h3>
-          <button id="feedDemoBtn" class="hidden text-xs font-bold text-club-gold hover:underline">Загрузить демо-игроков</button>
-        </div>
+        <h3 class="text-base font-extrabold text-white mb-3">Последние партии клуба</h3>
         <div id="clubFeedList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
     </section>
 
-    <!-- TAB 3: ACHIEVEMENTS -->
+    <!-- TAB 3: PHOTO FEED -->
+    <section id="tab-photos" class="tab-panel hidden space-y-5">
+      <!-- Upload Card -->
+      <div class="glass rounded-3xl p-5 sm:p-6 border border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white tracking-tight">Лента фото</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Делитесь моментами, столом, победами и мемами из гаража</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-black/25 p-1 rounded-xl border border-white/5">
+            <button id="viewFeedBtn" type="button" class="photo-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Лента</button>
+            <button id="viewGridBtn" type="button" class="photo-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Сетка</button>
+          </div>
+        </div>
+
+        <form id="photoUploadForm" class="space-y-3.5">
+          <!-- Dropzone -->
+          <div id="photoDropzone" class="relative rounded-2xl border-2 border-dashed border-white/15 bg-black/25 hover:border-emerald-400/50 transition p-5 text-center cursor-pointer">
+            <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+            <div id="photoDropEmpty" class="space-y-1.5">
+              <div class="text-3xl">📸</div>
+              <div class="text-sm font-bold text-white">Нажмите или перетащите картинку сюда</div>
+              <div class="text-xs text-slate-400">JPG, PNG, WebP, GIF • Автосжатие для быстрой загрузки</div>
+            </div>
+            <div id="photoPreviewWrap" class="hidden flex-col items-center gap-3">
+              <img id="photoPreviewImg" src="" alt="Превью" class="max-h-56 w-auto rounded-xl object-contain border border-white/15 bg-black/40" />
+              <div class="flex items-center gap-2 text-xs text-slate-300">
+                <span id="photoPreviewInfo" class="font-mono"></span>
+                <button id="photoResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 font-bold transition">Сбросить</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-6">
+              <input
+                id="photoCaptionInput"
+                type="text"
+                maxlength="240"
+                placeholder="Подпись к фото (необязательно, до 240 символов)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <select id="photoTagSelect" class="w-full px-3 py-2.5 rounded-xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm font-semibold text-white">
+                <option value="Гараж">Гараж</option>
+                <option value="Игровой стол">Игровой стол</option>
+                <option value="Победа">Победа</option>
+                <option value="Мем">Мем</option>
+                <option value="Тусовка">Тусовка</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <button
+                id="photoSubmitBtn"
+                type="submit"
+                class="w-full py-2.5 px-4 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Опубликовать
+              </button>
+            </div>
+          </div>
+          <p id="photoUploadError" class="hidden text-xs text-rose-400 font-medium"></p>
+        </form>
+      </div>
+
+      <!-- Photo Filters -->
+      <div class="glass-soft rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full" id="photoTagFilters"></div>
+        <div class="flex items-center gap-2 ml-auto flex-wrap">
+          <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 transition">
+            <input id="photoOnlyMineCheck" type="checkbox" class="accent-emerald-400 rounded" />
+            <span>Только мои</span>
+          </label>
+          <select id="photoSortSelect" class="px-2.5 py-1.5 rounded-xl bg-black/35 border border-white/10 text-xs font-bold text-slate-200 focus:outline-none focus:border-emerald-400">
+            <option value="newest">Сначала новые</option>
+            <option value="popular">Популярные</option>
+          </select>
+          <input
+            id="photoSearchInput"
+            type="text"
+            placeholder="Поиск по подписи или автору..."
+            class="px-3 py-1.5 rounded-xl bg-black/35 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white placeholder-slate-500 w-44 sm:w-52"
+          />
+        </div>
+      </div>
+
+      <!-- Photos Container -->
+      <div id="photosContainer"></div>
+    </section>
+
+    <!-- TAB 4: ACHIEVEMENTS -->
     <section id="tab-achievements" class="tab-panel hidden space-y-5">
       <div class="glass rounded-3xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-extrabold text-white">Достижения клуба</h2>
-            <p class="text-sm text-slate-400 mt-0.5">Ваш прогресс: <span id="achProgressText" class="text-club-gold font-bold tabular-nums">Открыто 0 из 25</span></p>
+            <h2 class="text-xl font-extrabold text-white">Ачивки «Гаражного Покера»</h2>
+            <p class="text-sm text-slate-400 mt-0.5">Ваш прогресс: <span id="achProgressText" class="text-garage-brass font-bold tabular-nums">Открыто 0 из 26</span></p>
           </div>
-          <div class="w-full sm:w-56">
+          <div class="w-full sm:w-60">
             <div class="h-2.5 rounded-full bg-black/40 overflow-hidden border border-white/10">
-              <div id="achProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-club-gold transition-all duration-500" style="width: 0%"></div>
+              <div id="achProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-garage-brass transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 mt-5">
           <div class="flex gap-1 bg-black/25 p-1 rounded-xl border border-white/5">
-            <button data-ach-status="all" class="ach-status-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Все</button>
-            <button data-ach-status="unlocked" class="ach-status-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Открытые</button>
-            <button data-ach-status="locked" class="ach-status-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Закрытые</button>
+            <button data-ach-status="all" type="button" class="ach-status-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Все</button>
+            <button data-ach-status="unlocked" type="button" class="ach-status-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Открытые</button>
+            <button data-ach-status="locked" type="button" class="ach-status-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Закрытые</button>
           </div>
           <select id="achRarityFilter" class="px-3 py-2 rounded-xl bg-black/35 border border-white/10 text-xs font-bold text-slate-200 focus:outline-none focus:border-emerald-400">
             <option value="all">Все редкости</option>
@@ -515,9 +705,9 @@
       <div id="achievementsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
-    <!-- TAB 4: PROFILE (opened when clicking any player) -->
+    <!-- TAB 5: PROFILE -->
     <section id="tab-profile" class="tab-panel hidden space-y-5">
-      <button id="backFromProfileBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
+      <button id="backFromProfileBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
         ← Назад к рейтингу
       </button>
 
@@ -528,9 +718,9 @@
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <h2 id="profileName" class="text-2xl font-extrabold text-white">Игрок</h2>
-                <span id="profileRankBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-club-gold/15 text-club-gold border border-club-gold/30">Новичок</span>
+                <span id="profileRankBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-garage-brass/15 text-garage-brass border border-garage-brass/30">Новичок</span>
               </div>
-              <p id="profileMeta" class="text-xs text-slate-400 mt-1">Место в клубе: — • Бейджей: 0/25</p>
+              <p id="profileMeta" class="text-xs text-slate-400 mt-1">Место: — • Ачивок: 0/26 • Фото: 0</p>
             </div>
           </div>
 
@@ -546,7 +736,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 glass rounded-3xl p-5">
-          <h3 class="text-base font-extrabold text-white mb-3">Кривая баланса</h3>
+          <h3 class="text-base font-extrabold text-white mb-3">Кривая баланса (₽)</h3>
           <div id="profileChart" class="w-full h-56 relative"></div>
         </div>
         <div class="lg:col-span-5 glass rounded-3xl p-5">
@@ -556,23 +746,37 @@
       </div>
 
       <div class="glass rounded-3xl p-5">
-        <h3 class="text-base font-extrabold text-white mb-3">Витрина открытых бейджей</h3>
+        <h3 class="text-base font-extrabold text-white mb-3">Открытые бейджи</h3>
         <div id="profileBadgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <div class="glass rounded-3xl p-5">
+        <h3 class="text-base font-extrabold text-white mb-3">Фотографии игрока</h3>
+        <div id="profilePhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 pt-6 pb-4 text-center text-[11px] text-slate-500">
+    Гаражный Покер • Статистика дружеских игр на условные фишки (₽)
+  </footer>
+
   <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-white/10 border-b-0 border-x-0 rounded-none px-3 py-2 flex justify-around">
-    <button data-tab="cabinet" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl text-[11px] font-bold transition">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-white/10 border-b-0 border-x-0 rounded-none px-1.5 py-2 flex justify-around overflow-x-auto no-scrollbar">
+    <button data-tab="cabinet" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap">
       <span class="text-base">🎲</span>
       <span>Кабинет</span>
     </button>
-    <button data-tab="rating" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl text-[11px] font-bold transition">
+    <button data-tab="rating" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap">
       <span class="text-base">🏆</span>
       <span>Рейтинг</span>
     </button>
-    <button data-tab="achievements" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl text-[11px] font-bold transition">
+    <button data-tab="photos" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap relative">
+      <span class="text-base">📸</span>
+      <span>Фото <span id="navPhotoCountMobile" class="font-mono opacity-80">0</span></span>
+    </button>
+    <button data-tab="achievements" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap">
       <span class="text-base">🎖</span>
       <span>Ачивки</span>
     </button>
@@ -580,21 +784,21 @@
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import {
-    getFirestore, doc, setDoc, deleteDoc, addDoc, onSnapshot, collection
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
   /* -------------------------------------------------------------------------
-     CONFIG & CONSTANTS
+     SAFE STORAGE & CONSTANTS
   ------------------------------------------------------------------------- */
-  const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-  const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-  const LAST_LOGIN_KEY = 'fishki_kluba_last_login_v1';
+  const LS_PREFIX = 'garazh_poker_v2_';
+  const LS_PLAYERS = LS_PREFIX + 'players';
+  const LS_GAMES = LS_PREFIX + 'games';
+  const LS_PHOTOS = LS_PREFIX + 'photos';
+  const LS_LAST_LOGIN = LS_PREFIX + 'last_login';
+  const LS_MANUAL_FB = LS_PREFIX + 'manual_firebase_config';
+  const LS_SEEN_ACH = LS_PREFIX + 'seen_achievements';
 
-  const AVATARS = ['♠', '♥', '♦', '♣', '👑', '🐺', '🦊', '🔥', '🍀', '🎩', '🎯', '🚀'];
-  const ACCENT_COLORS = ['#22c58b', '#e8b95b', '#38bdf8', '#a78bfa', '#f06a6a', '#fb923c', '#f472b6', '#2dd4bf'];
+  const AVATARS = ['♠', '♥', '♦', '♣', '👑', '🐺', '🦊', '🔥', '🍀', '🎩', '🎯', '🚀', '🔧', '🍺'];
+  const ACCENT_COLORS = ['#22c58b', '#e2b153', '#38bdf8', '#a78bfa', '#f06a6a', '#fb923c', '#f472b6', '#2dd4bf'];
+  const PHOTO_TAGS = ['Все', 'Гараж', 'Игровой стол', 'Победа', 'Мем', 'Тусовка', 'Другое'];
+  const REACTION_EMOJIS = ['🔥', '😂', '👏'];
 
   const RARITY_META = {
     common:    { label: 'Обычная',     cls: 'rarity-common',    pill: 'bg-slate-400/15 text-slate-300 border-slate-400/30' },
@@ -603,10 +807,47 @@
     legendary: { label: 'Легендарная', cls: 'rarity-legendary', pill: 'bg-amber-400/20 text-amber-200 border-amber-400/45' },
   };
 
-  /* -------------------------------------------------------------------------
-     HELPERS
-  ------------------------------------------------------------------------- */
-  const chipSvg = (extraClass = '') => `<svg class="chip-icon ${extraClass}"><use href="#icon-chip"></use></svg>`;
+  function safeLsGet(key, fallback = null) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeLsSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (e) {
+      if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+        showToast('Память браузера заполнена', 'Удалите старые фото в «Ленте фото» или экспортируйте резервную копию в «Данных».', 'coral', '💾');
+      }
+      return false;
+    }
+  }
+
+  function safeLsRemove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  function safeJsonParse(raw, fallback = null) {
+    if (typeof raw !== 'string' || !raw.trim()) return fallback;
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
 
   function getLocalToday() {
     const d = new Date();
@@ -624,36 +865,64 @@
       .replace(/[^a-zа-яё0-9_-]/gi, '');
   }
 
+  function parseMoneyInput(val) {
+    const cleaned = String(val ?? '').trim().replace(/\s+/g, '').replace(',', '.');
+    if (cleaned === '') return NaN;
+    const num = Number(cleaned);
+    if (!Number.isFinite(num) || num < 0) return NaN;
+    return Math.round(num * 100) / 100;
+  }
+
   function formatNum(n) {
-    const abs = Math.abs(Math.round(n));
+    const num = Number(n) || 0;
+    const abs = Math.abs(Math.round(num));
     return abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
 
-  function formatChips(n, signed = false) {
-    const val = Math.round(n);
-    if (val > 0) return `${signed ? '+' : ''}${formatNum(val)} фиш.`;
-    if (val < 0) return `−${formatNum(val)} фиш.`;
-    return `0 фиш.`;
+  function formatRub(n, signed = false) {
+    const val = Math.round(Number(n) || 0);
+    if (val > 0) return `${signed ? '+' : ''}${formatNum(val)} ₽`;
+    if (val < 0) return `-${formatNum(val)} ₽`;
+    return `0 ₽`;
   }
 
   function formatDateRu(iso) {
-    if (!iso) return '—';
-    const [y, m, d] = iso.split('-');
-    if (!y || !m || !d) return iso;
-    return `${d}.${m}.${y}`;
+    if (!iso || typeof iso !== 'string') return '—';
+    const parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    return `${parts[2]}.${parts[1]}.${parts[0]}`;
+  }
+
+  function formatDateTimeRu(ts) {
+    if (!ts) return '';
+    try {
+      const d = new Date(ts);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}.${mm}.${d.getFullYear()} в ${hh}:${mi}`;
+    } catch (e) {
+      return '';
+    }
   }
 
   function getPlayerTitle(games, net) {
-    if (games >= 50 || net >= 15000) return 'Легенда клуба';
-    if (games >= 25 || net >= 8000)  return 'Магистр фишек';
+    if (games >= 50 || net >= 15000) return 'Легенда гаража';
+    if (games >= 25 || net >= 8000)  return 'Магистр сукна';
     if (games >= 12 || net >= 4000)  return 'Акула стола';
     if (games >= 6  || net >= 1500)  return 'Тактик';
     if (games >= 2)                  return 'Постоялец';
     return 'Новичок';
   }
 
+  function makeUid(prefix = 'id') {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  }
+
   function showToast(title, subtitle = '', tone = 'emerald', icon = '✨') {
     const container = document.getElementById('toastContainer');
+    if (!container) return;
     const el = document.createElement('div');
     const tones = {
       emerald: 'border-emerald-400/40 bg-[#0d221c]/95 text-emerald-100',
@@ -663,10 +932,10 @@
     };
     el.className = `toast-enter pointer-events-auto rounded-2xl border px-4 py-3 shadow-2xl flex items-start gap-3 ${tones[tone] || tones.emerald}`;
     el.innerHTML = `
-      <div class="text-xl leading-none mt-0.5">${icon}</div>
+      <div class="text-xl leading-none mt-0.5">${escapeHtml(icon)}</div>
       <div class="min-w-0">
-        <div class="text-sm font-extrabold leading-snug">${title}</div>
-        ${subtitle ? `<div class="text-xs opacity-85 mt-0.5 leading-snug">${subtitle}</div>` : ''}
+        <div class="text-sm font-extrabold leading-snug">${escapeHtml(title)}</div>
+        ${subtitle ? `<div class="text-xs opacity-85 mt-0.5 leading-snug">${escapeHtml(subtitle)}</div>` : ''}
       </div>
     `;
     container.appendChild(el);
@@ -681,6 +950,7 @@
   function confirmAction(title, message, okText = 'Удалить') {
     return new Promise((resolve) => {
       const modal = document.getElementById('confirmModal');
+      if (!modal) return resolve(false);
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
       const okBtn = document.getElementById('confirmOk');
@@ -703,40 +973,330 @@
     });
   }
 
-  function setLoading(show, text = 'Синхронизация с клубом...') {
+  function setLoading(show, text = 'Загрузка...') {
     const b = document.getElementById('loadingBanner');
-    document.getElementById('loadingText').textContent = text;
-    b.classList.toggle('hidden', !show);
+    const t = document.getElementById('loadingText');
+    if (t) t.textContent = text;
+    if (b) b.classList.toggle('hidden', !show);
   }
 
   /* -------------------------------------------------------------------------
-     STATE
+     GLOBAL STATE
   ------------------------------------------------------------------------- */
+  let storageMode = 'local'; // 'cloud' | 'local'
+  let appId = (typeof __app_id !== 'undefined' && __app_id) ? String(__app_id) : 'garazh-poker-default';
+
+  let fbMod = null;
   let db = null;
   let auth = null;
   let currentAuthUser = null;
-  let unsubPlayers = null;
-  let unsubSessions = null;
+  let unsubs = [];
 
-  let playersMap = new Map(); // id -> player doc
-  let sessionsList = [];      // array of session docs
+  let playersMap = new Map();
+  let gamesList = [];
+  let photosList = [];
+
   let currentPlayerId = null;
   let viewedProfileId = null;
   let activeTab = 'cabinet';
   let sortMode = 'net';
+  let myHistorySort = 'desc';
   let achStatusFilter = 'all';
   let achRarityFilter = 'all';
 
+  // Photo state
+  let photoViewMode = 'feed'; // 'feed' | 'grid'
+  let photoTagFilter = 'Все';
+  let photoOnlyMine = false;
+  let photoSort = 'newest';
+  let photoSearch = '';
+  let pendingPhotoFile = null;
+  let pendingPhotoDataUrl = null;
+  let isUploadingPhoto = false;
+  let currentLightboxIds = [];
+  let currentLightboxIndex = -1;
+
+  // Seen achievements cache per player to prevent toast spam
+  let seenAchievements = safeJsonParse(safeLsGet(LS_SEEN_ACH, '{}'), {}) || {};
+
+  function saveSeenAchievements() {
+    safeLsSet(LS_SEEN_ACH, JSON.stringify(seenAchievements));
+  }
+
+  function markCurrentAchievementsSeen(playerId) {
+    if (!playerId) return;
+    const { byPlayer } = computeAllStats();
+    const st = byPlayer.get(playerId);
+    if (!st) return;
+    const unlockedIds = st.achievements.filter(a => a.unlocked).map(a => a.id);
+    seenAchievements[playerId] = Array.from(new Set([...(seenAchievements[playerId] || []), ...unlockedIds]));
+    saveSeenAchievements();
+  }
+
+  function notifyNewAchievements(playerId) {
+    if (!playerId) return;
+    const { byPlayer } = computeAllStats();
+    const st = byPlayer.get(playerId);
+    if (!st) return;
+    const seen = new Set(seenAchievements[playerId] || []);
+    const newly = st.achievements.filter(a => a.unlocked && !seen.has(a.id));
+    if (newly.length > 0) {
+      newly.forEach(a => seen.add(a.id));
+      seenAchievements[playerId] = Array.from(seen);
+      saveSeenAchievements();
+      const names = newly.map(a => `${a.icon} ${a.title}`).join(', ');
+      showToast(`Новые ачивки (${newly.length})!`, names, 'gold', '🏆');
+    }
+  }
+
   /* -------------------------------------------------------------------------
-     STATS & ACHIEVEMENTS ENGINE (25 Achievements)
+     STORAGE BADGE & DUAL MODE (Firebase Cloud + LocalStorage)
+  ------------------------------------------------------------------------- */
+  function updateStorageBadges() {
+    const isCloud = storageMode === 'cloud';
+    document.querySelectorAll('.storage-badge-pill').forEach(el => {
+      el.className = `open-data-modal-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition storage-badge-pill ${
+        isCloud
+          ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300 hover:bg-emerald-500/25'
+          : 'bg-amber-400/12 border-amber-400/30 text-amber-200 hover:bg-amber-400/20'
+      }`;
+    });
+    document.querySelectorAll('.storage-badge-dot').forEach(el => {
+      el.className = `storage-badge-dot w-2 h-2 rounded-full ${isCloud ? 'bg-emerald-400' : 'bg-amber-400'}`;
+    });
+    document.querySelectorAll('.storage-badge-text').forEach(el => {
+      el.textContent = isCloud ? 'Облако' : 'Локально';
+    });
+
+    const dTitle = document.getElementById('dataStorageTitle');
+    const dDesc = document.getElementById('dataStorageDesc');
+    const dDot = document.getElementById('dataStorageDot');
+    if (dTitle && dDesc && dDot) {
+      if (isCloud) {
+        dDot.className = 'w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-emerald-400';
+        dTitle.textContent = 'Режим: Облако (Firebase)';
+        dDesc.textContent = 'Данные синхронизируются в реальном времени между всеми устройствами клуба. Вы также можете сделать резервную копию JSON.';
+      } else {
+        dDot.className = 'w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-amber-400';
+        dTitle.textContent = 'Режим: Локально (LocalStorage)';
+        dDesc.textContent = 'Данные сохраняются в этом браузере. Используйте Экспорт/Импорт JSON для переноса или вставьте свой конфиг Firebase ниже.';
+      }
+    }
+  }
+
+  function clearCloudSubscriptions() {
+    unsubs.forEach(fn => {
+      try { if (typeof fn === 'function') fn(); } catch (e) {}
+    });
+    unsubs = [];
+  }
+
+  function loadLocalData() {
+    const pArr = safeJsonParse(safeLsGet(LS_PLAYERS, '[]'), []);
+    const gArr = safeJsonParse(safeLsGet(LS_GAMES, '[]'), []);
+    const phArr = safeJsonParse(safeLsGet(LS_PHOTOS, '[]'), []);
+
+    playersMap.clear();
+    if (Array.isArray(pArr)) {
+      pArr.forEach(p => { if (p && p.id) playersMap.set(p.id, p); });
+    }
+    gamesList = Array.isArray(gArr) ? gArr.filter(g => g && g.id) : [];
+    photosList = Array.isArray(phArr) ? phArr.filter(ph => ph && ph.id) : [];
+  }
+
+  function saveLocalData() {
+    safeLsSet(LS_PLAYERS, JSON.stringify(Array.from(playersMap.values())));
+    safeLsSet(LS_GAMES, JSON.stringify(gamesList));
+    safeLsSet(LS_PHOTOS, JSON.stringify(photosList));
+  }
+
+  function switchToLocalMode() {
+    clearCloudSubscriptions();
+    storageMode = 'local';
+    loadLocalData();
+    updateStorageBadges();
+    renderAll();
+  }
+
+  function detectFirebaseConfig() {
+    // 1. Check global injected __firebase_config
+    let raw = null;
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        raw = __firebase_config;
+      } else if (typeof window !== 'undefined' && window.__firebase_config) {
+        raw = window.__firebase_config;
+      }
+    } catch (e) {}
+
+    if (raw) {
+      if (typeof raw === 'object' && raw.apiKey && raw.projectId) return raw;
+      const parsed = safeJsonParse(String(raw), null);
+      if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+    }
+
+    // 2. Check manual Firebase config saved in localStorage
+    const manualRaw = safeLsGet(LS_MANUAL_FB, '');
+    if (manualRaw) {
+      const parsed = safeJsonParse(manualRaw, null);
+      if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+    }
+    return null;
+  }
+
+  async function initStorage() {
+    const cfg = detectFirebaseConfig();
+    if (!cfg) {
+      switchToLocalMode();
+      await tryAutoLogin();
+      return;
+    }
+
+    setLoading(true, 'Подключение к облаку...');
+    try {
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
+      ]);
+      fbMod = { ...appMod, ...authMod, ...fsMod };
+
+      const existingApps = fbMod.getApps ? fbMod.getApps() : [];
+      const app = existingApps.length > 0 ? existingApps[0] : fbMod.initializeApp(cfg);
+      db = fbMod.getFirestore(app);
+      auth = fbMod.getAuth(app);
+
+      const token = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) ? __initial_auth_token : null;
+      if (token) {
+        await fbMod.signInWithCustomToken(auth, token);
+      } else {
+        await fbMod.signInAnonymously(auth);
+      }
+
+      currentAuthUser = auth.currentUser;
+      if (!currentAuthUser) throw new Error('No auth user');
+
+      storageMode = 'cloud';
+      updateStorageBadges();
+      subscribeCloud();
+      await tryAutoLogin();
+    } catch (err) {
+      console.warn('Cloud unavailable, falling back to LocalStorage:', err);
+      switchToLocalMode();
+      await tryAutoLogin();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function cloudCol(name) {
+    return fbMod.collection(db, 'artifacts', appId, 'public', 'data', name);
+  }
+
+  function subscribeCloud() {
+    clearCloudSubscriptions();
+    if (!db || !currentAuthUser) return;
+
+    const onErr = (err) => {
+      console.warn('Firestore listener error, falling back to local:', err);
+      switchToLocalMode();
+    };
+
+    const u1 = fbMod.onSnapshot(cloudCol('players'), (snap) => {
+      playersMap.clear();
+      snap.forEach(d => playersMap.set(d.id, { id: d.id, ...d.data() }));
+      renderAll();
+    }, onErr);
+
+    const u2 = fbMod.onSnapshot(cloudCol('games'), (snap) => {
+      gamesList = [];
+      snap.forEach(d => gamesList.push({ id: d.id, ...d.data() }));
+      renderAll();
+    }, onErr);
+
+    const u3 = fbMod.onSnapshot(cloudCol('photos'), (snap) => {
+      photosList = [];
+      snap.forEach(d => photosList.push({ id: d.id, ...d.data() }));
+      renderAll();
+    }, onErr);
+
+    unsubs = [u1, u2, u3];
+  }
+
+  /* -------------------------------------------------------------------------
+     CRUD OPERATIONS (Dual Mode)
+  ------------------------------------------------------------------------- */
+  async function upsertPlayer(playerObj) {
+    const { id, ...data } = playerObj;
+    if (storageMode === 'cloud' && db && currentAuthUser) {
+      await fbMod.setDoc(fbMod.doc(cloudCol('players'), id), data);
+    }
+    playersMap.set(id, { id, ...data });
+    if (storageMode === 'local') saveLocalData();
+  }
+
+  async function addGameRecord(gameData) {
+    if (storageMode === 'cloud' && db && currentAuthUser) {
+      const ref = await fbMod.addDoc(cloudCol('games'), gameData);
+      const rec = { id: ref.id, ...gameData };
+      if (!gamesList.some(g => g.id === ref.id)) gamesList.push(rec);
+      return rec;
+    }
+    const rec = { id: makeUid('game'), ...gameData };
+    gamesList.push(rec);
+    saveLocalData();
+    return rec;
+  }
+
+  async function deleteGameRecord(gameId) {
+    if (storageMode === 'cloud' && db && currentAuthUser) {
+      await fbMod.deleteDoc(fbMod.doc(cloudCol('games'), gameId));
+    }
+    gamesList = gamesList.filter(g => g.id !== gameId);
+    if (storageMode === 'local') saveLocalData();
+  }
+
+  async function addPhotoRecord(photoData) {
+    if (storageMode === 'cloud' && db && currentAuthUser) {
+      const ref = await fbMod.addDoc(cloudCol('photos'), photoData);
+      const rec = { id: ref.id, ...photoData };
+      if (!photosList.some(p => p.id === ref.id)) photosList.push(rec);
+      return rec;
+    }
+    const rec = { id: makeUid('photo'), ...photoData };
+    photosList.push(rec);
+    saveLocalData();
+    return rec;
+  }
+
+  async function updatePhotoReactions(photoId, reactionsObj) {
+    if (storageMode === 'cloud' && db && currentAuthUser) {
+      await fbMod.updateDoc(fbMod.doc(cloudCol('photos'), photoId), { reactions: reactionsObj });
+    }
+    const idx = photosList.findIndex(p => p.id === photoId);
+    if (idx >= 0) photosList[idx].reactions = reactionsObj;
+    if (storageMode === 'local') saveLocalData();
+  }
+
+  async function deletePhotoRecord(photoId) {
+    if (storageMode === 'cloud' && db && currentAuthUser) {
+      await fbMod.deleteDoc(fbMod.doc(cloudCol('photos'), photoId));
+    }
+    photosList = photosList.filter(p => p.id !== photoId);
+    if (storageMode === 'local') saveLocalData();
+  }
+
+  /* -------------------------------------------------------------------------
+     STATS & 26 ACHIEVEMENTS
   ------------------------------------------------------------------------- */
   function computeAllStats() {
     const byPlayer = new Map();
     playersMap.forEach((p, id) => {
       byPlayer.set(id, {
-        player: p,
         id,
-        sessions: [],
+        player: p,
+        gamesArr: [],
+        photosCount: 0,
         games: 0,
         wins: 0,
         net: 0,
@@ -757,25 +1317,33 @@
     const now = new Date();
     const curYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
-    sessionsList.forEach((s) => {
-      const pid = s.playerId;
+    gamesList.forEach(g => {
+      const pid = g.playerId;
+      if (!pid) return;
       if (!byPlayer.has(pid)) {
         byPlayer.set(pid, {
-          player: { id: pid, name: s.playerName || pid, avatar: '♠', color: '#22c58b' },
           id: pid,
-          sessions: [],
+          player: { id: pid, name: g.playerName || pid, avatar: '♠', color: '#22c58b' },
+          gamesArr: [],
+          photosCount: 0,
           games: 0, wins: 0, net: 0, bestGame: null, maxBuyIn: 0,
           winStreak: 0, maxWinStreak: 0, hasComeback: false,
           hasExactZero: false, hasJeweler: false, maxCashoutStreak: 0,
           gamesThisMonth: 0, rank: 0, winrate: 0,
         });
       }
-      byPlayer.get(pid).sessions.push(s);
+      byPlayer.get(pid).gamesArr.push(g);
     });
 
-    byPlayer.forEach((st) => {
-      st.sessions.sort((a, b) => {
-        if (a.date !== b.date) return a.date.localeCompare(b.date);
+    photosList.forEach(ph => {
+      if (ph.authorId && byPlayer.has(ph.authorId)) {
+        byPlayer.get(ph.authorId).photosCount++;
+      }
+    });
+
+    byPlayer.forEach(st => {
+      st.gamesArr.sort((a, b) => {
+        if ((a.date || '') !== (b.date || '')) return (a.date || '').localeCompare(b.date || '');
         return (a.createdAt || 0) - (b.createdAt || 0);
       });
 
@@ -783,7 +1351,7 @@
       let curLoss = 0;
       let curCashout = 0;
 
-      for (const s of st.sessions) {
+      for (const s of st.gamesArr) {
         const profit = (Number(s.cashOut) || 0) - (Number(s.buyIn) || 0);
         st.games++;
         st.net += profit;
@@ -819,119 +1387,128 @@
       if (st.bestGame === null) st.bestGame = 0;
     });
 
-    // Assign ranking by net profit desc
-    const sorted = Array.from(byPlayer.values()).sort((a, b) => {
+    const ranked = Array.from(byPlayer.values()).sort((a, b) => {
       if (b.net !== a.net) return b.net - a.net;
       return b.games - a.games;
     });
-    const totalPlayers = sorted.length;
-    sorted.forEach((st, idx) => { st.rank = idx + 1; });
+    const totalPlayers = ranked.length;
+    ranked.forEach((st, idx) => { st.rank = idx + 1; });
 
-    // Compute achievements for each player
-    sorted.forEach((st) => {
+    ranked.forEach(st => {
       st.achievements = evaluateAchievements(st, totalPlayers);
       st.unlockedCount = st.achievements.filter(a => a.unlocked).length;
     });
 
-    return { byPlayer, ranked: sorted, totalPlayers };
+    return { byPlayer, ranked, totalPlayers };
   }
 
   function evaluateAchievements(st, totalPlayers) {
-    const baseList = [
-      { id: 'g1',  icon: '🎴', title: 'Первая раздача',   desc: 'Сыграйте свою первую партию',            rarity: 'common',    cur: st.games, target: 1 },
-      { id: 'g5',  icon: '🤝', title: 'Свой человек',     desc: 'Сыграйте 5 партий в клубе',              rarity: 'common',    cur: st.games, target: 5 },
-      { id: 'g10', icon: '🪑', title: 'Завсегдатай',      desc: 'Сыграйте 10 партий в клубе',             rarity: 'rare',      cur: st.games, target: 10 },
-      { id: 'g25', icon: '🛡️', title: 'Ветеран сукна',    desc: 'Сыграйте 25 партий в клубе',             rarity: 'epic',      cur: st.games, target: 25 },
-      { id: 'g50', icon: '🏛️', title: 'Легенда клуба',    desc: 'Сыграйте 50 партий в клубе',             rarity: 'legendary', cur: st.games, target: 50 },
+    const list = [
+      { id: 'g1',   icon: '🎴', title: 'Первая раздача',   desc: 'Сыграйте свою первую партию',            rarity: 'common',    cur: st.games, target: 1 },
+      { id: 'g5',   icon: '🤝', title: 'Свой в гараже',    desc: 'Сыграйте 5 партий в клубе',              rarity: 'common',    cur: st.games, target: 5 },
+      { id: 'g10',  icon: '🪑', title: 'Завсегдатай',      desc: 'Сыграйте 10 партий в клубе',             rarity: 'rare',      cur: st.games, target: 10 },
+      { id: 'g25',  icon: '🛡️', title: 'Ветеран сукна',    desc: 'Сыграйте 25 партий в клубе',             rarity: 'epic',      cur: st.games, target: 25 },
+      { id: 'g50',  icon: '🏛️', title: 'Легенда гаража',   desc: 'Сыграйте 50 партий в клубе',             rarity: 'legendary', cur: st.games, target: 50 },
 
-      { id: 'w1',  icon: '🍀', title: 'Первая победа',    desc: 'Завершите хотя бы 1 игру в плюс',        rarity: 'common',    cur: st.wins, target: 1 },
-      { id: 's3',  icon: '🎯', title: 'Хет-трик',         desc: '3 плюсовые игры подряд',                 rarity: 'rare',      cur: st.maxWinStreak, target: 3 },
-      { id: 's5',  icon: '🔥', title: 'Огненная серия',   desc: '5 плюсовых игр подряд',                  rarity: 'epic',      cur: st.maxWinStreak, target: 5 },
-      { id: 's7',  icon: '⚡', title: 'Неудержимый',      desc: '7 плюсовых игр подряд',                  rarity: 'legendary', cur: st.maxWinStreak, target: 7 },
+      { id: 'w1',   icon: '🍀', title: 'Первая победа',    desc: 'Завершите 1 партию в плюс',              rarity: 'common',    cur: st.wins, target: 1 },
+      { id: 's3',   icon: '🎯', title: 'Хет-трик',         desc: '3 плюсовые партии подряд',               rarity: 'rare',      cur: st.maxWinStreak, target: 3 },
+      { id: 's5',   icon: '🔥', title: 'Огненная серия',   desc: '5 плюсовых партий подряд',               rarity: 'epic',      cur: st.maxWinStreak, target: 5 },
+      { id: 's7',   icon: '⚡', title: 'Неудержимый',      desc: '7 плюсовых партий подряд',               rarity: 'legendary', cur: st.maxWinStreak, target: 7 },
 
-      { id: 'b1k', icon: '🎣', title: 'Крупный улов',     desc: 'Заработайте +1 000 фишек за одну игру',  rarity: 'common',    cur: Math.max(0, st.bestGame), target: 1000 },
-      { id: 'b3k', icon: '🌟', title: 'Золотая ночь',     desc: 'Заработайте +3 000 фишек за одну игру',  rarity: 'rare',      cur: Math.max(0, st.bestGame), target: 3000 },
-      { id: 'b5k', icon: '🐉', title: 'Монстр стола',     desc: 'Заработайте +5 000 фишек за одну игру',  rarity: 'legendary', cur: Math.max(0, st.bestGame), target: 5000 },
+      { id: 'b1k',  icon: '🎣', title: 'Крупный улов',     desc: 'Выиграть +1 000 ₽ за одну игру',         rarity: 'common',    cur: Math.max(0, st.bestGame), target: 1000 },
+      { id: 'b3k',  icon: '🌟', title: 'Золотая ночь',     desc: 'Выиграть +3 000 ₽ за одну игру',         rarity: 'rare',      cur: Math.max(0, st.bestGame), target: 3000 },
+      { id: 'b5k',  icon: '🐉', title: 'Монстр стола',     desc: 'Выиграть +5 000 ₽ за одну игру',         rarity: 'legendary', cur: Math.max(0, st.bestGame), target: 5000 },
 
-      { id: 'jew', icon: '💎', title: 'Ювелир',           desc: 'Выйти в плюс ровно на 1–100 фишек',      rarity: 'rare',      cur: st.hasJeweler ? 1 : 0, target: 1 },
-      { id: 'zer', icon: '⚖️', title: 'Чистый ноль',      desc: 'Вывести ровно столько же, сколько завёл',rarity: 'common',    cur: st.hasExactZero ? 1 : 0, target: 1 },
-      { id: 'cbk', icon: '🔄', title: 'Камбэк вечера',    desc: 'Выйти в плюс после 2+ игр в минус',      rarity: 'rare',      cur: st.hasComeback ? 1 : 0, target: 1 },
-      { id: 'fln', icon: '🪨', title: 'Кремень',          desc: 'Уйти с фишками > 0 в 5 играх подряд',    rarity: 'rare',      cur: st.maxCashoutStreak, target: 5 },
+      { id: 'jew',  icon: '💎', title: 'Ювелир',           desc: 'Выйти в плюс ровно на 1–100 ₽',          rarity: 'rare',      cur: st.hasJeweler ? 1 : 0, target: 1 },
+      { id: 'zer',  icon: '⚖️', title: 'Чистый ноль',      desc: 'Вывести ровно столько, сколько завёл',   rarity: 'common',    cur: st.hasExactZero ? 1 : 0, target: 1 },
+      { id: 'cbk',  icon: '🔄', title: 'Камбэк вечера',    desc: 'Выйти в плюс после 2+ игр в минус',      rarity: 'rare',      cur: st.hasComeback ? 1 : 0, target: 1 },
+      { id: 'fln',  icon: '🪨', title: 'Кремень',          desc: 'Вывести > 0 ₽ в 5 играх подряд',         rarity: 'rare',      cur: st.maxCashoutStreak, target: 5 },
 
-      { id: 'top1',icon: '👑', title: 'Король горы',      desc: '1-е место в рейтинге (мин. 2 игрока)',   rarity: 'legendary', cur: (st.rank === 1 && totalPlayers >= 2 && st.games > 0) ? 1 : 0, target: 1 },
-      { id: 'top3',icon: '🥉', title: 'В тройке лидеров', desc: 'Войти в Топ-3 рейтинга клуба',           rarity: 'rare',      cur: (st.rank >= 1 && st.rank <= 3 && st.games > 0) ? 1 : 0, target: 1 },
+      { id: 'top1', icon: '👑', title: 'Король гаража',    desc: '1-е место в рейтинге (мин. 2 игрока)',   rarity: 'legendary', cur: (st.rank === 1 && totalPlayers >= 2 && st.games > 0) ? 1 : 0, target: 1 },
+      { id: 'top3', icon: '🥉', title: 'В тройке лидеров', desc: 'Войти в Топ-3 рейтинга',                 rarity: 'rare',      cur: (st.rank >= 1 && st.rank <= 3 && st.games > 0) ? 1 : 0, target: 1 },
 
-      { id: 'n5k', icon: '🏦', title: 'Копилка',          desc: 'Суммарный баланс +5 000 фишек',          rarity: 'rare',      cur: Math.max(0, st.net), target: 5000 },
-      { id: 'n15k',icon: '💰', title: 'Сокровищница',     desc: 'Суммарный баланс +15 000 фишек',         rarity: 'legendary', cur: Math.max(0, st.net), target: 15000 },
+      { id: 'n5k',  icon: '🏦', title: 'Копилка',          desc: 'Общий баланс +5 000 ₽',                  rarity: 'rare',      cur: Math.max(0, st.net), target: 5000 },
+      { id: 'n15k', icon: '💰', title: 'Сокровищница',     desc: 'Общий баланс +15 000 ₽',                 rarity: 'legendary', cur: Math.max(0, st.net), target: 15000 },
 
-      { id: 'wr65',icon: '🦈', title: 'Опасный соперник', desc: 'Винрейт от 65% при минимум 5 играх',     rarity: 'epic',      cur: (st.games >= 5 ? st.winrate : 0), target: 65, customUnlocked: st.games >= 5 && st.winrate >= 65 },
-      { id: 'act', icon: '📅', title: 'Активный игрок',   desc: '5+ игр за текущий календарный месяц',    rarity: 'rare',      cur: st.gamesThisMonth, target: 5 },
-      { id: 'hi',  icon: '🚀', title: 'Хайроллер фишек',  desc: 'Завести от 2 000 фишек за одну игру',    rarity: 'epic',      cur: st.maxBuyIn, target: 2000 },
+      { id: 'wr65', icon: '🦈', title: 'Опасный соперник', desc: 'Винрейт от 65% при минимум 5 играх',     rarity: 'epic',      cur: (st.games >= 5 ? st.winrate : 0), target: 65, customUnlocked: st.games >= 5 && st.winrate >= 65 },
+      { id: 'act',  icon: '📅', title: 'Активный игрок',   desc: '5+ игр за текущий месяц',                rarity: 'rare',      cur: st.gamesThisMonth, target: 5 },
+      { id: 'hi',   icon: '🚀', title: 'Хайроллер',        desc: 'Завести от 2 000 ₽ за одну игру',        rarity: 'epic',      cur: st.maxBuyIn, target: 2000 },
+
+      // Photo Feed achievements
+      { id: 'ph1',  icon: '📷', title: 'Папарацци гаража', desc: 'Загрузите первое фото в «Ленту фото»',   rarity: 'common',    cur: st.photosCount, target: 1 },
+      { id: 'ph5',  icon: '🎞️', title: 'Фотограф клуба',   desc: 'Опубликуйте 5 фото в «Ленте фото»',      rarity: 'rare',      cur: st.photosCount, target: 5 },
     ];
 
-    const mapped = baseList.map(a => {
+    const mapped = list.map(a => {
       const unlocked = a.customUnlocked !== undefined ? a.customUnlocked : a.cur >= a.target;
-      return { ...a, unlocked, pct: Math.min(100, Math.round((Math.min(a.cur, a.target) / a.target) * 100)) };
+      return {
+        ...a,
+        unlocked,
+        pct: Math.min(100, Math.round((Math.min(a.cur, a.target) / a.target) * 100)),
+      };
     });
 
     const unlockedSoFar = mapped.filter(a => a.unlocked).length;
-    const meta1 = {
-      id: 'col10', icon: '🎖️', title: 'Коллекционер', desc: 'Откройте 10 любых достижений',
-      rarity: 'epic', cur: unlockedSoFar, target: 10, unlocked: unlockedSoFar >= 10,
-      pct: Math.min(100, Math.round((Math.min(unlockedSoFar, 10) / 10) * 100))
-    };
-    const meta2 = {
-      id: 'col18', icon: '🏆', title: 'Гранд-мастер бейджей', desc: 'Откройте 18 любых достижений',
-      rarity: 'legendary', cur: unlockedSoFar, target: 18, unlocked: unlockedSoFar >= 18,
-      pct: Math.min(100, Math.round((Math.min(unlockedSoFar, 18) / 18) * 100))
+    const meta = {
+      id: 'col12',
+      icon: '🎖️',
+      title: 'Коллекционер',
+      desc: 'Откройте 12 любых достижений',
+      rarity: 'epic',
+      cur: unlockedSoFar,
+      target: 12,
+      unlocked: unlockedSoFar >= 12,
+      pct: Math.min(100, Math.round((Math.min(unlockedSoFar, 12) / 12) * 100)),
     };
 
-    return [...mapped, meta1, meta2];
+    return [...mapped, meta];
   }
 
   /* -------------------------------------------------------------------------
-     SVG CUMULATIVE CHART
+     SVG CUMULATIVE BALANCE CHART (safe for 0, 1, 2, 50+ points)
   ------------------------------------------------------------------------- */
   function renderBalanceChart(containerEl, sessions) {
+    if (!containerEl) return;
     if (!sessions || sessions.length === 0) {
       containerEl.innerHTML = `
         <div class="h-full flex flex-col items-center justify-center text-slate-500 text-sm">
           <div class="text-2xl mb-1 opacity-60">📈</div>
-          <div>Добавьте первую игру, чтобы увидеть график</div>
-        </div>
-      `;
+          <div>Добавьте первую партию, чтобы увидеть график</div>
+        </div>`;
       return;
     }
 
-    const sorted = [...sessions].sort((a, b) => a.date !== b.date ? a.date.localeCompare(b.date) : (a.createdAt || 0) - (b.createdAt || 0));
-    const points = [{ label: 'Старт', cum: 0, profit: 0, date: '' }];
+    const sorted = [...sessions].sort((a, b) => (a.date || '') !== (b.date || '') ? (a.date || '').localeCompare(b.date || '') : (a.createdAt || 0) - (b.createdAt || 0));
+    const points = [{ label: 'Старт', cum: 0, profit: 0 }];
     let cum = 0;
     for (const s of sorted) {
       const p = (Number(s.cashOut) || 0) - (Number(s.buyIn) || 0);
       cum += p;
-      points.push({ label: formatDateRu(s.date), cum, profit: p, date: s.date });
+      points.push({ label: formatDateRu(s.date), cum, profit: p });
     }
 
     const W = 640, H = 220;
-    const padL = 52, padR = 20, padT = 20, padB = 28;
+    const padL = 56, padR = 20, padT = 20, padB = 26;
     const minV = Math.min(0, ...points.map(p => p.cum));
-    const maxV = Math.max(100, ...points.map(p => p.cum));
-    const range = maxV - minV || 100;
+    const maxV = Math.max(0, ...points.map(p => p.cum));
+    const span = (maxV - minV) || 1000;
+    const adjMin = minV === maxV ? minV - 500 : minV;
+    const adjMax = minV === maxV ? maxV + 500 : maxV;
+    const range = (adjMax - adjMin) || 1000;
 
-    const x = (i) => padL + (i / (points.length - 1 || 1)) * (W - padL - padR);
-    const y = (v) => padT + (1 - (v - minV) / range) * (H - padT - padB);
+    const x = (i) => padL + (i / Math.max(1, points.length - 1)) * (W - padL - padR);
+    const y = (v) => padT + (1 - (v - adjMin) / range) * (H - padT - padB);
     const zeroY = y(0);
 
     const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${x(i).toFixed(1)} ${y(p.cum).toFixed(1)}`).join(' ');
     const areaPath = `${linePath} L ${x(points.length - 1).toFixed(1)} ${zeroY.toFixed(1)} L ${x(0).toFixed(1)} ${zeroY.toFixed(1)} Z`;
-    const isPositive = cum >= 0;
-    const strokeCol = isPositive ? '#22c58b' : '#f06a6a';
-    const gradId = `cg_${Math.random().toString(36).slice(2, 7)}`;
+    const strokeCol = cum >= 0 ? '#22c58b' : '#f06a6a';
+    const gradId = `cg_${Math.random().toString(36).slice(2, 8)}`;
 
     const dots = points.map((p, i) => {
       if (i === 0) return '';
       const dotCol = p.profit >= 0 ? '#22c58b' : '#f06a6a';
-      return `<circle class="chart-dot cursor-pointer transition-all" data-idx="${i}" cx="${x(i).toFixed(1)}" cy="${y(p.cum).toFixed(1)}" r="4.5" fill="#0b1914" stroke="${dotCol}" stroke-width="2.5"/>`;
+      return `<circle class="chart-dot cursor-pointer" data-idx="${i}" cx="${x(i).toFixed(1)}" cy="${y(p.cum).toFixed(1)}" r="4.5" fill="#090f0d" stroke="${dotCol}" stroke-width="2.5"/>`;
     }).join('');
 
     containerEl.innerHTML = `
@@ -939,34 +1516,37 @@
         <defs>
           <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.32"/>
-            <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.0"/>
+            <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0"/>
           </linearGradient>
         </defs>
         <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(255,255,255,0.18)" stroke-dasharray="4 4"/>
-        <text x="${padL - 8}" y="${y(maxV).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-family="JetBrains Mono">${formatNum(maxV)}</text>
+        <text x="${padL - 8}" y="${(y(adjMax) + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-family="JetBrains Mono">${adjMax >= 0 ? '' : '-'}${formatNum(adjMax)}</text>
         <text x="${padL - 8}" y="${(zeroY + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="JetBrains Mono">0</text>
-        ${minV < 0 ? `<text x="${padL - 8}" y="${(y(minV) + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-family="JetBrains Mono">−${formatNum(minV)}</text>` : ''}
+        ${adjMin < 0 ? `<text x="${padL - 8}" y="${(y(adjMin) + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-family="JetBrains Mono">-${formatNum(adjMin)}</text>` : ''}
         <path d="${areaPath}" fill="url(#${gradId})"/>
         <path d="${linePath}" fill="none" stroke="${strokeCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         ${dots}
       </svg>
-      <div class="chart-tooltip hidden absolute z-10 pointer-events-none px-3 py-1.5 rounded-xl bg-[#07100d]/95 border border-white/15 text-xs shadow-xl"></div>
+      <div class="chart-tooltip hidden absolute z-10 pointer-events-none px-3 py-1.5 rounded-xl bg-[#070c0a]/95 border border-white/15 text-xs shadow-xl"></div>
     `;
 
     const tip = containerEl.querySelector('.chart-tooltip');
     containerEl.querySelectorAll('.chart-dot').forEach(dot => {
-      const idx = Number(dot.dataset.idx);
-      const pt = points[idx];
-      dot.addEventListener('mouseenter', () => {
+      const pt = points[Number(dot.dataset.idx)];
+      const showTip = (e) => {
         dot.setAttribute('r', '7');
-        tip.innerHTML = `<div class="text-slate-400">${pt.label}</div><div class="font-mono font-bold ${pt.profit >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatChips(pt.profit, true)}</div><div class="font-mono text-[11px] text-slate-300">Баланс: ${formatChips(pt.cum, true)}</div>`;
+        tip.innerHTML = `<div class="text-slate-400">${escapeHtml(pt.label)}</div>
+          <div class="font-mono font-bold ${pt.profit >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatRub(pt.profit, true)}</div>
+          <div class="font-mono text-[11px] text-slate-300">Баланс: ${formatRub(pt.cum, true)}</div>`;
         tip.classList.remove('hidden');
-      });
-      dot.addEventListener('mousemove', (e) => {
         const rect = containerEl.getBoundingClientRect();
-        tip.style.left = `${Math.min(rect.width - 140, Math.max(8, e.clientX - rect.left + 12))}px`;
-        tip.style.top = `${Math.max(0, e.clientY - rect.top - 58)}px`;
-      });
+        const cx = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : rect.left + 80);
+        const cy = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : rect.top + 80);
+        tip.style.left = `${Math.min(Math.max(8, cx - rect.left + 12), Math.max(8, rect.width - 150))}px`;
+        tip.style.top = `${Math.max(0, cy - rect.top - 58)}px`;
+      };
+      dot.addEventListener('mouseenter', showTip);
+      dot.addEventListener('mousemove', showTip);
       dot.addEventListener('mouseleave', () => {
         dot.setAttribute('r', '4.5');
         tip.classList.add('hidden');
@@ -975,54 +1555,135 @@
   }
 
   /* -------------------------------------------------------------------------
-     RENDERING VIEWS
+     CLIENT-SIDE IMAGE COMPRESSION
   ------------------------------------------------------------------------- */
-  function renderAll() {
-    const { byPlayer, ranked, totalPlayers } = computeAllStats();
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result));
+      fr.onerror = () => reject(new Error('Не удалось прочитать файл'));
+      fr.readAsDataURL(file);
+    });
+  }
 
-    // Update quick login chips
-    const chipsBox = document.getElementById('quickLoginChips');
-    const quickSection = document.getElementById('quickLoginSection');
-    if (playersMap.size > 0) {
-      quickSection.classList.remove('hidden');
-      chipsBox.innerHTML = ranked.map(st => {
-        const av = st.player.avatar || '♠';
-        const col = st.player.color || '#22c58b';
-        return `<button type="button" data-login-id="${st.id}" class="quick-login-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-white transition">
-          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px]" style="background:${col}30;color:${col}">${av}</span>
-          <span>${escapeHtml(st.player.name)}</span>
-        </button>`;
-      }).join('');
-      chipsBox.querySelectorAll('.quick-login-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = playersMap.get(btn.dataset.loginId);
-          if (p) loginAs(p.name);
-        });
-      });
-    } else {
-      quickSection.classList.add('hidden');
+  function compressImageViaCanvas(img, maxSize, quality) {
+    let w = img.naturalWidth || img.width;
+    let h = img.naturalHeight || img.height;
+    if (w > maxSize || h > maxSize) {
+      if (w >= h) {
+        h = Math.round((h * maxSize) / w);
+        w = maxSize;
+      } else {
+        w = Math.round((w * maxSize) / h);
+        h = maxSize;
+      }
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, w);
+    canvas.height = Math.max(1, h);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#090f0d';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  function loadImageEl(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Не удалось декодировать изображение'));
+      img.src = src;
+    });
+  }
+
+  async function processPhotoFile(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      throw new Error('Выберите изображение (JPG, PNG, WebP, GIF).');
+    }
+    if (file.type === 'image/svg+xml') {
+      throw new Error('Загрузка SVG-файлов отключена в целях безопасности.');
     }
 
-    // Demo banners / buttons
-    const hasDemo = sessionsList.some(s => s.isDemo) || Array.from(playersMap.values()).some(p => p.isDemo);
-    document.getElementById('demoBanner').classList.toggle('hidden', !hasDemo);
-    document.getElementById('loginDemoBtn').classList.toggle('hidden', playersMap.size > 0);
-    document.getElementById('feedDemoBtn').classList.toggle('hidden', sessionsList.length > 0);
+    const rawUrl = await readFileAsDataUrl(file);
+    // Keep small animated GIFs as-is
+    if (file.type === 'image/gif' && file.size <= 450 * 1024) {
+      return { dataUrl: rawUrl, note: `GIF • ${Math.round(file.size / 1024)} КБ` };
+    }
+
+    const img = await loadImageEl(rawUrl);
+    let dataUrl = compressImageViaCanvas(img, 900, 0.72);
+    let note = file.type === 'image/gif' ? 'GIF сжат в статичный кадр' : 'Сжато 900px';
+
+    if (dataUrl.length > 550000) {
+      dataUrl = compressImageViaCanvas(img, 640, 0.55);
+      note = 'Сжато 640px';
+    }
+    if (dataUrl.length > 750000) {
+      throw new Error('Изображение слишком тяжёлое даже после сжатия. Выберите фото меньшего размера.');
+    }
+    return { dataUrl, note: `${note} • ~${Math.round(dataUrl.length * 0.75 / 1024)} КБ` };
+  }
+
+  /* -------------------------------------------------------------------------
+     RENDERING
+  ------------------------------------------------------------------------- */
+  function renderAll() {
+    updateStorageBadges();
+    const { byPlayer, ranked, totalPlayers } = computeAllStats();
+
+    // Update photo counter badges
+    const pcD = document.getElementById('navPhotoCountDesktop');
+    const pcM = document.getElementById('navPhotoCountMobile');
+    if (pcD) pcD.textContent = String(photosList.length);
+    if (pcM) pcM.textContent = String(photosList.length);
+
+    // Quick login chips
+    const chipsBox = document.getElementById('quickLoginChips');
+    const quickSec = document.getElementById('quickLoginSection');
+    if (chipsBox && quickSec) {
+      if (playersMap.size > 0) {
+        quickSec.classList.remove('hidden');
+        chipsBox.innerHTML = ranked.map(st => {
+          const av = st.player.avatar || '♠';
+          const col = st.player.color || '#22c58b';
+          return `<button type="button" data-login-name="${escapeHtml(st.player.name)}" class="quick-login-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-white transition">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px]" style="background:${escapeHtml(col)}30;color:${escapeHtml(col)}">${escapeHtml(av)}</span>
+            <span>${escapeHtml(st.player.name)}</span>
+          </button>`;
+        }).join('');
+        chipsBox.querySelectorAll('.quick-login-chip').forEach(btn => {
+          btn.addEventListener('click', () => loginAs(btn.dataset.loginName));
+        });
+      } else {
+        quickSec.classList.add('hidden');
+      }
+    }
+
+    // Demo banner
+    const hasDemo = gamesList.some(g => g.isDemo) || photosList.some(p => p.isDemo) || Array.from(playersMap.values()).some(p => p.isDemo);
+    const demoBanner = document.getElementById('demoBanner');
+    if (demoBanner) demoBanner.classList.toggle('hidden', !hasDemo);
 
     if (!currentPlayerId) return;
 
     const myStats = byPlayer.get(currentPlayerId);
     if (myStats) {
-      document.getElementById('headerAvatar').textContent = myStats.player.avatar || '♠';
-      document.getElementById('headerAvatar').style.background = `${myStats.player.color || '#22c58b'}28`;
-      document.getElementById('headerAvatar').style.color = myStats.player.color || '#22c58b';
-      document.getElementById('headerUserName').textContent = myStats.player.name;
+      const ha = document.getElementById('headerAvatar');
+      const hn = document.getElementById('headerUserName');
+      if (ha) {
+        ha.textContent = myStats.player.avatar || '♠';
+        ha.style.background = `${myStats.player.color || '#22c58b'}28`;
+        ha.style.color = myStats.player.color || '#22c58b';
+      }
+      if (hn) hn.textContent = myStats.player.name;
 
       renderCabinet(myStats);
       renderAchievements(myStats);
     }
 
-    renderRating(ranked, totalPlayers);
+    renderRating(ranked);
+    renderPhotos();
     if (activeTab === 'profile' && viewedProfileId) {
       const pStats = byPlayer.get(viewedProfileId);
       if (pStats) renderProfile(pStats, totalPlayers);
@@ -1031,92 +1692,99 @@
 
   function renderCabinet(st) {
     const balEl = document.getElementById('statBalance');
-    balEl.innerHTML = `<span class="${st.net > 0 ? 'text-emerald-300' : st.net < 0 ? 'text-rose-300' : 'text-white'}">${formatChips(st.net, true)}</span>`;
-    document.getElementById('statRank').textContent = st.games > 0 ? `#${st.rank}` : '—';
-    document.getElementById('statGames').textContent = st.games;
+    if (balEl) balEl.innerHTML = `<span class="${st.net > 0 ? 'text-emerald-300' : st.net < 0 ? 'text-rose-300' : 'text-white'}">${formatRub(st.net, true)}</span>`;
+    document.getElementById('statGames').textContent = String(st.games);
     document.getElementById('statWinrate').textContent = `${st.winrate}%`;
-    document.getElementById('statBestGame').textContent = st.games > 0 ? formatChips(st.bestGame, true) : '0 фиш.';
+    document.getElementById('statBestGame').textContent = st.games > 0 ? formatRub(st.bestGame, true) : '0 ₽';
+    document.getElementById('statStreak').textContent = String(st.winStreak);
+    document.getElementById('statAchCount').textContent = `${st.unlockedCount} / ${st.achievements.length}`;
 
-    renderBalanceChart(document.getElementById('cabinetChart'), st.sessions);
+    renderBalanceChart(document.getElementById('cabinetChart'), st.gamesArr);
 
     const listEl = document.getElementById('myHistoryList');
-    document.getElementById('myHistoryCount').textContent = `${st.games} игр`;
+    const sortBtn = document.getElementById('myHistorySortBtn');
+    if (sortBtn) sortBtn.textContent = myHistorySort === 'desc' ? '↓ Сначала новые' : '↑ Сначала старые';
 
-    if (st.sessions.length === 0) {
-      listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Пока нет записанных игр</div>`;
+    if (st.gamesArr.length === 0) {
+      listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Пока нет записанных партий</div>`;
       return;
     }
 
-    const rev = [...st.sessions].reverse();
-    listEl.innerHTML = rev.map(s => {
+    const items = myHistorySort === 'desc' ? [...st.gamesArr].reverse() : st.gamesArr;
+    listEl.innerHTML = items.map(s => {
       const profit = (Number(s.cashOut) || 0) - (Number(s.buyIn) || 0);
       const col = profit > 0 ? 'text-emerald-300' : profit < 0 ? 'text-rose-300' : 'text-slate-300';
       return `
         <div class="glass-soft rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div class="text-xs font-mono text-slate-400 tabular-nums">${formatDateRu(s.date)} ${s.isDemo ? '<span class="text-amber-300/80 ml-1">демо</span>' : ''}</div>
-            <div class="text-[11px] text-slate-300 tabular-nums">Завёл ${formatNum(s.buyIn)} → Вывел ${formatNum(s.cashOut)}</div>
+            <div class="text-xs font-mono text-slate-400 tabular-nums">${escapeHtml(formatDateRu(s.date))}${s.isDemo ? ' <span class="text-amber-300/80">• демо</span>' : ''}</div>
+            <div class="text-[11px] text-slate-300 tabular-nums">Завёл ${formatNum(s.buyIn)} → Вывел ${formatNum(s.cashOut)} ₽</div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span class="font-mono font-extrabold text-sm tabular-nums ${col}">${formatChips(profit, true)}</span>
-            <button data-del-id="${s.id}" title="Удалить запись" class="del-session-btn w-7 h-7 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-xs transition">✕</button>
+            <span class="font-mono font-extrabold text-sm tabular-nums ${col}">${formatRub(profit, true)}</span>
+            <button data-del-game="${escapeHtml(s.id)}" type="button" title="Удалить запись" class="del-game-btn w-7 h-7 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-xs transition">✕</button>
           </div>
         </div>
       `;
     }).join('');
 
-    listEl.querySelectorAll('.del-session-btn').forEach(btn => {
+    listEl.querySelectorAll('.del-game-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const ok = await confirmAction('Удалить запись?', 'Игра будет удалена из вашей статистики и общей таблицы клуба.', 'Удалить');
+        const ok = await confirmAction('Удалить партию?', 'Запись будет удалена из вашей статистики и общей таблицы.', 'Удалить');
         if (!ok) return;
-        await deleteSession(btn.dataset.delId);
+        try {
+          await deleteGameRecord(btn.dataset.delGame);
+          showToast('Партия удалена', '', 'slate', '🗑️');
+          renderAll();
+        } catch (e) {
+          showToast('Не удалось удалить', '', 'coral', '⚠️');
+        }
       });
     });
   }
 
-  function renderRating(ranked, totalPlayers) {
+  function renderRating(ranked) {
     const emptyEl = document.getElementById('emptyClubState');
     const podiumEl = document.getElementById('podiumSection');
     const isEmpty = ranked.length === 0;
     emptyEl.classList.toggle('hidden', !isEmpty);
     podiumEl.classList.toggle('hidden', isEmpty);
 
-    // Podium order visually: 2nd, 1st, 3rd on desktop
     if (!isEmpty) {
       const top3 = ranked.slice(0, 3);
       const slots = [
-        top3[1] ? { st: top3[1], place: 2, cls: 'podium-2 sm:order-1 sm:mt-5', medal: '🥈' } : null,
-        top3[0] ? { st: top3[0], place: 1, cls: 'podium-1 sm:order-2', medal: '🥇' } : null,
-        top3[2] ? { st: top3[2], place: 3, cls: 'podium-3 sm:order-3 sm:mt-8', medal: '🥉' } : null,
+        top3[1] ? { st: top3[1], cls: 'podium-2 sm:order-1 sm:mt-5', medal: '🥈' } : null,
+        top3[0] ? { st: top3[0], cls: 'podium-1 sm:order-2', medal: '🥇' } : null,
+        top3[2] ? { st: top3[2], cls: 'podium-3 sm:order-3 sm:mt-8', medal: '🥉' } : null,
       ].filter(Boolean);
 
-      podiumEl.innerHTML = slots.map(({ st, place, cls, medal }) => {
+      podiumEl.innerHTML = slots.map(({ st, cls, medal }) => {
         const col = st.player.color || '#22c58b';
         return `
-          <div data-open-profile="${st.id}" class="open-profile-trigger cursor-pointer glass rounded-3xl p-5 border text-center transition hover:-translate-y-1 ${cls}">
+          <div data-open-profile="${escapeHtml(st.id)}" class="open-profile-trigger cursor-pointer glass rounded-3xl p-5 border text-center transition hover:-translate-y-1 ${cls}">
             <div class="text-2xl mb-1">${medal}</div>
-            <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl border border-white/15 mb-2.5" style="background:${col}28;color:${col}">
-              ${st.player.avatar || '♠'}
+            <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl border border-white/15 mb-2.5" style="background:${escapeHtml(col)}28;color:${escapeHtml(col)}">
+              ${escapeHtml(st.player.avatar || '♠')}
             </div>
             <div class="font-extrabold text-base text-white truncate">${escapeHtml(st.player.name)}</div>
-            <div class="text-[11px] text-slate-300/80 mb-2">${getPlayerTitle(st.games, st.net)}</div>
-            <div class="font-mono font-extrabold text-lg tabular-nums ${st.net >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatChips(st.net, true)}</div>
-            <div class="text-[11px] text-slate-400 mt-1 tabular-nums">Игр: ${st.games} • Бейджей: ${st.unlockedCount}</div>
+            <div class="text-[11px] text-slate-300/80 mb-2">${escapeHtml(getPlayerTitle(st.games, st.net))}</div>
+            <div class="font-mono font-extrabold text-lg tabular-nums ${st.net >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatRub(st.net, true)}</div>
+            <div class="text-[11px] text-slate-400 mt-1 tabular-nums">Игр: ${st.games} • Ачивок: ${st.unlockedCount}</div>
           </div>
         `;
       }).join('');
     }
 
-    // Sort buttons highlight
     document.querySelectorAll('.sort-btn').forEach(b => {
-      const active = b.dataset.sort === sortMode;
-      b.className = `sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'}`;
+      const act = b.dataset.sort === sortMode;
+      b.className = `sort-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${act ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'}`;
     });
 
     const sorted = [...ranked].sort((a, b) => {
       if (sortMode === 'games') return b.games - a.games || b.net - a.net;
       if (sortMode === 'winrate') return b.winrate - a.winrate || b.games - a.games;
       if (sortMode === 'best') return b.bestGame - a.bestGame || b.net - a.net;
+      if (sortMode === 'badges') return b.unlockedCount - a.unlockedCount || b.net - a.net;
       return b.net - a.net || b.games - a.games;
     });
 
@@ -1127,43 +1795,36 @@
       tbody.innerHTML = sorted.map((st, idx) => {
         const col = st.player.color || '#22c58b';
         const isMe = st.id === currentPlayerId;
-        const previewBadges = st.achievements.filter(a => a.unlocked).slice(0, 4).map(a => `<span title="${a.title}" class="inline-block text-sm">${a.icon}</span>`).join('');
+        const preview = st.achievements.filter(a => a.unlocked).slice(0, 4).map(a => `<span title="${escapeHtml(a.title)}" class="text-sm">${escapeHtml(a.icon)}</span>`).join('');
         return `
-          <tr data-open-profile="${st.id}" class="open-profile-trigger cursor-pointer hover:bg-white/5 transition ${isMe ? 'bg-emerald-500/8' : ''}">
+          <tr data-open-profile="${escapeHtml(st.id)}" class="open-profile-trigger cursor-pointer hover:bg-white/5 transition ${isMe ? 'bg-emerald-500/8' : ''}">
             <td class="py-3 px-3 font-mono font-bold text-slate-300 tabular-nums">${idx + 1}</td>
             <td class="py-3 px-3">
               <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-base shrink-0" style="background:${col}28;color:${col}">${st.player.avatar || '♠'}</span>
+                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-base shrink-0" style="background:${escapeHtml(col)}28;color:${escapeHtml(col)}">${escapeHtml(st.player.avatar || '♠')}</span>
                 <div class="min-w-0">
-                  <div class="font-bold text-white truncate">${escapeHtml(st.player.name)} ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 ml-1">Вы</span>' : ''}</div>
-                  <div class="text-[11px] text-slate-400">${getPlayerTitle(st.games, st.net)}</div>
+                  <div class="font-bold text-white truncate">${escapeHtml(st.player.name)}${isMe ? ' <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 ml-1">Вы</span>' : ''}</div>
+                  <div class="text-[11px] text-slate-400">${escapeHtml(getPlayerTitle(st.games, st.net))}</div>
                 </div>
               </div>
             </td>
-            <td class="py-3 px-3 text-right font-mono font-extrabold tabular-nums ${st.net > 0 ? 'text-emerald-300' : st.net < 0 ? 'text-rose-300' : 'text-slate-300'}">${formatChips(st.net, true)}</td>
+            <td class="py-3 px-3 text-right font-mono font-extrabold tabular-nums ${st.net > 0 ? 'text-emerald-300' : st.net < 0 ? 'text-rose-300' : 'text-slate-300'}">${formatRub(st.net, true)}</td>
             <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.games}</td>
             <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.winrate}%</td>
-            <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.games > 0 ? formatChips(st.bestGame, true) : '—'}</td>
-            <td class="py-3 px-3">
-              <div class="flex items-center gap-1">${previewBadges}<span class="text-[11px] text-slate-400 font-mono ml-1">${st.unlockedCount}/25</span></div>
-            </td>
+            <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.games > 0 ? formatRub(st.bestGame, true) : '—'}</td>
+            <td class="py-3 px-3"><div class="flex items-center gap-1">${preview}<span class="text-[11px] text-slate-400 font-mono ml-1">${st.unlockedCount}/${st.achievements.length}</span></div></td>
           </tr>
         `;
       }).join('');
     }
 
-    // Bind profile click triggers
     document.querySelectorAll('.open-profile-trigger').forEach(el => {
       el.addEventListener('click', () => openProfile(el.dataset.openProfile));
     });
 
-    // Club feed (latest 10 games)
+    // Feed
     const feedEl = document.getElementById('clubFeedList');
-    const latest = [...sessionsList].sort((a, b) => {
-      if (a.date !== b.date) return b.date.localeCompare(a.date);
-      return (b.createdAt || 0) - (a.createdAt || 0);
-    }).slice(0, 10);
-
+    const latest = [...gamesList].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 10);
     if (latest.length === 0) {
       feedEl.innerHTML = `<div class="text-sm text-slate-500 py-4 col-span-2 text-center">Партии пока не записаны</div>`;
     } else {
@@ -1173,19 +1834,265 @@
         return `
           <div class="glass-soft rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0" style="background:${p.color || '#22c58b'}28;color:${p.color || '#22c58b'}">${p.avatar || '♠'}</span>
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0" style="background:${escapeHtml(p.color || '#22c58b')}28;color:${escapeHtml(p.color || '#22c58b')}">${escapeHtml(p.avatar || '♠')}</span>
               <div class="min-w-0">
                 <div class="text-sm font-bold text-white truncate">${escapeHtml(p.name)}</div>
-                <div class="text-[11px] text-slate-400 font-mono tabular-nums">${formatDateRu(s.date)} • ${formatNum(s.buyIn)} → ${formatNum(s.cashOut)}</div>
+                <div class="text-[11px] text-slate-400 font-mono tabular-nums">${escapeHtml(formatDateRu(s.date))} • ${formatNum(s.buyIn)} → ${formatNum(s.cashOut)} ₽</div>
               </div>
             </div>
-            <span class="font-mono font-extrabold text-sm tabular-nums shrink-0 ${profit > 0 ? 'text-emerald-300' : profit < 0 ? 'text-rose-300' : 'text-slate-300'}">${formatChips(profit, true)}</span>
+            <span class="font-mono font-extrabold text-sm tabular-nums shrink-0 ${profit > 0 ? 'text-emerald-300' : profit < 0 ? 'text-rose-300' : 'text-slate-300'}">${formatRub(profit, true)}</span>
           </div>
         `;
       }).join('');
     }
   }
 
+  /* -------------------------------------------------------------------------
+     PHOTO FEED RENDERING & REACTIONS
+  ------------------------------------------------------------------------- */
+  function countTotalReactions(ph) {
+    const r = ph.reactions || {};
+    return REACTION_EMOJIS.reduce((sum, e) => sum + (Array.isArray(r[e]) ? r[e].length : 0), 0);
+  }
+
+  function getFilteredPhotos() {
+    const q = photoSearch.trim().toLowerCase();
+    const filtered = photosList.filter(ph => {
+      if (photoTagFilter !== 'Все' && ph.tag !== photoTagFilter) return false;
+      if (photoOnlyMine && ph.authorId !== currentPlayerId) return false;
+      if (q) {
+        const p = playersMap.get(ph.authorId);
+        const authorName = (p ? p.name : (ph.authorName || '')).toLowerCase();
+        const cap = (ph.caption || '').toLowerCase();
+        if (!cap.includes(q) && !authorName.includes(q)) return false;
+      }
+      return true;
+    });
+    filtered.sort((a, b) => {
+      if (photoSort === 'popular') {
+        const diff = countTotalReactions(b) - countTotalReactions(a);
+        if (diff !== 0) return diff;
+      }
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    return filtered;
+  }
+
+  function renderReactionButtons(ph, isCompact = false) {
+    const r = ph.reactions || {};
+    return REACTION_EMOJIS.map(emoji => {
+      const arr = Array.isArray(r[emoji]) ? r[emoji] : [];
+      const active = currentPlayerId && arr.includes(currentPlayerId);
+      return `<button type="button" data-react-photo="${escapeHtml(ph.id)}" data-react-emoji="${emoji}" class="photo-react-btn inline-flex items-center gap-1 ${isCompact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1 text-xs'} rounded-xl border font-bold transition ${
+        active
+          ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200'
+          : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+      }"><span>${emoji}</span><span class="font-mono tabular-nums">${arr.length}</span></button>`;
+    }).join('');
+  }
+
+  function renderPhotos() {
+    // View mode toggle buttons
+    const vf = document.getElementById('viewFeedBtn');
+    const vg = document.getElementById('viewGridBtn');
+    if (vf && vg) {
+      vf.className = `photo-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${photoViewMode === 'feed' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:bg-white/10'}`;
+      vg.className = `photo-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${photoViewMode === 'grid' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:bg-white/10'}`;
+    }
+
+    // Tag filter chips
+    const tf = document.getElementById('photoTagFilters');
+    if (tf) {
+      tf.innerHTML = PHOTO_TAGS.map(tag => {
+        const act = tag === photoTagFilter;
+        return `<button type="button" data-ptag="${escapeHtml(tag)}" class="ptag-chip px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+          act ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+        }">${escapeHtml(tag)}</button>`;
+      }).join('');
+      tf.querySelectorAll('.ptag-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          photoTagFilter = btn.dataset.ptag;
+          renderPhotos();
+        });
+      });
+    }
+
+    const container = document.getElementById('photosContainer');
+    if (!container) return;
+
+    const list = getFilteredPhotos();
+    currentLightboxIds = list.map(p => p.id);
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="glass rounded-3xl p-10 text-center">
+          <div class="text-4xl mb-2">📸</div>
+          <h3 class="text-lg font-extrabold text-white">Фото пока нет</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 mb-4">Загрузите первый кадр с игрового стола, победного стека или мем из гаража.</p>
+          <button id="emptyUploadFocusBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
+            Загрузить первое фото
+          </button>
+        </div>`;
+      const btn = document.getElementById('emptyUploadFocusBtn');
+      if (btn) btn.addEventListener('click', () => document.getElementById('photoFileInput')?.click());
+      return;
+    }
+
+    if (photoViewMode === 'grid') {
+      container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${list.map(ph => {
+        const p = playersMap.get(ph.authorId) || { name: ph.authorName || 'Игрок', avatar: '♠', color: '#22c58b' };
+        const canDel = ph.authorId === currentPlayerId;
+        return `
+          <article class="glass rounded-2xl overflow-hidden border border-white/10 flex flex-col">
+            <div class="relative aspect-[4/3] bg-black/50 cursor-pointer open-lb-btn" data-lb-id="${escapeHtml(ph.id)}">
+              <img src="${escapeHtml(ph.imageDataUrl)}" alt="${escapeHtml(ph.caption || ph.tag || 'Фото')}" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/65 text-emerald-300 border border-white/15 backdrop-blur-sm">${escapeHtml(ph.tag || 'Гараж')}</span>
+              ${ph.isDemo ? '<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/80 text-slate-950">демо</span>' : ''}
+            </div>
+            <div class="p-3.5 flex flex-col gap-2.5 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" data-open-profile="${escapeHtml(ph.authorId)}" class="open-profile-trigger flex items-center gap-2 min-w-0 text-left hover:opacity-85 transition">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0" style="background:${escapeHtml(p.color || '#22c58b')}28;color:${escapeHtml(p.color || '#22c58b')}">${escapeHtml(p.avatar || '♠')}</span>
+                  <span class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</span>
+                </button>
+                ${canDel ? `<button type="button" data-del-photo="${escapeHtml(ph.id)}" title="Удалить фото" class="del-photo-btn w-7 h-7 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-xs transition shrink-0">🗑</button>` : ''}
+              </div>
+              ${ph.caption ? `<p class="text-xs text-slate-200 leading-snug line-clamp-2 break-words">${escapeHtml(ph.caption)}</p>` : ''}
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5">
+                <div class="flex items-center gap-1">${renderReactionButtons(ph, true)}</div>
+                <span class="text-[10px] font-mono text-slate-400">${escapeHtml(formatDateTimeRu(ph.createdAt))}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    } else {
+      container.innerHTML = `<div class="max-w-2xl mx-auto space-y-5">${list.map(ph => {
+        const p = playersMap.get(ph.authorId) || { name: ph.authorName || 'Игрок', avatar: '♠', color: '#22c58b' };
+        const canDel = ph.authorId === currentPlayerId;
+        return `
+          <article class="glass rounded-3xl overflow-hidden border border-white/10">
+            <div class="px-4 py-3 flex items-center justify-between gap-2 border-b border-white/5">
+              <button type="button" data-open-profile="${escapeHtml(ph.authorId)}" class="open-profile-trigger flex items-center gap-2.5 min-w-0 text-left hover:opacity-85 transition">
+                <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background:${escapeHtml(p.color || '#22c58b')}28;color:${escapeHtml(p.color || '#22c58b')}">${escapeHtml(p.avatar || '♠')}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white truncate">${escapeHtml(p.name)}</div>
+                  <div class="text-[11px] text-slate-400 font-mono">${escapeHtml(formatDateTimeRu(ph.createdAt))}${ph.isDemo ? ' • демо' : ''}</div>
+                </div>
+              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">${escapeHtml(ph.tag || 'Гараж')}</span>
+                ${canDel ? `<button type="button" data-del-photo="${escapeHtml(ph.id)}" title="Удалить фото" class="del-photo-btn w-8 h-8 rounded-xl bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-sm transition">🗑</button>` : ''}
+              </div>
+            </div>
+            <div class="bg-black/45 flex items-center justify-center cursor-pointer open-lb-btn" data-lb-id="${escapeHtml(ph.id)}">
+              <img src="${escapeHtml(ph.imageDataUrl)}" alt="${escapeHtml(ph.caption || ph.tag || 'Фото')}" class="max-h-[460px] w-full object-contain" loading="lazy" />
+            </div>
+            <div class="p-4 space-y-3">
+              ${ph.caption ? `<p class="text-sm text-slate-100 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(ph.caption)}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-2">${renderReactionButtons(ph, false)}</div>
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    bindPhotoCardEvents(container);
+  }
+
+  function bindPhotoCardEvents(scopeEl) {
+    scopeEl.querySelectorAll('.open-profile-trigger').forEach(el => {
+      el.addEventListener('click', () => openProfile(el.dataset.openProfile));
+    });
+    scopeEl.querySelectorAll('.open-lb-btn').forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.lbId));
+    });
+    scopeEl.querySelectorAll('.photo-react-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleReaction(btn.dataset.reactPhoto, btn.dataset.reactEmoji);
+      });
+    });
+    scopeEl.querySelectorAll('.del-photo-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const ok = await confirmAction('Удалить фото?', 'Публикация будет удалена из «Ленты фото» без возможности восстановления.', 'Удалить');
+        if (!ok) return;
+        try {
+          await deletePhotoRecord(btn.dataset.delPhoto);
+          showToast('Фото удалено', '', 'slate', '🗑️');
+          renderAll();
+        } catch (err) {
+          showToast('Не удалось удалить фото', '', 'coral', '⚠️');
+        }
+      });
+    });
+  }
+
+  async function toggleReaction(photoId, emoji) {
+    if (!currentPlayerId) return;
+    const ph = photosList.find(x => x.id === photoId);
+    if (!ph) return;
+    const reactions = { ...(ph.reactions || {}) };
+    const list = Array.isArray(reactions[emoji]) ? [...reactions[emoji]] : [];
+    const idx = list.indexOf(currentPlayerId);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.push(currentPlayerId);
+    reactions[emoji] = list;
+    try {
+      await updatePhotoReactions(photoId, reactions);
+      renderPhotos();
+      if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+        updateLightboxContent();
+      }
+    } catch (e) {
+      showToast('Не удалось сохранить реакцию', '', 'coral', '⚠️');
+    }
+  }
+
+  function openLightbox(photoId) {
+    const idx = currentLightboxIds.indexOf(photoId);
+    currentLightboxIndex = idx >= 0 ? idx : 0;
+    const modal = document.getElementById('lightboxModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    updateLightboxContent();
+  }
+
+  function closeLightbox() {
+    const modal = document.getElementById('lightboxModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function updateLightboxContent() {
+    const id = currentLightboxIds[currentLightboxIndex];
+    const ph = photosList.find(p => p.id === id);
+    if (!ph) return closeLightbox();
+    const p = playersMap.get(ph.authorId) || { name: ph.authorName || 'Игрок', avatar: '♠', color: '#22c58b' };
+    document.getElementById('lbImage').src = ph.imageDataUrl;
+    document.getElementById('lbImage').alt = ph.caption || ph.tag || 'Фото';
+    const av = document.getElementById('lbAuthorAvatar');
+    av.textContent = p.avatar || '♠';
+    av.style.background = `${p.color || '#22c58b'}28`;
+    av.style.color = p.color || '#22c58b';
+    document.getElementById('lbAuthorName').textContent = p.name;
+    document.getElementById('lbMeta').textContent = formatDateTimeRu(ph.createdAt);
+    document.getElementById('lbTag').textContent = ph.tag || 'Гараж';
+    const cap = document.getElementById('lbCaption');
+    cap.textContent = ph.caption || '';
+    cap.classList.toggle('hidden', !ph.caption);
+
+    const lr = document.getElementById('lbReactions');
+    lr.innerHTML = renderReactionButtons(ph, false);
+    lr.querySelectorAll('.photo-react-btn').forEach(btn => {
+      btn.addEventListener('click', () => toggleReaction(btn.dataset.reactPhoto, btn.dataset.reactEmoji));
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+     ACHIEVEMENTS & PROFILE RENDERING
+  ------------------------------------------------------------------------- */
   function renderAchievements(st) {
     document.getElementById('achProgressText').textContent = `Открыто ${st.unlockedCount} из ${st.achievements.length}`;
     document.getElementById('achProgressBar').style.width = `${Math.round((st.unlockedCount / st.achievements.length) * 100)}%`;
@@ -1213,28 +2120,27 @@
       return `
         <div class="rounded-2xl p-4 border transition ${rm.cls} ${a.unlocked ? '' : 'locked-badge'}">
           <div class="flex items-start justify-between gap-2 mb-2">
-            <div class="w-11 h-11 rounded-xl bg-black/30 border border-white/10 flex items-center justify-center text-2xl">${a.icon}</div>
+            <div class="w-11 h-11 rounded-xl bg-black/30 border border-white/10 flex items-center justify-center text-2xl">${escapeHtml(a.icon)}</div>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${rm.pill}">${rm.label}</span>
           </div>
-          <div class="font-extrabold text-sm text-white">${a.title}</div>
-          <div class="text-xs text-slate-300/80 mt-0.5 leading-snug">${a.desc}</div>
+          <div class="font-extrabold text-sm text-white">${escapeHtml(a.title)}</div>
+          <div class="text-xs text-slate-300/80 mt-0.5 leading-snug">${escapeHtml(a.desc)}</div>
           ${a.unlocked
-            ? `<div class="mt-3 text-[11px] font-bold text-emerald-300 flex items-center gap-1">✓ Получено</div>`
+            ? `<div class="mt-3 text-[11px] font-bold text-emerald-300">✓ Получено</div>`
             : `<div class="mt-3">
-                 <div class="flex justify-between text-[10px] font-mono text-slate-400 mb-1 tabular-nums">
-                   <span>Прогресс</span><span>${formatNum(Math.min(a.cur, a.target))} / ${formatNum(a.target)}</span>
-                 </div>
-                 <div class="h-1.5 rounded-full bg-black/45 overflow-hidden">
-                   <div class="h-full bg-emerald-400" style="width:${a.pct}%"></div>
-                 </div>
-               </div>`
-          }
+                <div class="flex justify-between text-[10px] font-mono text-slate-400 mb-1 tabular-nums">
+                  <span>Прогресс</span><span>${formatNum(Math.min(a.cur, a.target))} / ${formatNum(a.target)}</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-black/45 overflow-hidden">
+                  <div class="h-full bg-emerald-400" style="width:${a.pct}%"></div>
+                </div>
+              </div>`}
         </div>
       `;
     }).join('');
   }
 
-  function renderProfile(st, totalPlayers) {
+  function renderProfile(st) {
     const col = st.player.color || '#22c58b';
     const bigAv = document.getElementById('profileAvatarBig');
     bigAv.textContent = st.player.avatar || '♠';
@@ -1242,39 +2148,39 @@
     bigAv.style.color = col;
     document.getElementById('profileName').textContent = st.player.name;
     document.getElementById('profileRankBadge').textContent = getPlayerTitle(st.games, st.net);
-    document.getElementById('profileMeta').textContent = `Место в клубе: ${st.games > 0 ? '#' + st.rank : '—'} • Бейджей: ${st.unlockedCount}/25`;
+    document.getElementById('profileMeta').textContent = `Место: ${st.games > 0 ? '#' + st.rank : '—'} • Ачивок: ${st.unlockedCount}/${st.achievements.length} • Фото: ${st.photosCount}`;
 
     const isOwn = st.id === currentPlayerId;
     const cust = document.getElementById('profileCustomizePanel');
     cust.classList.toggle('hidden', !isOwn);
     if (isOwn) {
       const avP = document.getElementById('avatarPicker');
-      avP.innerHTML = AVATARS.map(av => `<button data-av="${av}" class="w-8 h-8 rounded-lg text-base border transition ${st.player.avatar === av ? 'border-emerald-400 bg-emerald-500/20' : 'border-white/10 bg-black/30 hover:bg-white/10'}">${av}</button>`).join('');
+      avP.innerHTML = AVATARS.map(av => `<button type="button" data-av="${escapeHtml(av)}" class="w-8 h-8 rounded-lg text-base border transition ${st.player.avatar === av ? 'border-emerald-400 bg-emerald-500/20' : 'border-white/10 bg-black/30 hover:bg-white/10'}">${escapeHtml(av)}</button>`).join('');
       avP.querySelectorAll('button').forEach(b => b.addEventListener('click', () => updateProfileLook({ avatar: b.dataset.av })));
 
       const cP = document.getElementById('colorPicker');
-      cP.innerHTML = ACCENT_COLORS.map(c => `<button data-col="${c}" class="w-6 h-6 rounded-full border-2 transition ${st.player.color === c ? 'border-white scale-110' : 'border-transparent opacity-80'}" style="background:${c}"></button>`).join('');
+      cP.innerHTML = ACCENT_COLORS.map(c => `<button type="button" data-col="${escapeHtml(c)}" class="w-6 h-6 rounded-full border-2 transition ${st.player.color === c ? 'border-white scale-110' : 'border-transparent opacity-80'}" style="background:${escapeHtml(c)}"></button>`).join('');
       cP.querySelectorAll('button').forEach(b => b.addEventListener('click', () => updateProfileLook({ color: b.dataset.col })));
     }
 
     document.getElementById('profileStatsGrid').innerHTML = `
-      <div class="glass-soft rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Общий баланс</div><div class="mt-1 font-mono font-extrabold text-lg tabular-nums ${st.net >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatChips(st.net, true)}</div></div>
+      <div class="glass-soft rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Общий баланс</div><div class="mt-1 font-mono font-extrabold text-lg tabular-nums ${st.net >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatRub(st.net, true)}</div></div>
       <div class="glass-soft rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Игр сыграно</div><div class="mt-1 font-mono font-extrabold text-lg tabular-nums text-white">${st.games}</div></div>
       <div class="glass-soft rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Винрейт</div><div class="mt-1 font-mono font-extrabold text-lg tabular-nums text-white">${st.winrate}%</div></div>
-      <div class="glass-soft rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Лучшая игра</div><div class="mt-1 font-mono font-extrabold text-lg tabular-nums text-club-gold">${st.games > 0 ? formatChips(st.bestGame, true) : '—'}</div></div>
+      <div class="glass-soft rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Лучшая игра</div><div class="mt-1 font-mono font-extrabold text-lg tabular-nums text-garage-brass">${st.games > 0 ? formatRub(st.bestGame, true) : '—'}</div></div>
     `;
 
-    renderBalanceChart(document.getElementById('profileChart'), st.sessions);
+    renderBalanceChart(document.getElementById('profileChart'), st.gamesArr);
 
     const hist = document.getElementById('profileHistory');
-    hist.innerHTML = st.sessions.length === 0
-      ? `<div class="text-xs text-slate-500 py-6 text-center">Игр пока нет</div>`
-      : [...st.sessions].reverse().map(s => {
+    hist.innerHTML = st.gamesArr.length === 0
+      ? `<div class="text-xs text-slate-500 py-6 text-center">Партий пока нет</div>`
+      : [...st.gamesArr].reverse().map(s => {
           const p = (Number(s.cashOut) || 0) - (Number(s.buyIn) || 0);
           return `<div class="glass-soft rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-            <span class="font-mono text-slate-400">${formatDateRu(s.date)}</span>
-            <span class="font-mono text-slate-300">${formatNum(s.buyIn)} → ${formatNum(s.cashOut)}</span>
-            <span class="font-mono font-bold ${p >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatChips(p, true)}</span>
+            <span class="font-mono text-slate-400">${escapeHtml(formatDateRu(s.date))}</span>
+            <span class="font-mono text-slate-300">${formatNum(s.buyIn)} → ${formatNum(s.cashOut)} ₽</span>
+            <span class="font-mono font-bold ${p >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatRub(p, true)}</span>
           </div>`;
         }).join('');
 
@@ -1283,108 +2189,53 @@
     bg.innerHTML = unlocked.length === 0
       ? `<div class="col-span-full text-xs text-slate-500 py-4 text-center">Открытых бейджей пока нет</div>`
       : unlocked.map(a => `<div class="rounded-xl p-3 border ${RARITY_META[a.rarity].cls} flex items-center gap-2.5">
-          <span class="text-xl">${a.icon}</span>
-          <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">${a.title}</div><div class="text-[10px] text-slate-300/80">${RARITY_META[a.rarity].label}</div></div>
+          <span class="text-xl">${escapeHtml(a.icon)}</span>
+          <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">${escapeHtml(a.title)}</div><div class="text-[10px] text-slate-300/80">${RARITY_META[a.rarity].label}</div></div>
         </div>`).join('');
-  }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const myPhotos = photosList.filter(p => p.authorId === st.id).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const pg = document.getElementById('profilePhotosGrid');
+    if (myPhotos.length === 0) {
+      pg.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-4 text-center">Фотографий пока нет</div>`;
+    } else {
+      currentLightboxIds = myPhotos.map(p => p.id);
+      pg.innerHTML = myPhotos.map(ph => `
+        <div class="aspect-square rounded-2xl overflow-hidden border border-white/10 bg-black/40 cursor-pointer open-lb-btn" data-lb-id="${escapeHtml(ph.id)}">
+          <img src="${escapeHtml(ph.imageDataUrl)}" alt="${escapeHtml(ph.caption || ph.tag || 'Фото')}" class="w-full h-full object-cover hover:scale-105 transition" loading="lazy" />
+        </div>`).join('');
+      pg.querySelectorAll('.open-lb-btn').forEach(el => {
+        el.addEventListener('click', () => openLightbox(el.dataset.lbId));
+      });
+    }
   }
 
   /* -------------------------------------------------------------------------
-     NAVIGATION & TABS
+     NAVIGATION & LOGIN
   ------------------------------------------------------------------------- */
   function switchTab(tab) {
     activeTab = tab;
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-    document.getElementById(`tab-${tab}`).classList.remove('hidden');
+    const target = document.getElementById(`tab-${tab}`);
+    if (target) target.classList.remove('hidden');
 
     document.querySelectorAll('.nav-tab').forEach(b => {
       const act = b.dataset.tab === tab;
-      b.className = `nav-tab px-4 py-1.5 rounded-lg text-sm font-bold transition ${act ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:text-white hover:bg-white/5'}`;
+      b.className = `nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap inline-flex items-center gap-1.5 ${
+        act ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:text-white hover:bg-white/5'
+      }`;
     });
     document.querySelectorAll('.nav-tab-mobile').forEach(b => {
       const act = b.dataset.tab === tab;
-      b.className = `nav-tab-mobile flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl text-[11px] font-bold transition ${act ? 'text-emerald-300 bg-emerald-500/15' : 'text-slate-400'}`;
+      b.className = `nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap relative ${
+        act ? 'text-emerald-300 bg-emerald-500/15' : 'text-slate-400'
+      }`;
     });
-
     renderAll();
   }
 
   function openProfile(playerId) {
     viewedProfileId = playerId;
     switchTab('profile');
-  }
-
-  /* -------------------------------------------------------------------------
-     FIRESTORE OPERATIONS
-  ------------------------------------------------------------------------- */
-  function playersCol() {
-    return collection(db, 'artifacts', appId, 'public', 'data', 'players');
-  }
-  function sessionsCol() {
-    return collection(db, 'artifacts', appId, 'public', 'data', 'sessions');
-  }
-
-  async function initFirebase() {
-    if (!firebaseConfig) {
-      document.getElementById('errorNotice').classList.remove('hidden');
-      document.getElementById('errorNoticeText').textContent = 'Конфигурация облака не найдена.';
-      return;
-    }
-    try {
-      setLoading(true, 'Подключение к клубу...');
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-      auth = getAuth(app);
-
-      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-        await signInWithCustomToken(auth, __initial_auth_token);
-      } else {
-        await signInAnonymously(auth);
-      }
-
-      currentAuthUser = auth.currentUser;
-      subscribeData();
-
-      // Auto-login from localStorage
-      const savedName = localStorage.getItem(LAST_LOGIN_KEY);
-      if (savedName) {
-        await loginAs(savedName, true);
-      }
-    } catch (err) {
-      console.error('Firebase init error:', err);
-      document.getElementById('errorNotice').classList.remove('hidden');
-      document.getElementById('errorNoticeText').textContent = 'Ошибка соединения с облачной базой. Проверьте интернет.';
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  function subscribeData() {
-    if (!currentAuthUser) return;
-    if (unsubPlayers) unsubPlayers();
-    if (unsubSessions) unsubSessions();
-
-    unsubPlayers = onSnapshot(playersCol(), (snap) => {
-      playersMap.clear();
-      snap.forEach(d => playersMap.set(d.id, { id: d.id, ...d.data() }));
-      document.getElementById('errorNotice').classList.add('hidden');
-      renderAll();
-    }, (err) => {
-      console.error('Players snapshot error:', err);
-      document.getElementById('errorNotice').classList.remove('hidden');
-    });
-
-    unsubSessions = onSnapshot(sessionsCol(), (snap) => {
-      sessionsList = [];
-      snap.forEach(d => sessionsList.push({ id: d.id, ...d.data() }));
-      renderAll();
-    }, (err) => {
-      console.error('Sessions snapshot error:', err);
-      document.getElementById('errorNotice').classList.remove('hidden');
-    });
   }
 
   async function loginAs(rawName, silent = false) {
@@ -1400,79 +2251,92 @@
     }
     document.getElementById('loginError').classList.add('hidden');
 
-    if (!playersMap.has(id) && currentAuthUser) {
+    if (!playersMap.has(id)) {
+      const color = ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)];
+      const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
       try {
-        setLoading(true, 'Создание профиля...');
-        const color = ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)];
-        const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
-        const pData = { name: cleanName, avatar, color, createdAt: Date.now(), isDemo: false };
-        await setDoc(doc(playersCol(), id), pData);
-        playersMap.set(id, { id, ...pData });
+        await upsertPlayer({ id, name: cleanName, avatar, color, createdAt: Date.now(), isDemo: false });
       } catch (e) {
-        console.error(e);
-        showToast('Не удалось создать профиль', 'Попробуйте ещё раз', 'coral', '⚠️');
+        showToast('Не удалось создать профиль', '', 'coral', '⚠️');
         return;
-      } finally {
-        setLoading(false);
       }
     }
 
     currentPlayerId = id;
-    localStorage.setItem(LAST_LOGIN_KEY, cleanName);
+    safeLsSet(LS_LAST_LOGIN, playersMap.get(id)?.name || cleanName);
+    // Mark current achievements as already seen on login (prevents spam)
+    markCurrentAchievementsSeen(id);
+
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('appShell').classList.remove('hidden');
     document.getElementById('gameDate').value = getLocalToday();
     switchTab('cabinet');
   }
 
-  async function updateProfileLook(patch) {
-    if (!currentAuthUser || !currentPlayerId) return;
-    const p = playersMap.get(currentPlayerId);
-    if (!p) return;
-    const updated = { ...p, ...patch };
-    delete updated.id;
-    try {
-      await setDoc(doc(playersCol(), currentPlayerId), updated);
-      showToast('Профиль обновлён', '', 'emerald', '🎨');
-    } catch (e) {
-      showToast('Ошибка сохранения', '', 'coral', '⚠️');
+  async function tryAutoLogin() {
+    const savedName = safeLsGet(LS_LAST_LOGIN, '');
+    if (savedName) {
+      await loginAs(savedName, true);
+    } else {
+      renderAll();
     }
   }
 
-  async function deleteSession(sessionId) {
-    if (!currentAuthUser) return;
+  async function updateProfileLook(patch) {
+    if (!currentPlayerId) return;
+    const p = playersMap.get(currentPlayerId);
+    if (!p) return;
     try {
-      setLoading(true, 'Удаление...');
-      await deleteDoc(doc(sessionsCol(), sessionId));
-      showToast('Игра удалена', '', 'slate', '🗑️');
+      await upsertPlayer({ ...p, ...patch });
+      showToast('Профиль обновлён', '', 'emerald', '🎨');
+      renderAll();
     } catch (e) {
-      showToast('Не удалось удалить', '', 'coral', '⚠️');
-    } finally {
-      setLoading(false);
+      showToast('Ошибка сохранения профиля', '', 'coral', '⚠️');
     }
+  }
+
+  /* -------------------------------------------------------------------------
+     DEMO DATA (inline SVG data URLs — zero external URLs)
+  ------------------------------------------------------------------------- */
+  function makeDemoSvgDataUrl(title, subtitle, accent = '#22c58b', icon = '♠') {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f231c"/>
+          <stop offset="100%" stop-color="#07100c"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="500" fill="url(#bg)"/>
+      <rect x="28" y="28" width="744" height="444" rx="28" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="400" y="210" text-anchor="middle" font-size="110" fill="${accent}">${icon}</text>
+      <text x="400" y="310" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="40" fill="#f1f5f9">${title}</text>
+      <text x="400" y="362" text-anchor="middle" font-family="monospace" font-size="22" fill="#94a3b8">${subtitle}</text>
+      <text x="400" y="435" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="${accent}" opacity="0.85">ГАРАЖНЫЙ ПОКЕР • УСЛОВНЫЕ ФИШКИ (₽)</text>
+    </svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
   async function loadDemoData() {
-    if (!currentAuthUser) return;
+    setLoading(true, 'Загрузка демо-данных...');
     try {
-      setLoading(true, 'Загрузка демо-данных...');
       const demoPlayers = [
-        { id: 'demo_maksim', name: 'Максим', avatar: '👑', color: '#e8b95b', isDemo: true },
-        { id: 'demo_denis',  name: 'Денис',  avatar: '🦊', color: '#22c58b', isDemo: true },
-        { id: 'demo_artem',  name: 'Артём',  avatar: '🔥', color: '#38bdf8', isDemo: true },
-        { id: 'demo_kirill', name: 'Кирилл', avatar: '🐺', color: '#a78bfa', isDemo: true },
-        { id: 'demo_olga',   name: 'Ольга',  avatar: '🍀', color: '#f472b6', isDemo: true },
+        { id: 'demo_maksim', name: 'Максим', avatar: '👑', color: '#e2b153', isDemo: true, createdAt: Date.now() - 100000 },
+        { id: 'demo_denis',  name: 'Денис',  avatar: '🦊', color: '#22c58b', isDemo: true, createdAt: Date.now() - 90000 },
+        { id: 'demo_artem',  name: 'Артём',  avatar: '🔥', color: '#38bdf8', isDemo: true, createdAt: Date.now() - 80000 },
+        { id: 'demo_kirill', name: 'Кирилл', avatar: '🐺', color: '#a78bfa', isDemo: true, createdAt: Date.now() - 70000 },
+        { id: 'demo_olga',   name: 'Ольга',  avatar: '🍀', color: '#f472b6', isDemo: true, createdAt: Date.now() - 60000 },
       ];
       for (const p of demoPlayers) {
-        await setDoc(doc(playersCol(), p.id), { ...p, createdAt: Date.now() });
+        await upsertPlayer(p);
       }
-      const today = getLocalToday();
+
       const mkDate = (daysAgo) => {
         const d = new Date();
         d.setDate(d.getDate() - daysAgo);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       };
-      const demoSessions = [
+
+      const demoGames = [
         { playerId: 'demo_maksim', playerName: 'Максим', date: mkDate(14), buyIn: 1000, cashOut: 2600 },
         { playerId: 'demo_maksim', playerName: 'Максим', date: mkDate(10), buyIn: 1500, cashOut: 3200 },
         { playerId: 'demo_maksim', playerName: 'Максим', date: mkDate(6),  buyIn: 2000, cashOut: 5200 },
@@ -1482,16 +2346,44 @@
         { playerId: 'demo_denis',  playerName: 'Денис',  date: mkDate(3),  buyIn: 1000, cashOut: 1080 },
         { playerId: 'demo_artem',  playerName: 'Артём',  date: mkDate(11), buyIn: 1000, cashOut: 1000 },
         { playerId: 'demo_artem',  playerName: 'Артём',  date: mkDate(5),  buyIn: 1000, cashOut: 1700 },
-        { playerId: 'demo_artem',  playerName: 'Артём',  date: today,      buyIn: 1000, cashOut: 1450 },
+        { playerId: 'demo_artem',  playerName: 'Артём',  date: mkDate(0),  buyIn: 1000, cashOut: 1450 },
         { playerId: 'demo_kirill', playerName: 'Кирилл', date: mkDate(9),  buyIn: 1000, cashOut: 400 },
         { playerId: 'demo_kirill', playerName: 'Кирилл', date: mkDate(4),  buyIn: 1000, cashOut: 1200 },
         { playerId: 'demo_olga',   playerName: 'Ольга',  date: mkDate(8),  buyIn: 1000, cashOut: 200 },
         { playerId: 'demo_olga',   playerName: 'Ольга',  date: mkDate(1),  buyIn: 1000, cashOut: 600 },
       ];
-      for (const s of demoSessions) {
-        await addDoc(sessionsCol(), { ...s, isDemo: true, createdAt: Date.now() });
+      for (const g of demoGames) {
+        await addGameRecord({ ...g, isDemo: true, createdAt: Date.now() - Math.floor(Math.random() * 500000) });
       }
-      showToast('Демо-игроки загружены', 'Можно оценить подиум, графики и ачивки', 'gold', '🎉');
+
+      const demoPhotos = [
+        {
+          authorId: 'demo_maksim',
+          authorName: 'Максим',
+          tag: 'Победа',
+          caption: 'Фулл-хаус на ривере! Забрал главный банк вечера.',
+          imageDataUrl: makeDemoSvgDataUrl('Занос вечера +3 200 ₽', 'Фулл-хаус • Тузы на Дамы', '#e2b153', '👑'),
+          reactions: { '🔥': ['demo_denis', 'demo_artem'], '👏': ['demo_olga'] },
+          isDemo: true,
+          createdAt: Date.now() - 86400000 * 2,
+        },
+        {
+          authorId: 'demo_denis',
+          authorName: 'Денис',
+          tag: 'Игровой стол',
+          caption: 'Разложили новое сукно в гараже, фишки готовы.',
+          imageDataUrl: makeDemoSvgDataUrl('Пятничный стол готов', 'Бай-ин 1 000 ₽ • Старт в 20:00', '#22c58b', '♠'),
+          reactions: { '🔥': ['demo_maksim'], '😂': ['demo_kirill'] },
+          isDemo: true,
+          createdAt: Date.now() - 86400000,
+        },
+      ];
+      for (const ph of demoPhotos) {
+        await addPhotoRecord(ph);
+      }
+
+      showToast('Демо-данные загружены', '5 игроков, 14 партий и 2 иллюстративных фото', 'gold', '🎉');
+      renderAll();
     } catch (e) {
       showToast('Ошибка загрузки демо', '', 'coral', '⚠️');
     } finally {
@@ -1500,144 +2392,402 @@
   }
 
   async function clearDemoData() {
-    if (!currentAuthUser) return;
-    const ok = await confirmAction('Удалить демо-данные?', 'Все игроки и партии с пометкой демо будут удалены из клуба.', 'Удалить демо');
+    const ok = await confirmAction('Удалить демо-данные?', 'Удалятся только записи с пометкой демо. Ваши реальные игры и фото останутся.', 'Удалить демо');
     if (!ok) return;
+    setLoading(true, 'Очистка демо-данных...');
     try {
-      setLoading(true, 'Очистка демо-данных...');
-      for (const s of sessionsList.filter(x => x.isDemo)) {
-        await deleteDoc(doc(sessionsCol(), s.id));
+      const demoGames = gamesList.filter(g => g.isDemo);
+      for (const g of demoGames) await deleteGameRecord(g.id);
+
+      const demoPhotos = photosList.filter(p => p.isDemo);
+      for (const p of demoPhotos) await deletePhotoRecord(p.id);
+
+      const demoPlayers = Array.from(playersMap.values()).filter(p => p.isDemo);
+      for (const p of demoPlayers) {
+        if (storageMode === 'cloud' && db && currentAuthUser) {
+          await fbMod.deleteDoc(fbMod.doc(cloudCol('players'), p.id));
+        }
+        playersMap.delete(p.id);
       }
-      for (const [id, p] of playersMap.entries()) {
-        if (p.isDemo) await deleteDoc(doc(playersCol(), id));
-      }
+      if (storageMode === 'local') saveLocalData();
       showToast('Демо-данные удалены', '', 'slate', '🧹');
+      renderAll();
     } catch (e) {
-      showToast('Ошибка очистки', '', 'coral', '⚠️');
+      showToast('Ошибка очистки демо', '', 'coral', '⚠️');
     } finally {
       setLoading(false);
     }
   }
 
   /* -------------------------------------------------------------------------
-     DOM EVENTS
+     DATA EXPORT / IMPORT
   ------------------------------------------------------------------------- */
-  document.getElementById('loginForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    loginAs(document.getElementById('loginInput').value);
-  });
-
-  document.getElementById('logoutBtn').addEventListener('click', () => {
-    localStorage.removeItem(LAST_LOGIN_KEY);
-    currentPlayerId = null;
-    document.getElementById('appShell').classList.add('hidden');
-    document.getElementById('loginScreen').classList.remove('hidden');
-    document.getElementById('loginInput').value = '';
-  });
-
-  document.getElementById('headerProfileBtn').addEventListener('click', () => {
-    if (currentPlayerId) openProfile(currentPlayerId);
-  });
-
-  document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-  });
-
-  document.getElementById('backFromProfileBtn').addEventListener('click', () => switchTab('rating'));
-
-  document.querySelectorAll('.sort-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      sortMode = btn.dataset.sort;
-      renderAll();
-    });
-  });
-
-  document.querySelectorAll('.ach-status-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      achStatusFilter = btn.dataset.achStatus;
-      renderAll();
-    });
-  });
-
-  document.getElementById('achRarityFilter').addEventListener('change', (e) => {
-    achRarityFilter = e.target.value;
-    renderAll();
-  });
-
-  document.getElementById('retrySyncBtn').addEventListener('click', initFirebase);
-  document.getElementById('loginDemoBtn').addEventListener('click', loadDemoData);
-  document.getElementById('loadDemoEmptyBtn').addEventListener('click', loadDemoData);
-  document.getElementById('feedDemoBtn').addEventListener('click', loadDemoData);
-  document.getElementById('clearDemoBtn').addEventListener('click', clearDemoData);
-
-  // Live profit calculation
-  function updateLiveCalc() {
-    const b = Number(document.getElementById('buyInInput').value) || 0;
-    const c = Number(document.getElementById('cashOutInput').value) || 0;
-    const diff = c - b;
-    const valEl = document.getElementById('liveCalcValue');
-    const col = diff > 0 ? 'text-emerald-300' : diff < 0 ? 'text-rose-300' : 'text-slate-200';
-    valEl.className = `text-lg font-extrabold font-mono tabular-nums flex items-center justify-end gap-1.5 ${col}`;
-    valEl.innerHTML = `<span>${formatChips(diff, true)}</span>${chipSvg(diff > 0 ? 'text-emerald-300' : diff < 0 ? 'text-rose-300' : 'text-slate-400')}`;
+  function exportAllJson() {
+    const payload = {
+      app: 'Гаражный Покер',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      players: Array.from(playersMap.values()),
+      games: gamesList,
+      photos: photosList,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `garazh-poker-backup-${getLocalToday()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Экспорт готов', 'Файл резервной копии сохранён', 'emerald', '⬇');
   }
-  document.getElementById('buyInInput').addEventListener('input', updateLiveCalc);
-  document.getElementById('cashOutInput').addEventListener('input', updateLiveCalc);
 
-  // Save session + check newly unlocked achievements
-  document.getElementById('sessionForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!currentAuthUser || !currentPlayerId) return;
-
-    const dateVal = document.getElementById('gameDate').value || getLocalToday();
-    const buyIn = Math.max(0, Math.round(Number(document.getElementById('buyInInput').value) || 0));
-    const cashOut = Math.max(0, Math.round(Number(document.getElementById('cashOutInput').value) || 0));
-    const player = playersMap.get(currentPlayerId);
-
-    // Snapshot unlocked achievements before save
-    const beforeStats = computeAllStats().byPlayer.get(currentPlayerId);
-    const beforeUnlocked = new Set(beforeStats ? beforeStats.achievements.filter(a => a.unlocked).map(a => a.id) : []);
-
+  async function importAllJson(file) {
+    if (!file) return;
     try {
-      setLoading(true, 'Сохранение партии...');
-      const newDoc = {
-        playerId: currentPlayerId,
-        playerName: player ? player.name : currentPlayerId,
-        date: dateVal,
-        buyIn,
-        cashOut,
-        isDemo: false,
-        createdAt: Date.now(),
-      };
-      const ref = await addDoc(sessionsCol(), newDoc);
-      sessionsList.push({ id: ref.id, ...newDoc });
-
-      // Reset form & keep today's date
-      document.getElementById('buyInInput').value = '';
-      document.getElementById('cashOutInput').value = '';
-      document.getElementById('gameDate').value = getLocalToday();
-      updateLiveCalc();
-
-      // Check new achievements
-      const afterStats = computeAllStats().byPlayer.get(currentPlayerId);
-      const newlyUnlocked = afterStats ? afterStats.achievements.filter(a => a.unlocked && !beforeUnlocked.has(a.id)) : [];
-
-      showToast('Игра сохранена!', `Итог партии: ${formatChips(cashOut - buyIn, true)}`, cashOut - buyIn >= 0 ? 'emerald' : 'slate', '✅');
-      if (newlyUnlocked.length > 0) {
-        const names = newlyUnlocked.map(a => `${a.icon} ${a.title}`).join(', ');
-        showToast(`Новые ачивки (${newlyUnlocked.length})!`, names, 'gold', '🏆');
+      const text = await file.text();
+      const data = safeJsonParse(text, null);
+      if (!data || !Array.isArray(data.players) || !Array.isArray(data.games)) {
+        throw new Error('Неверный формат файла JSON');
       }
+      const ok = await confirmAction(
+        'Импортировать данные?',
+        `Будет загружено игроков: ${data.players.length}, партий: ${data.games.length}, фото: ${Array.isArray(data.photos) ? data.photos.length : 0}.`,
+        'Импортировать'
+      );
+      if (!ok) return;
+
+      setLoading(true, 'Импорт данных...');
+      for (const p of data.players) {
+        if (p && p.id && p.name) await upsertPlayer(p);
+      }
+      for (const g of data.games) {
+        if (g && g.playerId) {
+          const { id, ...rest } = g;
+          await addGameRecord(rest);
+        }
+      }
+      if (Array.isArray(data.photos)) {
+        for (const ph of data.photos) {
+          if (ph && ph.imageDataUrl) {
+            const { id, ...rest } = ph;
+            await addPhotoRecord(rest);
+          }
+        }
+      }
+      showToast('Импорт завершён', 'Все данные успешно добавлены', 'emerald', '✅');
       renderAll();
     } catch (err) {
-      console.error(err);
-      showToast('Ошибка сохранения', 'Проверьте соединение с интернетом', 'coral', '⚠️');
+      showToast('Ошибка импорта', err.message || 'Проверьте файл JSON', 'coral', '⚠️');
     } finally {
       setLoading(false);
     }
-  });
+  }
 
-  // Initialize today's local date immediately on load
+  /* -------------------------------------------------------------------------
+     DOM EVENTS BINDING
+  ------------------------------------------------------------------------- */
+  function bindEvents() {
+    // Login / Logout
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loginAs(document.getElementById('loginInput').value);
+    });
+    document.getElementById('logoutBtn')?.addEventListener('click', () => {
+      safeLsRemove(LS_LAST_LOGIN);
+      currentPlayerId = null;
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginInput').value = '';
+    });
+    document.getElementById('headerProfileBtn')?.addEventListener('click', () => {
+      if (currentPlayerId) openProfile(currentPlayerId);
+    });
+
+    // Tabs
+    document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('backFromProfileBtn')?.addEventListener('click', () => switchTab('rating'));
+
+    // Sorting
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sortMode = btn.dataset.sort;
+        renderAll();
+      });
+    });
+    document.getElementById('myHistorySortBtn')?.addEventListener('click', () => {
+      myHistorySort = myHistorySort === 'desc' ? 'asc' : 'desc';
+      renderAll();
+    });
+
+    // Achievements filters
+    document.querySelectorAll('.ach-status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        achStatusFilter = btn.dataset.achStatus;
+        renderAll();
+      });
+    });
+    document.getElementById('achRarityFilter')?.addEventListener('change', (e) => {
+      achRarityFilter = e.target.value;
+      renderAll();
+    });
+
+    // Data modal
+    const dataModal = document.getElementById('dataModal');
+    const openDataModal = () => {
+      const ta = document.getElementById('manualFirebaseConfigInput');
+      if (ta) ta.value = safeLsGet(LS_MANUAL_FB, '');
+      updateStorageBadges();
+      dataModal.classList.remove('hidden');
+      dataModal.classList.add('flex');
+    };
+    const closeDataModal = () => {
+      dataModal.classList.add('hidden');
+      dataModal.classList.remove('flex');
+    };
+    document.querySelectorAll('.open-data-modal-btn').forEach(b => b.addEventListener('click', openDataModal));
+    document.getElementById('closeDataModalBtn')?.addEventListener('click', closeDataModal);
+    dataModal?.addEventListener('click', (e) => { if (e.target === dataModal) closeDataModal(); });
+
+    document.getElementById('exportJsonBtn')?.addEventListener('click', exportAllJson);
+    document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      e.target.value = '';
+      importAllJson(f);
+    });
+
+    // Demo triggers
+    document.getElementById('loginDemoBtn')?.addEventListener('click', loadDemoData);
+    document.getElementById('loadDemoEmptyBtn')?.addEventListener('click', loadDemoData);
+    document.getElementById('modalLoadDemoBtn')?.addEventListener('click', () => { closeDataModal(); loadDemoData(); });
+    document.getElementById('modalClearDemoBtn')?.addEventListener('click', () => { closeDataModal(); clearDemoData(); });
+    document.getElementById('clearDemoBtn')?.addEventListener('click', clearDemoData);
+
+    // Manual Firebase Connect / Reset
+    document.getElementById('connectFirebaseBtn')?.addEventListener('click', async () => {
+      const raw = document.getElementById('manualFirebaseConfigInput').value.trim();
+      const parsed = safeJsonParse(raw, null);
+      if (!parsed || !parsed.apiKey || !parsed.projectId) {
+        showToast('Неверный JSON', 'Вставьте валидный объект firebaseConfig с apiKey и projectId.', 'coral', '⚠️');
+        return;
+      }
+      safeLsSet(LS_MANUAL_FB, JSON.stringify(parsed));
+      closeDataModal();
+      await initStorage();
+      if (storageMode === 'cloud') showToast('Облако подключено!', 'Синхронизация Firebase активна', 'emerald', '☁️');
+      else showToast('Не удалось подключить облако', 'Продолжаем работу в локальном режиме', 'coral', '⚠️');
+    });
+
+    document.getElementById('resetToLocalBtn')?.addEventListener('click', () => {
+      safeLsRemove(LS_MANUAL_FB);
+      switchToLocalMode();
+      closeDataModal();
+      showToast('Локальный режим', 'Данные хранятся в браузере (LocalStorage)', 'slate', '💾');
+    });
+
+    // Live profit calculation
+    const updateLiveCalc = () => {
+      const b = parseMoneyInput(document.getElementById('buyInInput').value);
+      const c = parseMoneyInput(document.getElementById('cashOutInput').value);
+      const valEl = document.getElementById('liveCalcValue');
+      if (Number.isNaN(b) || Number.isNaN(c)) {
+        valEl.className = 'text-lg font-extrabold font-mono tabular-nums text-slate-400';
+        valEl.textContent = '0 ₽';
+        return;
+      }
+      const diff = c - b;
+      const col = diff > 0 ? 'text-emerald-300' : diff < 0 ? 'text-rose-300' : 'text-slate-200';
+      valEl.className = `text-lg font-extrabold font-mono tabular-nums ${col}`;
+      valEl.textContent = formatRub(diff, true);
+    };
+    document.getElementById('buyInInput')?.addEventListener('input', updateLiveCalc);
+    document.getElementById('cashOutInput')?.addEventListener('input', updateLiveCalc);
+
+    // Save Game Form
+    document.getElementById('sessionForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentPlayerId) return;
+      const errEl = document.getElementById('sessionFormError');
+      const buyIn = parseMoneyInput(document.getElementById('buyInInput').value);
+      const cashOut = parseMoneyInput(document.getElementById('cashOutInput').value);
+      const dateVal = document.getElementById('gameDate').value || getLocalToday();
+
+      if (Number.isNaN(buyIn) || Number.isNaN(cashOut)) {
+        errEl.textContent = 'Введите корректные неотрицательные числа для полей «Завёл» и «Вывел».';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const btn = document.getElementById('saveSessionBtn');
+      btn.disabled = true;
+      btn.textContent = 'Сохранение...';
+      try {
+        const player = playersMap.get(currentPlayerId);
+        await addGameRecord({
+          playerId: currentPlayerId,
+          playerName: player ? player.name : currentPlayerId,
+          date: dateVal,
+          buyIn,
+          cashOut,
+          isDemo: false,
+          createdAt: Date.now(),
+        });
+        document.getElementById('buyInInput').value = '';
+        document.getElementById('cashOutInput').value = '';
+        document.getElementById('gameDate').value = getLocalToday();
+        updateLiveCalc();
+
+        const diff = cashOut - buyIn;
+        showToast('Партия сохранена!', `Итог: ${formatRub(diff, true)}`, diff >= 0 ? 'emerald' : 'slate', '✅');
+        renderAll();
+        notifyNewAchievements(currentPlayerId);
+      } catch (err) {
+        showToast('Ошибка сохранения', 'Попробуйте ещё раз', 'coral', '⚠️');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Сохранить игру';
+      }
+    });
+
+    // Photo Feed Controls
+    document.getElementById('viewFeedBtn')?.addEventListener('click', () => { photoViewMode = 'feed'; renderPhotos(); });
+    document.getElementById('viewGridBtn')?.addEventListener('click', () => { photoViewMode = 'grid'; renderPhotos(); });
+    document.getElementById('photoOnlyMineCheck')?.addEventListener('change', (e) => { photoOnlyMine = e.target.checked; renderPhotos(); });
+    document.getElementById('photoSortSelect')?.addEventListener('change', (e) => { photoSort = e.target.value; renderPhotos(); });
+    document.getElementById('photoSearchInput')?.addEventListener('input', (e) => { photoSearch = e.target.value; renderPhotos(); });
+
+    const dropzone = document.getElementById('photoDropzone');
+    const fileInput = document.getElementById('photoFileInput');
+    const previewWrap = document.getElementById('photoPreviewWrap');
+    const dropEmpty = document.getElementById('photoDropEmpty');
+    const previewImg = document.getElementById('photoPreviewImg');
+    const previewInfo = document.getElementById('photoPreviewInfo');
+    const photoErr = document.getElementById('photoUploadError');
+
+    const resetPhotoSelection = () => {
+      pendingPhotoFile = null;
+      pendingPhotoDataUrl = null;
+      fileInput.value = '';
+      previewImg.src = '';
+      previewWrap.classList.add('hidden');
+      previewWrap.classList.remove('flex');
+      dropEmpty.classList.remove('hidden');
+      photoErr.classList.add('hidden');
+    };
+
+    const handlePickedFile = async (file) => {
+      if (!file) return;
+      photoErr.classList.add('hidden');
+      try {
+        const res = await processPhotoFile(file);
+        pendingPhotoFile = file;
+        pendingPhotoDataUrl = res.dataUrl;
+        previewImg.src = res.dataUrl;
+        previewInfo.textContent = res.note;
+        dropEmpty.classList.add('hidden');
+        previewWrap.classList.remove('hidden');
+        previewWrap.classList.add('flex');
+      } catch (err) {
+        resetPhotoSelection();
+        photoErr.textContent = err.message || 'Не удалось обработать изображение.';
+        photoErr.classList.remove('hidden');
+      }
+    };
+
+    dropzone?.addEventListener('click', (e) => {
+      if (e.target.closest('#photoResetBtn')) return;
+      fileInput.click();
+    });
+    fileInput?.addEventListener('change', (e) => handlePickedFile(e.target.files?.[0]));
+    document.getElementById('photoResetBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetPhotoSelection();
+    });
+    dropzone?.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dropzone-active'); });
+    dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('dropzone-active'));
+    dropzone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dropzone-active');
+      handlePickedFile(e.dataTransfer?.files?.[0]);
+    });
+
+    document.getElementById('photoUploadForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isUploadingPhoto || !currentPlayerId) return;
+      if (!pendingPhotoDataUrl) {
+        photoErr.textContent = 'Сначала выберите или перетащите картинку.';
+        photoErr.classList.remove('hidden');
+        return;
+      }
+
+      isUploadingPhoto = true;
+      const btn = document.getElementById('photoSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Сжатие и публикация…';
+      photoErr.classList.add('hidden');
+
+      try {
+        const player = playersMap.get(currentPlayerId);
+        const caption = document.getElementById('photoCaptionInput').value.trim().slice(0, 240);
+        const tag = document.getElementById('photoTagSelect').value || 'Гараж';
+        await addPhotoRecord({
+          authorId: currentPlayerId,
+          authorName: player ? player.name : currentPlayerId,
+          caption,
+          tag,
+          imageDataUrl: pendingPhotoDataUrl,
+          reactions: {},
+          isDemo: false,
+          createdAt: Date.now(),
+        });
+        document.getElementById('photoCaptionInput').value = '';
+        resetPhotoSelection();
+        showToast('Фото опубликовано!', `Категория: ${tag}`, 'emerald', '📸');
+        renderAll();
+        notifyNewAchievements(currentPlayerId);
+      } catch (err) {
+        showToast('Ошибка публикации', 'Попробуйте фото меньшего размера', 'coral', '⚠️');
+      } finally {
+        isUploadingPhoto = false;
+        btn.disabled = false;
+        btn.textContent = 'Опубликовать';
+      }
+    });
+
+    // Lightbox events
+    document.getElementById('lbCloseBtn')?.addEventListener('click', closeLightbox);
+    document.getElementById('lightboxModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    });
+    document.getElementById('lbPrevBtn')?.addEventListener('click', () => {
+      if (currentLightboxIds.length === 0) return;
+      currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxIds.length) % currentLightboxIds.length;
+      updateLightboxContent();
+    });
+    document.getElementById('lbNextBtn')?.addEventListener('click', () => {
+      if (currentLightboxIds.length === 0) return;
+      currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxIds.length;
+      updateLightboxContent();
+    });
+    window.addEventListener('keydown', (e) => {
+      const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+      if (!lbOpen) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('lbPrevBtn')?.click();
+      if (e.key === 'ArrowRight') document.getElementById('lbNextBtn')?.click();
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+     BOOT
+  ------------------------------------------------------------------------- */
   document.getElementById('gameDate').value = getLocalToday();
-  initFirebase();
+  bindEvents();
+  initStorage();
 </script>
 </body>
 </html>
