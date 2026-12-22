@@ -56,7 +56,7 @@
           <h3 class="text-lg font-bold text-white">Данные и настройки</h3>
           <p class="text-xs text-emerald-200/60">Облако Supabase, резервная копия и демо-данные</p>
         </div>
-        <button type="button" id="close-settings-btn" class="rounded-lg px-3 py-1.5 text-sm bg-white/5 hover:bg-white/10 text-emerald-100">Закрыть</button>
+        <button type="button" id="close-settings-btn" class="rounded-lg px-3 py-1.5 text-sm bg-white/5 hover:bg-white/10 text-emerald-100 cursor-pointer">Закрыть</button>
       </div>
 
       <div id="cloud-status-box" class="rounded-xl p-3.5 text-sm border border-emerald-500/20 bg-emerald-950/30"></div>
@@ -64,7 +64,7 @@
       <div class="space-y-2">
         <div class="text-xs uppercase tracking-wider text-emerald-300/70 font-semibold">Резервная копия (JSON)</div>
         <div class="flex flex-wrap gap-2.5">
-          <button type="button" id="export-json-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/30 text-emerald-200">Скачать JSON</button>
+          <button type="button" id="export-json-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/30 text-emerald-200 cursor-pointer">Скачать JSON</button>
           <label class="rounded-xl px-4 py-2 text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-100 cursor-pointer">
             Загрузить JSON
             <input type="file" id="import-json-input" accept="application/json" class="hidden" />
@@ -75,8 +75,8 @@
       <div class="space-y-2">
         <div class="text-xs uppercase tracking-wider text-emerald-300/70 font-semibold">Демо-данные</div>
         <div class="flex flex-wrap gap-2.5">
-          <button type="button" id="load-demo-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200">Загрузить демо</button>
-          <button type="button" id="clear-demo-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200">Удалить демо</button>
+          <button type="button" id="load-demo-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 cursor-pointer">Загрузить демо</button>
+          <button type="button" id="clear-demo-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 cursor-pointer">Удалить демо</button>
         </div>
       </div>
 
@@ -85,8 +85,8 @@
         <input id="sb-url-input" type="text" placeholder="https://....supabase.co" class="input-dark w-full rounded-xl px-3.5 py-2 text-sm" />
         <input id="sb-key-input" type="text" placeholder="Публичный ключ (anon / publishable)" class="input-dark w-full rounded-xl px-3.5 py-2 text-sm" />
         <div class="flex flex-wrap gap-2.5 pt-1">
-          <button type="button" id="save-sb-btn" class="rounded-xl px-4 py-2 text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Сохранить и подключить</button>
-          <button type="button" id="local-only-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-100">Только локально</button>
+          <button type="button" id="save-sb-btn" class="rounded-xl px-4 py-2 text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer">Сохранить и подключить</button>
+          <button type="button" id="local-only-btn" class="rounded-xl px-4 py-2 text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-100 cursor-pointer">Только локально</button>
         </div>
       </div>
     </div>
@@ -97,7 +97,7 @@
     <div class="glass-card max-w-3xl w-full rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
         <div id="lightbox-meta" class="text-sm text-emerald-100"></div>
-        <button type="button" id="close-lightbox-btn" class="rounded-lg px-3 py-1 text-sm bg-white/10 hover:bg-white/20">Закрыть</button>
+        <button type="button" id="close-lightbox-btn" class="rounded-lg px-3 py-1 text-sm bg-white/10 hover:bg-white/20 cursor-pointer">Закрыть</button>
       </div>
       <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl bg-black/50" />
       <p id="lightbox-caption" class="text-sm text-emerald-100/90"></p>
@@ -111,39 +111,20 @@
     (function () {
       const DEFAULT_SB_URL = 'https://fpqgoievpykmwgjrtlhv.supabase.co';
       const DEFAULT_SB_KEY = 'sb_publishable_Dm3SEbKVq9OwzkASpLlvKg_tq95HTTT';
-      const STORAGE_KEY = 'garazh_poker_state_v3';
-      const SESSION_USER_KEY = 'garazh_poker_active_user_v3';
-      const SB_CFG_KEY = 'garazh_poker_sb_cfg_v3';
+      const STORAGE_KEY = 'garazh_poker_state_v4';
+      const SESSION_USER_KEY = 'garazh_poker_active_user_v4';
+      const SB_CFG_KEY = 'garazh_poker_sb_cfg_v4';
       const ROW_ID = 'club_state';
 
       const AVATARS = ['♠️', '♥️', '♣️', '♦️', '👑', '🕶️', '🔥', '🐺', '🎯', '⚡'];
       const COLORS = ['#10b981', '#34d399', '#f59e0b', '#38bdf8', '#a78bfa', '#f43f5e'];
 
-      const ACHIEVEMENTS = [
-        { id: 'first_game', title: 'Первая раздача', desc: 'Сыграй свою первую партию', rarity: 'Обычная', check: s => s.games.length >= 1, progress: s => [Math.min(1, s.games.length), 1] },
-        { id: 'games_5', title: 'Свой в гараже', desc: 'Сыграй 5 партий', rarity: 'Обычная', check: s => s.games.length >= 5, progress: s => [Math.min(5, s.games.length), 5] },
-        { id: 'games_10', title: 'Завсегдатай', desc: 'Сыграй 10 партий', rarity: 'Редкая', check: s => s.games.length >= 10, progress: s => [Math.min(10, s.games.length), 10] },
-        { id: 'games_25', title: 'Ветеран сукна', desc: 'Сыграй 25 партий', rarity: 'Эпическая', check: s => s.games.length >= 25, progress: s => [Math.min(25, s.games.length), 25] },
-        { id: 'games_50', title: 'Легенда гаража', desc: 'Сыграй 50 партий', rarity: 'Легендарная', check: s => s.games.length >= 50, progress: s => [Math.min(50, s.games.length), 50] },
-        { id: 'first_win', title: 'Первая победа', desc: 'Закрой 1 партию в плюс', rarity: 'Обычная', check: s => s.games.some(g => g.profit > 0), progress: s => [s.games.some(g => g.profit > 0) ? 1 : 0, 1] },
-        { id: 'streak_3', title: 'Хет-трик', desc: '3 плюсовые партии подряд', rarity: 'Редкая', check: s => maxStreak(s.games) >= 3, progress: s => [Math.min(3, maxStreak(s.games)), 3] },
-        { id: 'streak_5', title: 'Огненная серия', desc: '5 плюсовых партий подряд', rarity: 'Эпическая', check: s => maxStreak(s.games) >= 5, progress: s => [Math.min(5, maxStreak(s.games)), 5] },
-        { id: 'streak_7', title: 'Неудержимый', desc: '7 плюсовых партий подряд', rarity: 'Легендарная', check: s => maxStreak(s.games) >= 7, progress: s => [Math.min(7, maxStreak(s.games)), 7] },
-        { id: 'win_1000', title: 'Крупный улов', desc: 'Выиграй +1 000 ₽ за одну игру', rarity: 'Обычная', check: s => maxProfit(s.games) >= 1000, progress: s => [Math.min(1000, Math.max(0, maxProfit(s.games))), 1000] },
-        { id: 'win_3000', title: 'Золотая ночь', desc: 'Выиграй +3 000 ₽ за одну игру', rarity: 'Редкая', check: s => maxProfit(s.games) >= 3000, progress: s => [Math.min(3000, Math.max(0, maxProfit(s.games))), 3000] },
-        { id: 'win_5000', title: 'Монстр стола', desc: 'Выиграй +5 000 ₽ за одну игру', rarity: 'Легендарная', check: s => maxProfit(s.games) >= 5000, progress: s => [Math.min(5000, Math.max(0, maxProfit(s.games))), 5000] },
-        { id: 'jeweler', title: 'Ювелир', desc: 'Выйди в плюс ровно на 1–100 ₽', rarity: 'Редкая', check: s => s.games.some(g => g.profit >= 1 && g.profit <= 100), progress: s => [s.games.some(g => g.profit >= 1 && g.profit <= 100) ? 1 : 0, 1] },
-        { id: 'zero_sum', title: 'Чистый ноль', desc: 'Выведи ровно столько, сколько завёл', rarity: 'Обычная', check: s => s.games.some(g => g.buyIn > 0 && g.profit === 0), progress: s => [s.games.some(g => g.buyIn > 0 && g.profit === 0) ? 1 : 0, 1] },
-        { id: 'comeback', title: 'Камбэк вечера', desc: 'Выйди в плюс после 2+ игр в минус', rarity: 'Редкая', check: s => hasComeback(s.games), progress: s => [hasComeback(s.games) ? 1 : 0, 1] },
-        { id: 'photo_1', title: 'Папарацци гаража', desc: 'Выложи первое фото в ленту', rarity: 'Обычная', check: s => s.photos.length >= 1, progress: s => [Math.min(1, s.photos.length), 1] },
-        { id: 'photo_5', title: 'Фотограф клуба', desc: 'Выложи 5 фото в ленту', rarity: 'Редкая', check: s => s.photos.length >= 5, progress: s => [Math.min(5, s.photos.length), 5] }
-      ];
-
       function maxStreak(games) {
         let cur = 0, best = 0;
-        const sorted = [...games].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const list = Array.isArray(games) ? games : [];
+        const sorted = [...list].sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
         for (const g of sorted) {
-          if (g.profit > 0) {
+          if ((Number(g.profit) || 0) > 0) {
             cur++;
             if (cur > best) best = cur;
           } else {
@@ -154,24 +135,47 @@
       }
 
       function maxProfit(games) {
-        if (!games.length) return 0;
-        return Math.max(...games.map(g => Number(g.profit) || 0));
+        const list = Array.isArray(games) ? games : [];
+        if (!list.length) return 0;
+        return Math.max(...list.map(g => Number(g.profit) || 0));
       }
 
       function hasComeback(games) {
         let lossRun = 0;
-        const sorted = [...games].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const list = Array.isArray(games) ? games : [];
+        const sorted = [...list].sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
         for (const g of sorted) {
-          if (g.profit < 0) {
+          const p = Number(g.profit) || 0;
+          if (p < 0) {
             lossRun++;
-          } else if (g.profit > 0 && lossRun >= 2) {
+          } else if (p > 0 && lossRun >= 2) {
             return true;
-          } else if (g.profit >= 0) {
+          } else if (p >= 0) {
             lossRun = 0;
           }
         }
         return false;
       }
+
+      const ACHIEVEMENTS = [
+        { id: 'first_game', title: 'Первая раздача', desc: 'Сыграй свою первую партию', rarity: 'Обычная', check: s => s.games.length >= 1, progress: s => [Math.min(1, s.games.length), 1] },
+        { id: 'games_5', title: 'Свой в гараже', desc: 'Сыграй 5 партий', rarity: 'Обычная', check: s => s.games.length >= 5, progress: s => [Math.min(5, s.games.length), 5] },
+        { id: 'games_10', title: 'Завсегдатай', desc: 'Сыграй 10 партий', rarity: 'Редкая', check: s => s.games.length >= 10, progress: s => [Math.min(10, s.games.length), 10] },
+        { id: 'games_25', title: 'Ветеран сукна', desc: 'Сыграй 25 партий', rarity: 'Эпическая', check: s => s.games.length >= 25, progress: s => [Math.min(25, s.games.length), 25] },
+        { id: 'games_50', title: 'Легенда гаража', desc: 'Сыграй 50 партий', rarity: 'Легендарная', check: s => s.games.length >= 50, progress: s => [Math.min(50, s.games.length), 50] },
+        { id: 'first_win', title: 'Первая победа', desc: 'Закрой 1 партию в плюс', rarity: 'Обычная', check: s => s.games.some(g => (Number(g.profit) || 0) > 0), progress: s => [s.games.some(g => (Number(g.profit) || 0) > 0) ? 1 : 0, 1] },
+        { id: 'streak_3', title: 'Хет-трик', desc: '3 плюсовые партии подряд', rarity: 'Редкая', check: s => maxStreak(s.games) >= 3, progress: s => [Math.min(3, maxStreak(s.games)), 3] },
+        { id: 'streak_5', title: 'Огненная серия', desc: '5 плюсовых партий подряд', rarity: 'Эпическая', check: s => maxStreak(s.games) >= 5, progress: s => [Math.min(5, maxStreak(s.games)), 5] },
+        { id: 'streak_7', title: 'Неудержимый', desc: '7 плюсовых партий подряд', rarity: 'Легендарная', check: s => maxStreak(s.games) >= 7, progress: s => [Math.min(7, maxStreak(s.games)), 7] },
+        { id: 'win_1000', title: 'Крупный улов', desc: 'Выиграй +1 000 ₽ за одну игру', rarity: 'Обычная', check: s => maxProfit(s.games) >= 1000, progress: s => [Math.min(1000, Math.max(0, maxProfit(s.games))), 1000] },
+        { id: 'win_3000', title: 'Золотая ночь', desc: 'Выиграй +3 000 ₽ за одну игру', rarity: 'Редкая', check: s => maxProfit(s.games) >= 3000, progress: s => [Math.min(3000, Math.max(0, maxProfit(s.games))), 3000] },
+        { id: 'win_5000', title: 'Монстр стола', desc: 'Выиграй +5 000 ₽ за одну игру', rarity: 'Легендарная', check: s => maxProfit(s.games) >= 5000, progress: s => [Math.min(5000, Math.max(0, maxProfit(s.games))), 5000] },
+        { id: 'jeweler', title: 'Ювелир', desc: 'Выйди в плюс ровно на 1–100 ₽', rarity: 'Редкая', check: s => s.games.some(g => { const p = Number(g.profit) || 0; return p >= 1 && p <= 100; }), progress: s => [s.games.some(g => { const p = Number(g.profit) || 0; return p >= 1 && p <= 100; }) ? 1 : 0, 1] },
+        { id: 'zero_sum', title: 'Чистый ноль', desc: 'Выведи ровно столько, сколько завёл', rarity: 'Обычная', check: s => s.games.some(g => (Number(g.buyIn) || 0) > 0 && (Number(g.profit) || 0) === 0), progress: s => [s.games.some(g => (Number(g.buyIn) || 0) > 0 && (Number(g.profit) || 0) === 0) ? 1 : 0, 1] },
+        { id: 'comeback', title: 'Камбэк вечера', desc: 'Выйди в плюс после 2+ игр в минус', rarity: 'Редкая', check: s => hasComeback(s.games), progress: s => [hasComeback(s.games) ? 1 : 0, 1] },
+        { id: 'photo_1', title: 'Папарацци гаража', desc: 'Выложи первое фото в ленту', rarity: 'Обычная', check: s => s.photos.length >= 1, progress: s => [Math.min(1, s.photos.length), 1] },
+        { id: 'photo_5', title: 'Фотограф клуба', desc: 'Выложи 5 фото в ленту', rarity: 'Редкая', check: s => s.photos.length >= 5, progress: s => [Math.min(5, s.photos.length), 5] }
+      ];
 
       function todayISO() {
         const d = new Date();
@@ -228,7 +232,11 @@
               return { enabled: false, url: '', key: '' };
             }
             if (parsed && parsed.url && parsed.key) {
-              return { enabled: true, url: String(parsed.url).trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, ''), key: String(parsed.key).trim() };
+              return {
+                enabled: true,
+                url: String(parsed.url).trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, ''),
+                key: String(parsed.key).trim()
+              };
             }
           }
         } catch (_) {}
@@ -255,14 +263,14 @@
         const now = Date.now();
         return {
           players: [
-            { id: 'demo_artem', name: 'Артём', avatar: '♠️', color: '#10b981', isDemo: true, createdAt: now - 86400000 * 5 },
-            { id: 'demo_max', name: 'Макс', avatar: '🔥', color: '#f59e0b', isDemo: true, createdAt: now - 86400000 * 4 },
-            { id: 'demo_dima', name: 'Дима', avatar: '🐺', color: '#38bdf8', isDemo: true, createdAt: now - 86400000 * 3 }
+            { id: 'demo_artem', name: 'Артём', avatar: '♠️', color: '#10b981', isDemo: true, createdAt: now - 86400000 * 5, updatedAt: now - 86400000 * 5 },
+            { id: 'demo_max', name: 'Макс', avatar: '🔥', color: '#f59e0b', isDemo: true, createdAt: now - 86400000 * 4, updatedAt: now - 86400000 * 4 },
+            { id: 'demo_dima', name: 'Дима', avatar: '🐺', color: '#38bdf8', isDemo: true, createdAt: now - 86400000 * 3, updatedAt: now - 86400000 * 3 }
           ],
           games: [
-            { id: 'demo_g1', playerId: 'demo_artem', date: todayISO(), buyIn: 1000, cashOut: 2200, profit: 1200, isDemo: true, createdAt: now - 3600000 * 6 },
-            { id: 'demo_g2', playerId: 'demo_max', date: todayISO(), buyIn: 1000, cashOut: 600, profit: -400, isDemo: true, createdAt: now - 3600000 * 5 },
-            { id: 'demo_g3', playerId: 'demo_dima', date: todayISO(), buyIn: 1500, cashOut: 2300, profit: 800, isDemo: true, createdAt: now - 3600000 * 4 }
+            { id: 'demo_g1', playerId: 'demo_artem', date: todayISO(), buyIn: 1000, cashOut: 2200, profit: 1200, isDemo: true, createdAt: now - 3600000 * 6, updatedAt: now - 3600000 * 6 },
+            { id: 'demo_g2', playerId: 'demo_max', date: todayISO(), buyIn: 1000, cashOut: 600, profit: -400, isDemo: true, createdAt: now - 3600000 * 5, updatedAt: now - 3600000 * 5 },
+            { id: 'demo_g3', playerId: 'demo_dima', date: todayISO(), buyIn: 1500, cashOut: 2300, profit: 800, isDemo: true, createdAt: now - 3600000 * 4, updatedAt: now - 3600000 * 4 }
           ],
           photos: [
             {
@@ -274,7 +282,8 @@
               image: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360"><rect width="600" height="360" fill="#0b2419"/><circle cx="300" cy="180" r="110" fill="#133d2b" stroke="#34d399" stroke-width="4"/><text x="300" y="190" text-anchor="middle" fill="#ecfdf5" font-size="28" font-family="sans-serif">ГАРАЖНЫЙ ПОКЕР</text></svg>'),
               reactions: { '🔥': ['demo_max'], '👏': ['demo_dima'] },
               isDemo: true,
-              createdAt: now - 3600000 * 3
+              createdAt: now - 3600000 * 3,
+              updatedAt: now - 3600000 * 3
             }
           ],
           deletedIds: { players: [], games: [], photos: [] },
@@ -310,8 +319,10 @@
           for (const item of [...listA, ...listB]) {
             if (!item || !item.id || delSet.has(item.id)) continue;
             const prev = map.get(item.id);
-            if (!prev || (Number(item.updatedAt || item.createdAt || 0) >= Number(prev.updatedAt || prev.createdAt || 0))) {
-              map.set(item.id, { ...prev, ...item });
+            const itemTs = Number(item.updatedAt || item.createdAt || 0);
+            const prevTs = prev ? Number(prev.updatedAt || prev.createdAt || 0) : -1;
+            if (!prev || itemTs >= prevTs) {
+              map.set(item.id, { ...(prev || {}), ...item });
             }
           }
           return Array.from(map.values());
@@ -377,6 +388,7 @@
       }
 
       function getCurrentUser() {
+        if (!activeUserId) return null;
         return state.players.find(p => p.id === activeUserId) || null;
       }
 
@@ -392,21 +404,22 @@
           selectedProfileId = existing.id;
           showToast(`С возвращением, ${existing.name}!`);
         } else {
+          const now = Date.now();
           const newPlayer = {
             id: uid('pl'),
             name: clean,
             avatar: AVATARS[state.players.length % AVATARS.length],
             color: COLORS[state.players.length % COLORS.length],
             isDemo: false,
-            createdAt: Date.now(),
-            updatedAt: Date.now()
+            createdAt: now,
+            updatedAt: now
           };
           state.players.push(newPlayer);
-          state.updatedAt = Date.now();
+          state.updatedAt = now;
           setActiveUser(newPlayer.id);
           selectedProfileId = newPlayer.id;
           saveLocalState(state);
-          persistToCloud().catch(() => {});
+          syncWithCloud(false).then(() => render()).catch(() => {});
           showToast(`Привет, ${newPlayer.name}! Профиль создан`);
         }
         activeTab = 'cabinet';
@@ -498,7 +511,7 @@
       function getPlayerStats(playerId) {
         const games = state.games
           .filter(g => g.playerId === playerId)
-          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          .sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
         const totalProfit = games.reduce((sum, g) => sum + (Number(g.profit) || 0), 0);
         const totalBuyIn = games.reduce((sum, g) => sum + (Number(g.buyIn) || 0), 0);
         const totalCashOut = games.reduce((sum, g) => sum + (Number(g.cashOut) || 0), 0);
@@ -506,8 +519,15 @@
         const winrate = games.length ? Math.round((wins / games.length) * 100) : 0;
         const bestGame = maxProfit(games);
         const streak = maxStreak(games);
-        const photosCount = state.photos.filter(p => p.authorId === playerId).length;
-        const unlockedAch = ACHIEVEMENTS.filter(a => a.check({ games, photos: state.photos.filter(p => p.authorId === playerId) }));
+        const userPhotos = state.photos.filter(p => p.authorId === playerId);
+        const photosCount = userPhotos.length;
+        const unlockedAch = ACHIEVEMENTS.filter(a => {
+          try {
+            return Boolean(a.check({ games, photos: userPhotos }));
+          } catch (_) {
+            return false;
+          }
+        });
         return {
           games,
           gamesCount: games.length,
@@ -529,14 +549,14 @@
             const img = new Image();
             img.onload = () => {
               const maxSide = 880;
-              let w = img.width;
-              let h = img.height;
+              let w = img.width || 600;
+              let h = img.height || 400;
               if (w > maxSide || h > maxSide) {
                 if (w > h) {
-                  h = Math.round((h * maxSide) / w);
+                  h = Math.max(1, Math.round((h * maxSide) / w));
                   w = maxSide;
                 } else {
-                  w = Math.round((w * maxSide) / h);
+                  w = Math.max(1, Math.round((w * maxSide) / h));
                   h = maxSide;
                 }
               }
@@ -568,7 +588,7 @@
               <div class="flex flex-wrap gap-2">
                 ${state.players.map(p => {
                   const st = getPlayerStats(p.id);
-                  return `<button type="button" data-quick-login="${escapeHtml(p.name)}" class="flex items-center gap-2 rounded-xl px-3 py-2 bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/40 text-sm transition">
+                  return `<button type="button" data-quick-login="${escapeHtml(p.name)}" class="flex items-center gap-2 rounded-xl px-3 py-2 bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/40 text-sm transition cursor-pointer">
                     <span>${escapeHtml(p.avatar || '♠️')}</span>
                     <span class="font-medium text-white">${escapeHtml(p.name)}</span>
                     <span class="text-xs ${st.totalProfit >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatRub(st.totalProfit)}</span>
@@ -589,7 +609,7 @@
                     <p class="text-xs text-emerald-300/70">Статистика стола в ₽</p>
                   </div>
                 </div>
-                <button type="button" data-open-settings class="rounded-xl p-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-100" title="Настройки">⚙️</button>
+                <button type="button" data-open-settings class="rounded-xl p-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-100 cursor-pointer" title="Настройки">⚙️</button>
               </div>
 
               <form id="login-form" class="space-y-4">
@@ -652,7 +672,7 @@
       }
 
       function renderBalanceChart(games) {
-        const sorted = [...games].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const sorted = [...games].sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
         if (!sorted.length) {
           return `<div class="h-52 flex flex-col items-center justify-center text-emerald-200/50 text-sm gap-2">
             <span class="text-2xl">📈</span>
@@ -691,7 +711,7 @@
 
       function renderCabinet(user) {
         const st = getPlayerStats(user.id);
-        const list = [...st.games].sort((a, b) => historyOrderDesc ? (b.createdAt || 0) - (a.createdAt || 0) : (a.createdAt || 0) - (b.createdAt || 0));
+        const list = [...st.games].sort((a, b) => historyOrderDesc ? (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0) : (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
 
         return `
           <div class="space-y-6">
@@ -904,7 +924,7 @@
             const hay = `${p.caption || ''} ${p.authorName || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
             return hay.includes(q);
           })
-          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
 
         return `
           <div class="space-y-6">
@@ -945,13 +965,13 @@
                     const clapCount = (rx['👏'] || []).length;
                     const myFire = (rx['🔥'] || []).includes(user.id);
                     const myClap = (rx['👏'] || []).includes(user.id);
-                    const canDel = p.authorId === user.id || user.name.toLowerCase() === 'артём';
+                    const canDel = p.authorId === user.id || String(user.name || '').toLowerCase() === 'артём';
 
                     return `<article class="glass-card rounded-2xl overflow-hidden flex flex-col">
                       <div class="px-4 py-3 flex items-center justify-between border-b border-white/5">
                         <div class="text-sm font-semibold text-white">${escapeHtml(p.authorName || 'Игрок')}</div>
                         <div class="flex items-center gap-2">
-                          <span class="text-xs text-emerald-200/50">${p.createdAt ? new Date(p.createdAt).toLocaleDateString('ru-RU') : ''}</span>
+                          <span class="text-xs text-emerald-200/50">${p.createdAt ? new Date(Number(p.createdAt)).toLocaleDateString('ru-RU') : ''}</span>
                           ${canDel ? `<button type="button" data-delete-photo="${escapeHtml(p.id)}" class="text-xs px-2 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/30 text-rose-200 cursor-pointer">Удалить</button>` : ''}
                         </div>
                       </div>
@@ -959,7 +979,7 @@
                       <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
                         <div class="space-y-2">
                           ${p.caption ? `<p class="text-sm text-emerald-50">${escapeHtml(p.caption)}</p>` : ''}
-                          ${(p.tags && p.tags.length) ? `<div class="flex flex-wrap gap-1.5">${p.tags.map(tg => `<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300">#${escapeHtml(tg)}</span>`).join('')}</div>` : ''}
+                          ${(Array.isArray(p.tags) && p.tags.length) ? `<div class="flex flex-wrap gap-1.5">${p.tags.map(tg => `<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300">#${escapeHtml(tg)}</span>`).join('')}</div>` : ''}
                         </div>
                         <div class="flex items-center gap-2 pt-1">
                           <button type="button" data-react="${escapeHtml(p.id)}|🔥" class="rounded-lg px-2.5 py-1 text-xs border cursor-pointer ${myFire ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200' : 'bg-white/5 border-white/10 text-emerald-100/80'}">🔥 ${fireCount}</button>
@@ -977,11 +997,16 @@
 
       function renderAchievements(user) {
         const st = getPlayerStats(user.id);
-        const ctx = { games: st.games, photos: state.photos.filter(p => p.authorId === user.id) };
+        const userPhotos = state.photos.filter(p => p.authorId === user.id);
+        const ctx = { games: st.games, photos: userPhotos };
 
         const items = ACHIEVEMENTS.map(a => {
-          const unlocked = Boolean(a.check(ctx));
-          const [cur, max] = a.progress(ctx);
+          let unlocked = false;
+          let cur = 0, max = 1;
+          try {
+            unlocked = Boolean(a.check(ctx));
+            [cur, max] = a.progress(ctx);
+          } catch (_) {}
           const pct = Math.min(100, Math.round((cur / Math.max(1, max)) * 100));
           return { ...a, unlocked, cur, max, pct };
         }).filter(a => {
@@ -1029,26 +1054,50 @@
         const root = document.getElementById('app');
         if (!root) return;
 
-        const user = getCurrentUser();
-        if (!user) {
-          root.innerHTML = renderLoginScreen();
+        try {
+          const user = getCurrentUser();
+          if (!user) {
+            root.innerHTML = renderLoginScreen();
+            bindEvents();
+            return;
+          }
+
+          let bodyHtml = '';
+          if (activeTab === 'rating') bodyHtml = renderRating(user);
+          else if (activeTab === 'photos') bodyHtml = renderPhotos(user);
+          else if (activeTab === 'achievements') bodyHtml = renderAchievements(user);
+          else bodyHtml = renderCabinet(user);
+
+          root.innerHTML = `
+            ${renderHeader(user)}
+            <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+              ${bodyHtml}
+            </main>
+          `;
           bindEvents();
-          return;
+        } catch (err) {
+          root.innerHTML = `
+            <div class="flex-1 flex items-center justify-center p-4">
+              <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-3 text-center">
+                <div class="font-bold text-white text-lg">Ошибка отрисовки</div>
+                <div class="text-xs text-rose-200/80">${escapeHtml(err && err.message ? err.message : 'Неизвестная ошибка')}</div>
+                <button type="button" id="reset-state-recovery-btn" class="rounded-xl px-4 py-2 text-sm font-semibold bg-emerald-400 text-slate-950 cursor-pointer">Сбросить локальное состояние</button>
+              </div>
+            </div>
+          `;
+          const recBtn = document.getElementById('reset-state-recovery-btn');
+          if (recBtn) {
+            recBtn.addEventListener('click', () => {
+              try {
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(SESSION_USER_KEY);
+              } catch (_) {}
+              state = emptyState();
+              activeUserId = '';
+              render();
+            });
+          }
         }
-
-        let bodyHtml = '';
-        if (activeTab === 'rating') bodyHtml = renderRating(user);
-        else if (activeTab === 'photos') bodyHtml = renderPhotos(user);
-        else if (activeTab === 'achievements') bodyHtml = renderAchievements(user);
-        else bodyHtml = renderCabinet(user);
-
-        root.innerHTML = `
-          ${renderHeader(user)}
-          <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-            ${bodyHtml}
-          </main>
-        `;
-        bindEvents();
       }
 
       function openSettingsModal() {
@@ -1159,6 +1208,7 @@
             const buyIn = Math.max(0, Number(document.getElementById('game-buyin').value || 0));
             const cashOut = Math.max(0, Number(document.getElementById('game-cashout').value || 0));
             const profit = cashOut - buyIn;
+            const now = Date.now();
 
             const newGame = {
               id: uid('gm'),
@@ -1168,12 +1218,12 @@
               cashOut,
               profit,
               isDemo: false,
-              createdAt: Date.now(),
-              updatedAt: Date.now()
+              createdAt: now,
+              updatedAt: now
             };
 
             state.games.push(newGame);
-            state.updatedAt = Date.now();
+            state.updatedAt = now;
             saveLocalState(state);
             showToast(`Партия сохранена (${formatRub(profit)})`);
             render();
@@ -1234,6 +1284,7 @@
                 .map(t => t.trim().replace(/^#+/, ''))
                 .filter(Boolean)
                 .slice(0, 6);
+              const now = Date.now();
 
               const newPhoto = {
                 id: uid('ph'),
@@ -1244,12 +1295,12 @@
                 image: compressed,
                 reactions: {},
                 isDemo: false,
-                createdAt: Date.now(),
-                updatedAt: Date.now()
+                createdAt: now,
+                updatedAt: now
               };
 
               state.photos.push(newPhoto);
-              state.updatedAt = Date.now();
+              state.updatedAt = now;
               saveLocalState(state);
               render();
               await persistToCloud();
@@ -1326,7 +1377,7 @@
             const photo = state.photos.find(p => p.id === pid);
             if (!photo) return;
             document.getElementById('lightbox-img').src = photo.image;
-            document.getElementById('lightbox-meta').textContent = `${photo.authorName || 'Игрок'} • ${photo.createdAt ? new Date(photo.createdAt).toLocaleDateString('ru-RU') : ''}`;
+            document.getElementById('lightbox-meta').textContent = `${photo.authorName || 'Игрок'} • ${photo.createdAt ? new Date(Number(photo.createdAt)).toLocaleDateString('ru-RU') : ''}`;
             document.getElementById('lightbox-caption').textContent = photo.caption || '';
             const lb = document.getElementById('lightbox-modal');
             lb.classList.remove('hidden');
