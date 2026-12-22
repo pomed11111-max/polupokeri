@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Гаражный Покер — Трекер дружеских игр</title>
+<title>Гаражный Покер — Трекер игр</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,91 +128,92 @@
   }
   .rarity-legendary {
     border-color: rgba(226, 177, 83, 0.55);
-    background: linear-gradient(145deg, rgba(180, 125, 24, 0.26), rgba(14, 24, 20, 0.92));
-    box-shadow: 0 0 24px rgba(226, 177, 83, 0.14);
-  }
-
-  .locked-badge {
-    filter: grayscale(0.85);
-    opacity: 0.62;
-  }
-
-  @keyframes toastIn {
-    0% { opacity: 0; transform: translateY(16px) scale(0.96); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .toast-enter {
-    animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.85);
-    cursor: pointer;
-  }
-
-  .podium-1 {
-    background: linear-gradient(180deg, rgba(226, 177, 83, 0.22) 0%, rgba(14, 24, 20, 0.90) 100%);
-    border-color: rgba(226, 177, 83, 0.55);
-    box-shadow: 0 0 32px rgba(226, 177, 83, 0.16);
-  }
-  .podium-2 {
-    background: linear-gradient(180deg, rgba(203, 213, 225, 0.16) 0%, rgba(14, 24, 20, 0.86) 100%);
-    border-color: rgba(203, 213, 225, 0.35);
-  }
-  .podium-3 {
-    background: linear-gradient(180deg, rgba(217, 119, 6, 0.18) 0%, rgba(14, 24, 20, 0.86) 100%);
-    border-color: rgba(217, 119, 6, 0.35);
-  }
-
-  .dropzone-active {
-    border-color: #22c58b !important;
-    background: rgba(34, 197, 139, 0.10) !important;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-</style>
-</head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
-
-<!-- Loading Indicator -->
-<div id="loadingBanner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 hidden">
-  <div class="glass px-4 py-2 rounded-full flex items-center gap-2.5 text-xs font-semibold text-emerald-200 border border-emerald-500/30">
-    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span id="loadingText">Загрузка...</span>
-  </div>
-</div>
-
-<!-- Toast Notifications -->
-<div id="toastContainer" class="fixed bottom-24 sm:bottom-6 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2.5 sm:max-w-sm pointer-events-none"></div>
-
-<!-- Confirm Modal (No window.confirm / window.alert) -->
-<div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-  <div class="glass rounded-2xl p-6 w-full max-w-sm border border-white/10 max-h-[90vh] overflow-y-auto">
-    <h3 id="confirmTitle" class="text-lg font-extrabold text-white mb-2">Подтверждение</h3>
-    <p id="confirmMessage" class="text-sm text-slate-300 mb-6 leading-relaxed">Вы уверены?</p>
-    <div class="flex gap-2.5 justify-end">
-      <button id="confirmCancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 transition">Отмена</button>
-      <button id="confirmOk" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-500/90 hover:bg-rose-500 text-white transition">Подтвердить</button>
-    </div>
-  </div>
-</div>
-
-<!-- Data & Settings Modal -->
-<div id="dataModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-  <div class="glass rounded-3xl p-5 sm:p-6 w-full max-w-lg border border-white/10 max-h-[90vh] overflow-y-auto space-y-5">
-    <div class="flex items-center justify-between gap-3">
-      <div>
-        <h3 class="text-lg font-extrabold text-white">Данные и настройки</h3>
-        <p class="text-xs text-slate-400">Экспорт, импорт, демо-данные и облако</p>
+  <!-- Confirm Modal (No window.confirm / window.alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass rounded-2xl p-6 w-full max-w-sm border border-white/10 max-h-[90vh] overflow-y-auto">
+      <h3 id="confirmTitle" class="text-lg font-extrabold text-white mb-2">Подтверждение</h3>
+      <p id="confirmMessage" class="text-sm text-slate-300 mb-6 leading-relaxed">Ты уверен?</p>
+      <div class="flex gap-2.5 justify-end">
+        <button id="confirmCancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 transition">Отмена</button>
+        <button id="confirmOk" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-500/90 hover:bg-rose-500 text-white transition">Подтвердить</button>
       </div>
-      <button id="closeDataModalBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">✕</button>
     </div>
+  </div>
+
+  <!-- Data & Settings Modal -->
+  <div id="dataModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass rounded-3xl p-5 sm:p-6 w-full max-w-lg border border-white/10 max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Данные и настройки</h3>
+          <p class="text-xs text-slate-400">Экспорт, импорт, демо-данные и облако Supabase</p>
+        </div>
+        <button id="closeDataModalBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">✕</button>
+      </div>
+
+      <!-- Current storage status -->
+      <div id="dataStorageStatusCard" class="glass-soft rounded-2xl p-3.5 flex items-start gap-3">
+        <span id="dataStorageDot" class="w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-emerald-400"></span>
+        <div class="min-w-0">
+          <div id="dataStorageTitle" class="text-sm font-bold text-white">Режим: Облако Supabase</div>
+          <p id="dataStorageDesc" class="text-xs text-slate-400 mt-0.5 leading-relaxed">Данные синхронизируются через таблицу `poker_data` у всех игроков. При сбое сети или отсутствии таблицы работает локальный резерв в браузере.</p>
+        </div>
+      </div>
+
+      <!-- Export / Import JSON -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Резервная копия (JSON)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 transition">
+            ⬇ Экспорт всех данных
+          </button>
+          <label class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-center cursor-pointer transition">
+            ⬆ Импорт из JSON
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Demo Data Controls -->
+      <div class="space-y-2.5 pt-2 border-t border-white/10">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Демо-данные</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="modalLoadDemoBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 transition">
+            ✨ Загрузить демо-данные
+          </button>
+          <button id="modalClearDemoBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 transition">
+            🧹 Удалить демо-данные
+          </button>
+        </div>
+      </div>
+
+      <!-- Supabase URL & Publishable Key Config -->
+      <div class="space-y-2.5 pt-2 border-t border-white/10">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Настройки Supabase (`poker_data`)</div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">Укажи свой URL проекта и публичный ключ (`anon` / `publishable`), либо оставь значения по умолчанию.</p>
+        <input
+          id="supabaseUrlInput"
+          type="text"
+          placeholder="https://fpqgoievpykmwgjrtlhv.supabase.co"
+          class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs font-mono text-slate-200 placeholder-slate-600"
+        />
+        <input
+          id="supabaseKeyInput"
+          type="text"
+          placeholder="sb_publishable_..."
+          class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs font-mono text-slate-200 placeholder-slate-600"
+        />
+        <div class="flex flex-wrap gap-2">
+          <button id="connectSupabaseBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+            Сохранить и подключить
+          </button>
+          <button id="resetToLocalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+            Только локально
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
     <!-- Current storage status -->
     <div id="dataStorageStatusCard" class="glass-soft rounded-2xl p-3.5 flex items-start gap-3">
@@ -226,214 +227,246 @@
     <!-- Export / Import JSON -->
     <div class="space-y-2.5">
       <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Резервная копия (JSON)</div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 transition">
-          ⬇ Экспорт всех данных
-        </button>
-        <label class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-center cursor-pointer transition">
-          ⬆ Импорт из JSON
-          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-        </label>
-      </div>
-    </div>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 sm:p-8 w-full max-w-md border border-white/10 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
 
-    <!-- Demo Data Controls -->
-    <div class="space-y-2.5 pt-2 border-t border-white/10">
-      <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Демо-данные</div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button id="modalLoadDemoBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 transition">
-          ✨ Загрузить демо-данные
-        </button>
-        <button id="modalClearDemoBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 transition">
-          🧹 Удалить демо-данные
-        </button>
-      </div>
-    </div>
-
-    <!-- Optional Manual Firebase Config -->
-    <div class="space-y-2.5 pt-2 border-t border-white/10">
-      <div class="flex items-center justify-between gap-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Своя конфигурация Firebase (необязательно)</div>
-      </div>
-      <p class="text-[11px] text-slate-400 leading-relaxed">Если вы разместили файл на GitHub Pages и хотите синхронизацию между устройствами, вставьте JSON-объект `firebaseConfig` из консоли Firebase.</p>
-      <textarea
-        id="manualFirebaseConfigInput"
-        rows="4"
-        placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'
-        class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs font-mono text-slate-200 placeholder-slate-600"
-      ></textarea>
-      <div class="flex flex-wrap gap-2">
-        <button id="connectFirebaseBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
-          Подключить
-        </button>
-        <button id="resetToLocalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
-          Сбросить в локальный режим
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Lightbox Modal for Photos -->
-<div id="lightboxModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
-  <button id="lbCloseBtn" type="button" aria-label="Закрыть" class="absolute top-3 right-3 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition z-10">✕</button>
-  <button id="lbPrevBtn" type="button" aria-label="Назад" class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition z-10">‹</button>
-  <button id="lbNextBtn" type="button" aria-label="Вперёд" class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition z-10">›</button>
-
-  <div class="w-full max-w-4xl max-h-[92vh] flex flex-col items-center gap-3 overflow-y-auto">
-    <img id="lbImage" src="" alt="" class="max-h-[68vh] w-auto max-w-full rounded-2xl object-contain border border-white/10 shadow-2xl bg-black/40" />
-    <div class="glass w-full max-w-2xl rounded-2xl p-4 border border-white/10">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="lbAuthorAvatar" class="w-7 h-7 rounded-full flex items-center justify-center text-sm shrink-0">♠</span>
-          <div class="min-w-0">
-            <div id="lbAuthorName" class="text-sm font-bold text-white truncate"></div>
-            <div id="lbMeta" class="text-[11px] text-slate-400"></div>
-          </div>
-        </div>
-        <span id="lbTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25"></span>
-      </div>
-      <p id="lbCaption" class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words"></p>
-      <div id="lbReactions" class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-white/10"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Login Screen -->
-<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-  <div class="glass rounded-3xl p-6 sm:p-8 w-full max-w-md border border-white/10 relative overflow-hidden">
-    <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
-
-    <div class="flex justify-center mb-4">
-      <button type="button" class="open-data-modal-btn inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition storage-badge-pill">
-        <span class="storage-badge-dot w-2 h-2 rounded-full"></span>
-        <span class="storage-badge-text">Локально</span>
-      </button>
-    </div>
-
-    <div class="text-center mb-7">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-[11px] font-bold tracking-wider uppercase text-emerald-300 mb-3">
-        <span>♠</span>
-        <span>Условные фишки (₽) • Дружеский клуб</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Гаражный Покер</h1>
-      <p class="text-sm text-slate-300/80 mt-2">Просто введите свой логин — без пароля и регистрации</p>
-    </div>
-
-    <form id="loginForm" class="space-y-3">
-      <div>
-        <label for="loginInput" class="block text-xs font-semibold text-slate-300 mb-1.5 ml-1">Ваш логин (никнейм)</label>
-        <input
-          id="loginInput"
-          type="text"
-          maxlength="24"
-          placeholder="Например: Максим, Денис, Артём"
-          autocomplete="off"
-          class="w-full px-4 py-3.5 rounded-2xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-white placeholder-slate-500 font-semibold text-base transition"
-        />
-      </div>
-      <p id="loginError" class="text-xs text-rose-400 hidden ml-1 font-medium"></p>
-      <button
-        type="submit"
-        class="w-full py-3.5 rounded-2xl font-extrabold text-sm tracking-wide bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition transform active:scale-[0.98]"
-      >
-        Войти в Гаражный Покер
-      </button>
-    </form>
-
-    <!-- Existing player chips -->
-    <div id="quickLoginSection" class="mt-6 pt-5 border-t border-white/10 hidden">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Быстрый вход</div>
-      <div id="quickLoginChips" class="flex flex-wrap gap-2"></div>
-    </div>
-
-    <div class="mt-5 flex flex-col items-center gap-2">
-      <button id="loginDemoBtn" type="button" class="text-xs font-semibold text-garage-brass hover:text-amber-300 underline underline-offset-4 transition">
-        Загрузить демо-данные (5 игроков, партии и фото)
-      </button>
-      <button type="button" class="open-data-modal-btn text-[11px] text-slate-400 hover:text-slate-200 transition">
-        ⚙ Данные и настройки
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- Main App Shell -->
-<div id="appShell" class="hidden min-h-screen flex flex-col pb-24 md:pb-8">
-  <!-- Header -->
-  <header class="sticky top-0 z-30 glass border-b border-white/10 border-t-0 border-x-0 rounded-none">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-400/20 border border-garage-brass/35 flex items-center justify-center text-garage-brass shrink-0 text-lg font-bold">
-          ♠
-        </div>
-        <div class="min-w-0">
-          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight truncate">Гаражный Покер</div>
-          <div class="text-[10px] sm:text-[11px] text-emerald-300/75 font-medium truncate">условные фишки (₽)</div>
-        </div>
-      </div>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 bg-black/25 p-1 rounded-xl border border-white/5">
-        <button data-tab="cabinet" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Кабинет</button>
-        <button data-tab="rating" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Рейтинг</button>
-        <button data-tab="photos" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap inline-flex items-center gap-1.5">
-          <span>Лента фото</span>
-          <span id="navPhotoCountDesktop" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-white/10 text-slate-200">0</span>
-        </button>
-        <button data-tab="achievements" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Ачивки</button>
-      </nav>
-
-      <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" class="open-data-modal-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition storage-badge-pill" title="Режим хранения и настройки">
+      <div class="flex justify-center mb-4">
+        <button type="button" class="open-data-modal-btn inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold transition storage-badge-pill">
           <span class="storage-badge-dot w-2 h-2 rounded-full"></span>
-          <span class="storage-badge-text hidden sm:inline">Локально</span>
+          <span class="storage-badge-text">Облако Supabase</span>
         </button>
-        <button type="button" class="open-data-modal-btn w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm flex items-center justify-center transition" title="Данные и настройки">
-          ⚙
+      </div>
+
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-[11px] font-bold tracking-wider uppercase text-emerald-300 mb-3">
+          <span>♠</span>
+          <span>₽</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Гаражный Покер</h1>
+        <p class="text-sm text-slate-300/80 mt-2">Просто введи свой логин — без пароля и лишних шагов</p>
+      </div>
+
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label for="loginInput" class="block text-xs font-semibold text-slate-300 mb-1.5 ml-1">Твой логин (никнейм)</label>
+          <input
+            id="loginInput"
+            type="text"
+            maxlength="24"
+            placeholder="Например: Максим, Денис, Артём"
+            autocomplete="off"
+            class="w-full px-4 py-3.5 rounded-2xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-white placeholder-slate-500 font-semibold text-base transition"
+          />
+        </div>
+        <p id="loginError" class="text-xs text-rose-400 hidden ml-1 font-medium"></p>
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-2xl font-extrabold text-sm tracking-wide bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition transform active:scale-[0.98]"
+        >
+          Войти в Гаражный Покер
         </button>
-        <button id="headerProfileBtn" type="button" class="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
-          <span id="headerAvatar" class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-emerald-500/20">♠</span>
-          <span id="headerUserName" class="text-xs font-bold text-white max-w-[96px] truncate">Игрок</span>
+      </form>
+
+      <!-- Existing player chips -->
+      <div id="quickLoginSection" class="mt-6 pt-5 border-t border-white/10 hidden">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Быстрый вход</div>
+        <div id="quickLoginChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-5 flex flex-col items-center gap-2">
+        <button id="loginDemoBtn" type="button" class="text-xs font-semibold text-garage-brass hover:text-amber-300 underline underline-offset-4 transition">
+          Загрузить демо-данные (5 игроков, партии и фото)
         </button>
-        <button id="logoutBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition whitespace-nowrap">
-          Выйти
+        <button type="button" class="open-data-modal-btn text-[11px] text-slate-400 hover:text-slate-200 transition">
+          ⚙ Данные и настройки
         </button>
       </div>
     </div>
-  </header>
+  </div>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-5 sm:pt-7 space-y-6 flex-1">
-    <!-- Demo Banner -->
-    <div id="demoBanner" class="hidden glass-soft rounded-2xl px-4 py-2.5 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="text-amber-200/90 font-medium flex items-center gap-2">
-        <span>✨</span>
-        <span>В «Гаражном Покере» загружены демо-данные (игроки, партии и SVG-фото).</span>
-      </div>
-      <button id="clearDemoBtn" type="button" class="px-3 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-bold transition">
-        Удалить демо-данные
-      </button>
-    </div>
-
-    <!-- TAB 1: CABINET -->
-    <section id="tab-cabinet" class="tab-panel space-y-6">
-      <!-- Game Entry Form -->
-      <div class="glass rounded-3xl p-5 sm:p-7 border border-white/10">
-        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Записать партию</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Условные фишки (₽) — дата автоматически сегодняшняя</p>
+  <!-- Main App Shell -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col pb-24 md:pb-8">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 glass border-b border-white/10 border-t-0 border-x-0 rounded-none">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-400/20 border border-garage-brass/35 flex items-center justify-center text-garage-brass shrink-0 text-lg font-bold">
+            ♠
           </div>
-          <div class="px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-right min-w-[140px]">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Результат партии</div>
-            <div id="liveCalcValue" class="text-lg font-extrabold font-mono tabular-nums text-slate-200">0 ₽</div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight truncate">Гаражный Покер</div>
+            <div class="text-[10px] sm:text-[11px] text-emerald-300/75 font-medium truncate">стол в ₽</div>
           </div>
         </div>
 
-        <form id="sessionForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1 bg-black/25 p-1 rounded-xl border border-white/5">
+          <button data-tab="cabinet" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Кабинет</button>
+          <button data-tab="rating" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Рейтинг</button>
+          <button data-tab="photos" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>Лента фото</span>
+            <span id="navPhotoCountDesktop" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-white/10 text-slate-200">0</span>
+          </button>
+          <button data-tab="achievements" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition whitespace-nowrap">Ачивки</button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" class="open-data-modal-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition storage-badge-pill" title="Режим хранения и настройки">
+            <span class="storage-badge-dot w-2 h-2 rounded-full"></span>
+            <span class="storage-badge-text hidden sm:inline">Облако Supabase</span>
+          </button>
+          <button type="button" class="open-data-modal-btn w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm flex items-center justify-center transition" title="Данные и настройки">
+            ⚙
+          </button>
+          <button id="headerProfileBtn" type="button" class="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
+            <span id="headerAvatar" class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-emerald-500/20">♠</span>
+            <span id="headerUserName" class="text-xs font-bold text-white max-w-[96px] truncate">Игрок</span>
+          </button>
+          <button id="logoutBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition whitespace-nowrap">
+            Выйти
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-5 sm:pt-7 space-y-6 flex-1">
+      <!-- Demo Banner -->
+      <div id="demoBanner" class="hidden glass-soft rounded-2xl px-4 py-2.5 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="text-amber-200/90 font-medium flex items-center gap-2">
+          <span>✨</span>
+          <span>В «Гаражном Покере» загружены демо-данные (игроки, партии и фото).</span>
+        </div>
+        <button id="clearDemoBtn" type="button" class="px-3 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-bold transition">
+          Удалить демо-данные
+        </button>
+      </div>
+
+      <!-- TAB 1: CABINET -->
+      <section id="tab-cabinet" class="tab-panel space-y-6">
+        <!-- Game Entry Form -->
+        <div class="glass rounded-3xl p-5 sm:p-7 border border-white/10">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Записать партию</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Счёт в ₽ — дата подставляется сегодняшняя</p>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-right min-w-[140px]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Результат партии</div>
+              <div id="liveCalcValue" class="text-lg font-extrabold font-mono tabular-nums text-slate-200">0 ₽</div>
+            </div>
+          </div>
+
+          <form id="sessionForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
+            <div class="sm:col-span-3">
+              <label for="gameDate" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Дата</label>
+              <input
+                id="gameDate"
+                type="date"
+                required
+                class="w-full px-3.5 py-3 rounded-2xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-white font-mono text-sm tabular-nums"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="buyInInput" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Завёл (₽)</label>
+              <input
+                id="buyInInput"
+                type="text"
+                inputmode="decimal"
+                placeholder="1000"
+                required
+                class="w-full px-3.5 py-3 rounded-2xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-white font-mono text-base font-bold tabular-nums"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="cashOutInput" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Вывел (₽)</label>
+              <input
+                id="cashOutInput"
+                type="text"
+                inputmode="decimal"
+                placeholder="1500"
+                required
+                class="w-full px-3.5 py-3 rounded-2xl bg-black/35 border border-white/15 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 text-white font-mono text-base font-bold tabular-nums"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <button
+                type="submit"
+                id="saveSessionBtn"
+                class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition active:scale-[0.98]"
+              >
+                Сохранить игру
+              </button>
+            </div>
+          </form>
+          <p id="sessionFormError" class="hidden text-xs text-rose-400 mt-2 ml-1 font-medium"></p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="glass rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Итоговый баланс</div>
+            <div id="statBalance" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white">0 ₽</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Всего игр</div>
+            <div id="statGames" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white">0</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Винрейт</div>
+            <div id="statWinrate" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-emerald-300">0%</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Лучшая игра</div>
+            <div id="statBestGame" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-garage-brass">0 ₽</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Серия побед</div>
+            <div id="statStreak" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white">0</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ачивки</div>
+            <div id="statAchCount" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono tabular-nums text-garage-brass">0 / 26</div>
+          </div>
+        </div>
+
+      <!-- TAB 3: PHOTO FEED -->
+      <section id="tab-photos" class="tab-panel hidden space-y-5">
+        <!-- Upload Card -->
+        <div class="glass rounded-3xl p-5 sm:p-6 border border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-white tracking-tight">Лента фото</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Кидай сюда фотки с каток, столов, заносов и мемов</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-black/25 p-1 rounded-xl border border-white/5">
+              <button id="viewFeedBtn" type="button" class="photo-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Лента</button>
+              <button id="viewGridBtn" type="button" class="photo-view-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Сетка</button>
+            </div>
+          </div>
+
+          <form id="photoUploadForm" class="space-y-3.5">
+            <!-- Dropzone -->
+            <div id="photoDropzone" class="relative rounded-2xl border-2 border-dashed border-white/15 bg-black/25 hover:border-emerald-400/50 transition p-5 text-center cursor-pointer">
+              <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+              <div id="photoDropEmpty" class="space-y-1.5">
+                <div class="text-3xl">📸</div>
+                <div class="text-sm font-bold text-white">Нажми или перетащи картинку сюда</div>
+                <div class="text-xs text-slate-400">JPG, PNG, WebP, GIF • Автосжатие для быстрой загрузки</div>
+              </div>
+              <div id="photoPreviewWrap" class="hidden flex-col items-center gap-3">
+                <img id="photoPreviewImg" src="" alt="Превью" class="max-h-56 w-auto rounded-xl object-contain border border-white/15 bg-black/40" />
+                <div class="flex items-center gap-2 text-xs text-slate-300">
+                  <span id="photoPreviewInfo" class="font-mono"></span>
+                  <button id="photoResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 font-bold transition">Сбросить</button>
+                </div>
+              </div>
+            </div>
+
           <div class="sm:col-span-3">
             <label for="gameDate" class="block text-xs font-bold text-slate-300 mb-1.5 ml-1">Дата</label>
             <input
@@ -597,17 +630,17 @@
         <form id="photoUploadForm" class="space-y-3.5">
           <!-- Dropzone -->
           <div id="photoDropzone" class="relative rounded-2xl border-2 border-dashed border-white/15 bg-black/25 hover:border-emerald-400/50 transition p-5 text-center cursor-pointer">
-            <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
-            <div id="photoDropEmpty" class="space-y-1.5">
-              <div class="text-3xl">📸</div>
-              <div class="text-sm font-bold text-white">Нажмите или перетащите картинку сюда</div>
-              <div class="text-xs text-slate-400">JPG, PNG, WebP, GIF • Автосжатие для быстрой загрузки</div>
+      <!-- TAB 4: ACHIEVEMENTS -->
+      <section id="tab-achievements" class="tab-panel hidden space-y-5">
+        <div class="glass rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-white">Ачивки «Гаражного Покера»</h2>
+              <p class="text-sm text-slate-400 mt-0.5">Твой прогресс: <span id="achProgressText" class="text-garage-brass font-bold tabular-nums">Открыто 0 из 26</span></p>
             </div>
-            <div id="photoPreviewWrap" class="hidden flex-col items-center gap-3">
-              <img id="photoPreviewImg" src="" alt="Превью" class="max-h-56 w-auto rounded-xl object-contain border border-white/15 bg-black/40" />
-              <div class="flex items-center gap-2 text-xs text-slate-300">
-                <span id="photoPreviewInfo" class="font-mono"></span>
-                <button id="photoResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 font-bold transition">Сбросить</button>
+            <div class="w-full sm:w-60">
+              <div class="h-2.5 rounded-full bg-black/40 overflow-hidden border border-white/10">
+                <div id="achProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-garage-brass transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
           </div>
@@ -759,397 +792,564 @@
 
   <!-- Footer -->
   <footer class="max-w-6xl w-full mx-auto px-4 pt-6 pb-4 text-center text-[11px] text-slate-500">
-    Гаражный Покер • Статистика дружеских игр на условные фишки (₽)
+    Гаражный Покер • Статистика игр в ₽
   </footer>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-white/10 border-b-0 border-x-0 rounded-none px-1.5 py-2 flex justify-around overflow-x-auto no-scrollbar">
-    <button data-tab="cabinet" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap">
-      <span class="text-base">🎲</span>
-      <span>Кабинет</span>
-    </button>
-    <button data-tab="rating" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap">
-      <span class="text-base">🏆</span>
-      <span>Рейтинг</span>
-    </button>
-    <button data-tab="photos" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap relative">
-      <span class="text-base">📸</span>
-      <span>Фото <span id="navPhotoCountMobile" class="font-mono opacity-80">0</span></span>
-    </button>
-    <button data-tab="achievements" type="button" class="nav-tab-mobile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition whitespace-nowrap">
-      <span class="text-base">🎖</span>
-      <span>Ачивки</span>
-    </button>
-  </nav>
-</div>
+  <script type="module">
+    /* -------------------------------------------------------------------------
+       SAFE STORAGE, SUPABASE DEFAULTS & CONSTANTS
+    ------------------------------------------------------------------------- */
+    const DEFAULT_SUPABASE_URL = 'https://fpqgoievpykmwgjrtlhv.supabase.co';
+    const DEFAULT_SUPABASE_KEY = 'sb_publishable_Dm3SEbKVq9OwzkASpLlvKg_tq95HTTT';
+    const SUPABASE_TABLE = 'poker_data';
+    const SUPABASE_ROW_ID = 'club_state';
 
-<script type="module">
-  /* -------------------------------------------------------------------------
-     SAFE STORAGE & CONSTANTS
-  ------------------------------------------------------------------------- */
-  const LS_PREFIX = 'garazh_poker_v2_';
-  const LS_PLAYERS = LS_PREFIX + 'players';
-  const LS_GAMES = LS_PREFIX + 'games';
-  const LS_PHOTOS = LS_PREFIX + 'photos';
-  const LS_LAST_LOGIN = LS_PREFIX + 'last_login';
-  const LS_MANUAL_FB = LS_PREFIX + 'manual_firebase_config';
-  const LS_SEEN_ACH = LS_PREFIX + 'seen_achievements';
+    const LS_PREFIX = 'garazh_poker_v3_';
+    const LS_PLAYERS = LS_PREFIX + 'players';
+    const LS_GAMES = LS_PREFIX + 'games';
+    const LS_PHOTOS = LS_PREFIX + 'photos';
+    const LS_LAST_LOGIN = LS_PREFIX + 'last_login';
+    const LS_SB_URL = LS_PREFIX + 'sb_url';
+    const LS_SB_KEY = LS_PREFIX + 'sb_key';
+    const LS_SB_DISABLED = LS_PREFIX + 'sb_disabled';
+    const LS_SEEN_ACH = LS_PREFIX + 'seen_achievements';
 
-  const AVATARS = ['♠', '♥', '♦', '♣', '👑', '🐺', '🦊', '🔥', '🍀', '🎩', '🎯', '🚀', '🔧', '🍺'];
-  const ACCENT_COLORS = ['#22c58b', '#e2b153', '#38bdf8', '#a78bfa', '#f06a6a', '#fb923c', '#f472b6', '#2dd4bf'];
-  const PHOTO_TAGS = ['Все', 'Гараж', 'Игровой стол', 'Победа', 'Мем', 'Тусовка', 'Другое'];
-  const REACTION_EMOJIS = ['🔥', '😂', '👏'];
+    const AVATARS = ['♠', '♥', '♦', '♣', '👑', '🐺', '🦊', '🔥', '🍀', '🎩', '🎯', '🚀', '🔧', '🍺'];
+    const ACCENT_COLORS = ['#22c58b', '#e2b153', '#38bdf8', '#a78bfa', '#f06a6a', '#fb923c', '#f472b6', '#2dd4bf'];
+    const PHOTO_TAGS = ['Все', 'Гараж', 'Игровой стол', 'Победа', 'Мем', 'Тусовка', 'Другое'];
+    const REACTION_EMOJIS = ['🔥', '😂', '👏'];
 
-  const RARITY_META = {
-    common:    { label: 'Обычная',     cls: 'rarity-common',    pill: 'bg-slate-400/15 text-slate-300 border-slate-400/30' },
-    rare:      { label: 'Редкая',      cls: 'rarity-rare',      pill: 'bg-teal-400/15 text-teal-300 border-teal-400/35' },
-    epic:      { label: 'Эпическая',   cls: 'rarity-epic',      pill: 'bg-purple-400/15 text-purple-300 border-purple-400/35' },
-    legendary: { label: 'Легендарная', cls: 'rarity-legendary', pill: 'bg-amber-400/20 text-amber-200 border-amber-400/45' },
-  };
-
-  function safeLsGet(key, fallback = null) {
-    try {
-      const v = localStorage.getItem(key);
-      return v === null ? fallback : v;
-    } catch (e) {
-      return fallback;
-    }
-  }
-
-  function safeLsSet(key, value) {
-    try {
-      localStorage.setItem(key, value);
-      return true;
-    } catch (e) {
-      if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
-        showToast('Память браузера заполнена', 'Удалите старые фото в «Ленте фото» или экспортируйте резервную копию в «Данных».', 'coral', '💾');
+    function safeLsSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (e) {
+        if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+          showToast('Память браузера заполнена', 'Удали старые фото в «Ленте фото» или сделай экспорт JSON в «Данных».', 'coral', '💾');
+        }
+        return false;
       }
-      return false;
     }
-  }
 
-  function safeLsRemove(key) {
-    try {
-      localStorage.removeItem(key);
-    } catch (e) {}
-  }
-
-  function safeJsonParse(raw, fallback = null) {
-    if (typeof raw !== 'string' || !raw.trim()) return fallback;
-    try {
-      return JSON.parse(raw);
-    } catch (e) {
-      return fallback;
+    function safeLsRemove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {}
     }
-  }
 
-  function escapeHtml(str) {
-    return String(str ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
-
-  function getLocalToday() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }
-
-  function normalizeId(name) {
-    return String(name || '')
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, '_')
-      .replace(/[^a-zа-яё0-9_-]/gi, '');
-  }
-
-  function parseMoneyInput(val) {
-    const cleaned = String(val ?? '').trim().replace(/\s+/g, '').replace(',', '.');
-    if (cleaned === '') return NaN;
-    const num = Number(cleaned);
-    if (!Number.isFinite(num) || num < 0) return NaN;
-    return Math.round(num * 100) / 100;
-  }
-
-  function formatNum(n) {
-    const num = Number(n) || 0;
-    const abs = Math.abs(Math.round(num));
-    return abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  }
-
-  function formatRub(n, signed = false) {
-    const val = Math.round(Number(n) || 0);
-    if (val > 0) return `${signed ? '+' : ''}${formatNum(val)} ₽`;
-    if (val < 0) return `-${formatNum(val)} ₽`;
-    return `0 ₽`;
-  }
-
-  function formatDateRu(iso) {
-    if (!iso || typeof iso !== 'string') return '—';
-    const parts = iso.split('-');
-    if (parts.length !== 3) return iso;
-    return `${parts[2]}.${parts[1]}.${parts[0]}`;
-  }
-
-  function formatDateTimeRu(ts) {
-    if (!ts) return '';
-    try {
-      const d = new Date(ts);
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
-      return `${dd}.${mm}.${d.getFullYear()} в ${hh}:${mi}`;
-    } catch (e) {
-      return '';
+    function safeJsonParse(raw, fallback = null) {
+      if (typeof raw !== 'string' || !raw.trim()) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
     }
-  }
 
-  function getPlayerTitle(games, net) {
-    if (games >= 50 || net >= 15000) return 'Легенда гаража';
-    if (games >= 25 || net >= 8000)  return 'Магистр сукна';
-    if (games >= 12 || net >= 4000)  return 'Акула стола';
-    if (games >= 6  || net >= 1500)  return 'Тактик';
-    if (games >= 2)                  return 'Постоялец';
-    return 'Новичок';
-  }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
 
-  function makeUid(prefix = 'id') {
-    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-  }
+    function getLocalToday() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
 
-  function showToast(title, subtitle = '', tone = 'emerald', icon = '✨') {
-    const container = document.getElementById('toastContainer');
-    if (!container) return;
-    const el = document.createElement('div');
-    const tones = {
-      emerald: 'border-emerald-400/40 bg-[#0d221c]/95 text-emerald-100',
-      gold:    'border-amber-400/50 bg-[#221b0c]/95 text-amber-100',
-      coral:   'border-rose-400/45 bg-[#241215]/95 text-rose-100',
-      slate:   'border-white/15 bg-[#121f1b]/95 text-slate-100',
-    };
-    el.className = `toast-enter pointer-events-auto rounded-2xl border px-4 py-3 shadow-2xl flex items-start gap-3 ${tones[tone] || tones.emerald}`;
-    el.innerHTML = `
-      <div class="text-xl leading-none mt-0.5">${escapeHtml(icon)}</div>
-      <div class="min-w-0">
-        <div class="text-sm font-extrabold leading-snug">${escapeHtml(title)}</div>
-        ${subtitle ? `<div class="text-xs opacity-85 mt-0.5 leading-snug">${escapeHtml(subtitle)}</div>` : ''}
-      </div>
-    `;
-    container.appendChild(el);
-    setTimeout(() => {
-      el.style.transition = 'opacity 0.25s, transform 0.25s';
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(8px)';
-      setTimeout(() => el.remove(), 260);
-    }, 4200);
-  }
+    function normalizeId(name) {
+      return String(name || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '_')
+        .replace(/[^a-zа-яё0-9_-]/gi, '');
+    }
 
-  function confirmAction(title, message, okText = 'Удалить') {
-    return new Promise((resolve) => {
-      const modal = document.getElementById('confirmModal');
-      if (!modal) return resolve(false);
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMessage').textContent = message;
-      const okBtn = document.getElementById('confirmOk');
-      const cancelBtn = document.getElementById('confirmCancel');
-      okBtn.textContent = okText;
+    function parseMoneyInput(val) {
+      const cleaned = String(val ?? '').trim().replace(/\s+/g, '').replace(',', '.');
+      if (cleaned === '') return NaN;
+      const num = Number(cleaned);
+      if (!Number.isFinite(num) || num < 0) return NaN;
+      return Math.round(num * 100) / 100;
+    }
 
-      const close = (val) => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        okBtn.removeEventListener('click', onOk);
-        cancelBtn.removeEventListener('click', onCancel);
-        resolve(val);
+    function formatNum(n) {
+      const num = Number(n) || 0;
+      const abs = Math.abs(Math.round(num));
+      return abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function formatRub(n, signed = false) {
+      const val = Math.round(Number(n) || 0);
+      if (val > 0) return `${signed ? '+' : ''}${formatNum(val)} ₽`;
+      if (val < 0) return `-${formatNum(val)} ₽`;
+      return `0 ₽`;
+    }
+
+    function formatDateRu(iso) {
+      if (!iso || typeof iso !== 'string') return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function formatDateTimeRu(ts) {
+      if (!ts) return '';
+      try {
+        const d = new Date(ts);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}.${mm}.${d.getFullYear()} в ${hh}:${mi}`;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function getPlayerTitle(games, net) {
+      if (games >= 50 || net >= 15000) return 'Легенда гаража';
+      if (games >= 25 || net >= 8000)  return 'Магистр сукна';
+      if (games >= 12 || net >= 4000)  return 'Акула стола';
+      if (games >= 6  || net >= 1500)  return 'Тактик';
+      if (games >= 2)                  return 'Постоялец';
+      return 'Новичок';
+    }
+
+    function makeUid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function showToast(title, subtitle = '', tone = 'emerald', icon = '✨') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const tones = {
+        emerald: 'border-emerald-400/40 bg-[#0d221c]/95 text-emerald-100',
+        gold:    'border-amber-400/50 bg-[#221b0c]/95 text-amber-100',
+        coral:   'border-rose-400/45 bg-[#241215]/95 text-rose-100',
+        slate:   'border-white/15 bg-[#121f1b]/95 text-slate-100',
       };
-      const onOk = () => close(true);
-      const onCancel = () => close(false);
-      okBtn.addEventListener('click', onOk);
-      cancelBtn.addEventListener('click', onCancel);
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    });
-  }
+      el.className = `toast-enter pointer-events-auto rounded-2xl border px-4 py-3 shadow-2xl flex items-start gap-3 ${tones[tone] || tones.emerald}`;
+      el.innerHTML = `
+        <div class="text-xl leading-none mt-0.5">${escapeHtml(icon)}</div>
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold leading-snug">${escapeHtml(title)}</div>
+          ${subtitle ? `<div class="text-xs opacity-85 mt-0.5 leading-snug">${escapeHtml(subtitle)}</div>` : ''}
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.25s, transform 0.25s';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 260);
+      }, 4200);
+    }
 
-  function setLoading(show, text = 'Загрузка...') {
-    const b = document.getElementById('loadingBanner');
-    const t = document.getElementById('loadingText');
-    if (t) t.textContent = text;
-    if (b) b.classList.toggle('hidden', !show);
-  }
+    function confirmAction(title, message, okText = 'Удалить') {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirmModal');
+        if (!modal) return resolve(false);
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        const okBtn = document.getElementById('confirmOk');
+        const cancelBtn = document.getElementById('confirmCancel');
+        okBtn.textContent = okText;
 
-  /* -------------------------------------------------------------------------
-     GLOBAL STATE
-  ------------------------------------------------------------------------- */
-  let storageMode = 'local'; // 'cloud' | 'local'
-  let appId = (typeof __app_id !== 'undefined' && __app_id) ? String(__app_id) : 'garazh-poker-default';
+        const close = (val) => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          okBtn.removeEventListener('click', onOk);
+          cancelBtn.removeEventListener('click', onCancel);
+          resolve(val);
+        };
+        const onOk = () => close(true);
+        const onCancel = () => close(false);
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    }
 
-  let fbMod = null;
-  let db = null;
-  let auth = null;
-  let currentAuthUser = null;
-  let unsubs = [];
+    function setLoading(show, text = 'Загрузка...') {
+      const b = document.getElementById('loadingBanner');
+      const t = document.getElementById('loadingText');
+      if (t) t.textContent = text;
+      if (b) b.classList.toggle('hidden', !show);
+    }
 
-  let playersMap = new Map();
-  let gamesList = [];
-  let photosList = [];
+    /* -------------------------------------------------------------------------
+       GLOBAL STATE
+    ------------------------------------------------------------------------- */
+    let storageMode = 'local'; // 'cloud' | 'local'
+    let pollTimer = null;
 
-  let currentPlayerId = null;
-  let viewedProfileId = null;
-  let activeTab = 'cabinet';
-  let sortMode = 'net';
-  let myHistorySort = 'desc';
-  let achStatusFilter = 'all';
-  let achRarityFilter = 'all';
+    let playersMap = new Map();
+    let gamesList = [];
+    let photosList = [];
 
-  // Photo state
-  let photoViewMode = 'feed'; // 'feed' | 'grid'
-  let photoTagFilter = 'Все';
-  let photoOnlyMine = false;
-  let photoSort = 'newest';
-  let photoSearch = '';
-  let pendingPhotoFile = null;
-  let pendingPhotoDataUrl = null;
-  let isUploadingPhoto = false;
-  let currentLightboxIds = [];
-  let currentLightboxIndex = -1;
+    let currentPlayerId = null;
+    let viewedProfileId = null;
+    let activeTab = 'cabinet';
+    let sortMode = 'net';
+    let myHistorySort = 'desc';
+    let achStatusFilter = 'all';
+    let achRarityFilter = 'all';
 
-  // Seen achievements cache per player to prevent toast spam
-  let seenAchievements = safeJsonParse(safeLsGet(LS_SEEN_ACH, '{}'), {}) || {};
+    // Photo state
+    let photoViewMode = 'feed'; // 'feed' | 'grid'
+    let photoTagFilter = 'Все';
+    let photoOnlyMine = false;
+    let photoSort = 'newest';
+    let photoSearch = '';
+    let pendingPhotoFile = null;
+    let pendingPhotoDataUrl = null;
+    let isUploadingPhoto = false;
+    let currentLightboxIds = [];
+    let currentLightboxIndex = -1;
 
-  function saveSeenAchievements() {
-    safeLsSet(LS_SEEN_ACH, JSON.stringify(seenAchievements));
-  }
+    // Seen achievements cache per player to prevent toast spam
+    let seenAchievements = safeJsonParse(safeLsGet(LS_SEEN_ACH, '{}'), {}) || {};
 
-  function markCurrentAchievementsSeen(playerId) {
-    if (!playerId) return;
-    const { byPlayer } = computeAllStats();
-    const st = byPlayer.get(playerId);
-    if (!st) return;
-    const unlockedIds = st.achievements.filter(a => a.unlocked).map(a => a.id);
-    seenAchievements[playerId] = Array.from(new Set([...(seenAchievements[playerId] || []), ...unlockedIds]));
-    saveSeenAchievements();
-  }
+    function saveSeenAchievements() {
+      safeLsSet(LS_SEEN_ACH, JSON.stringify(seenAchievements));
+    }
 
-  function notifyNewAchievements(playerId) {
-    if (!playerId) return;
-    const { byPlayer } = computeAllStats();
-    const st = byPlayer.get(playerId);
-    if (!st) return;
-    const seen = new Set(seenAchievements[playerId] || []);
-    const newly = st.achievements.filter(a => a.unlocked && !seen.has(a.id));
-    if (newly.length > 0) {
-      newly.forEach(a => seen.add(a.id));
-      seenAchievements[playerId] = Array.from(seen);
+    function markCurrentAchievementsSeen(playerId) {
+      if (!playerId) return;
+      const { byPlayer } = computeAllStats();
+      const st = byPlayer.get(playerId);
+      if (!st) return;
+      const unlockedIds = st.achievements.filter(a => a.unlocked).map(a => a.id);
+      seenAchievements[playerId] = Array.from(new Set([...(seenAchievements[playerId] || []), ...unlockedIds]));
       saveSeenAchievements();
-      const names = newly.map(a => `${a.icon} ${a.title}`).join(', ');
-      showToast(`Новые ачивки (${newly.length})!`, names, 'gold', '🏆');
     }
-  }
 
-  /* -------------------------------------------------------------------------
-     STORAGE BADGE & DUAL MODE (Firebase Cloud + LocalStorage)
-  ------------------------------------------------------------------------- */
-  function updateStorageBadges() {
-    const isCloud = storageMode === 'cloud';
-    document.querySelectorAll('.storage-badge-pill').forEach(el => {
-      el.className = `open-data-modal-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition storage-badge-pill ${
-        isCloud
-          ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300 hover:bg-emerald-500/25'
-          : 'bg-amber-400/12 border-amber-400/30 text-amber-200 hover:bg-amber-400/20'
-      }`;
-    });
-    document.querySelectorAll('.storage-badge-dot').forEach(el => {
-      el.className = `storage-badge-dot w-2 h-2 rounded-full ${isCloud ? 'bg-emerald-400' : 'bg-amber-400'}`;
-    });
-    document.querySelectorAll('.storage-badge-text').forEach(el => {
-      el.textContent = isCloud ? 'Облако' : 'Локально';
-    });
-
-    const dTitle = document.getElementById('dataStorageTitle');
-    const dDesc = document.getElementById('dataStorageDesc');
-    const dDot = document.getElementById('dataStorageDot');
-    if (dTitle && dDesc && dDot) {
-      if (isCloud) {
-        dDot.className = 'w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-emerald-400';
-        dTitle.textContent = 'Режим: Облако (Firebase)';
-        dDesc.textContent = 'Данные синхронизируются в реальном времени между всеми устройствами клуба. Вы также можете сделать резервную копию JSON.';
-      } else {
-        dDot.className = 'w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-amber-400';
-        dTitle.textContent = 'Режим: Локально (LocalStorage)';
-        dDesc.textContent = 'Данные сохраняются в этом браузере. Используйте Экспорт/Импорт JSON для переноса или вставьте свой конфиг Firebase ниже.';
+    function notifyNewAchievements(playerId) {
+      if (!playerId) return;
+      const { byPlayer } = computeAllStats();
+      const st = byPlayer.get(playerId);
+      if (!st) return;
+      const seen = new Set(seenAchievements[playerId] || []);
+      const newly = st.achievements.filter(a => a.unlocked && !seen.has(a.id));
+      if (newly.length > 0) {
+        newly.forEach(a => seen.add(a.id));
+        seenAchievements[playerId] = Array.from(seen);
+        saveSeenAchievements();
+        const names = newly.map(a => `${a.icon} ${a.title}`).join(', ');
+        showToast(`Новые ачивки (${newly.length})!`, names, 'gold', '🏆');
       }
     }
-  }
 
-  function clearCloudSubscriptions() {
-    unsubs.forEach(fn => {
-      try { if (typeof fn === 'function') fn(); } catch (e) {}
-    });
-    unsubs = [];
-  }
-
-  function loadLocalData() {
-    const pArr = safeJsonParse(safeLsGet(LS_PLAYERS, '[]'), []);
-    const gArr = safeJsonParse(safeLsGet(LS_GAMES, '[]'), []);
-    const phArr = safeJsonParse(safeLsGet(LS_PHOTOS, '[]'), []);
-
-    playersMap.clear();
-    if (Array.isArray(pArr)) {
-      pArr.forEach(p => { if (p && p.id) playersMap.set(p.id, p); });
+    /* -------------------------------------------------------------------------
+       SUPABASE REST + POLLING + LOCAL FALLBACK
+    ------------------------------------------------------------------------- */
+    function getSupabaseConfig() {
+      if (safeLsGet(LS_SB_DISABLED, '') === '1') return null;
+      const rawUrl = (safeLsGet(LS_SB_URL, '') || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+      const key = (safeLsGet(LS_SB_KEY, '') || DEFAULT_SUPABASE_KEY).trim();
+      if (!rawUrl || !key) return null;
+      return { url: rawUrl, key };
     }
-    gamesList = Array.isArray(gArr) ? gArr.filter(g => g && g.id) : [];
-    photosList = Array.isArray(phArr) ? phArr.filter(ph => ph && ph.id) : [];
-  }
 
-  function saveLocalData() {
-    safeLsSet(LS_PLAYERS, JSON.stringify(Array.from(playersMap.values())));
-    safeLsSet(LS_GAMES, JSON.stringify(gamesList));
-    safeLsSet(LS_PHOTOS, JSON.stringify(photosList));
-  }
+    function updateStorageBadges() {
+      const isCloud = storageMode === 'cloud';
+      document.querySelectorAll('.storage-badge-pill').forEach(el => {
+        el.className = `open-data-modal-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition storage-badge-pill ${
+          isCloud
+            ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300 hover:bg-emerald-500/25'
+            : 'bg-amber-400/12 border-amber-400/30 text-amber-200 hover:bg-amber-400/20'
+        }`;
+      });
+      document.querySelectorAll('.storage-badge-dot').forEach(el => {
+        el.className = `storage-badge-dot w-2 h-2 rounded-full ${isCloud ? 'bg-emerald-400' : 'bg-amber-400'}`;
+      });
+      document.querySelectorAll('.storage-badge-text').forEach(el => {
+        el.textContent = isCloud ? 'Облако Supabase' : 'Локально';
+      });
 
-  function switchToLocalMode() {
-    clearCloudSubscriptions();
-    storageMode = 'local';
-    loadLocalData();
-    updateStorageBadges();
-    renderAll();
-  }
-
-  function detectFirebaseConfig() {
-    // 1. Check global injected __firebase_config
-    let raw = null;
-    try {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        raw = __firebase_config;
-      } else if (typeof window !== 'undefined' && window.__firebase_config) {
-        raw = window.__firebase_config;
+      const dTitle = document.getElementById('dataStorageTitle');
+      const dDesc = document.getElementById('dataStorageDesc');
+      const dDot = document.getElementById('dataStorageDot');
+      if (dTitle && dDesc && dDot) {
+        if (isCloud) {
+          dDot.className = 'w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-emerald-400';
+          dTitle.textContent = 'Режим: Облако Supabase';
+          dDesc.textContent = 'Данные синхронизируются через таблицу `poker_data` у всех игроков. При ошибке сети или отсутствии таблицы работает локальный резерв.';
+        } else {
+          dDot.className = 'w-2.5 h-2.5 rounded-full mt-1 shrink-0 bg-amber-400';
+          dTitle.textContent = 'Режим: Локально (LocalStorage)';
+          dDesc.textContent = 'Данные хранятся только в твоём браузере. Используй экспорт/импорт JSON для переноса или подключи Supabase ниже.';
+        }
       }
-    } catch (e) {}
-
-    if (raw) {
-      if (typeof raw === 'object' && raw.apiKey && raw.projectId) return raw;
-      const parsed = safeJsonParse(String(raw), null);
-      if (parsed && parsed.apiKey && parsed.projectId) return parsed;
     }
 
-    // 2. Check manual Firebase config saved in localStorage
-    const manualRaw = safeLsGet(LS_MANUAL_FB, '');
-    if (manualRaw) {
-      const parsed = safeJsonParse(manualRaw, null);
-      if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+    function stopPolling() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
     }
-    return null;
-  }
 
-  async function initStorage() {
-    const cfg = detectFirebaseConfig();
-    if (!cfg) {
-      switchToLocalMode();
-      await tryAutoLogin();
-      return;
+    function applyStatePayload(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      if (Array.isArray(payload.players)) {
+        playersMap.clear();
+        payload.players.forEach(p => { if (p && p.id) playersMap.set(p.id, p); });
+      }
+      if (Array.isArray(payload.games)) {
+        gamesList = payload.games.filter(g => g && g.id);
+      }
+      if (Array.isArray(payload.photos)) {
+        photosList = payload.photos.filter(ph => ph && ph.id);
+      }
+      saveLocalData();
+    }
+
+    async function fetchSupabaseState(cfg) {
+      const endpoint = `${cfg.url}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=id,data`;
+      const res = await fetch(endpoint, {
+        method: 'GET',
+        headers: {
+          'apikey': cfg.key,
+          'Authorization': `Bearer ${cfg.key}`,
+          'Accept': 'application/json',
+        },
+      });
+      if (!res.ok) {
+        throw new Error(`Supabase GET ${res.status}`);
+      }
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+        return rows[0].data;
+      }
+      // Create initial empty club_state row if table exists and row is missing
+      const initialData = {
+        players: Array.from(playersMap.values()),
+        games: gamesList,
+        photos: photosList,
+      };
+      await pushSupabaseState(cfg, initialData);
+      return initialData;
+    }
+
+    async function pushSupabaseState(cfg, dataObj) {
+      const endpoint = `${cfg.url}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'apikey': cfg.key,
+          'Authorization': `Bearer ${cfg.key}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal',
+        },
+        body: JSON.stringify([{
+          id: SUPABASE_ROW_ID,
+          data: dataObj,
+          updated_at: new Date().toISOString(),
+        }]),
+      });
+      if (!res.ok) {
+        throw new Error(`Supabase UPSERT ${res.status}`);
+      }
+    }
+
+    function switchToLocalMode() {
+      stopPolling();
+      storageMode = 'local';
+      loadLocalData();
+      updateStorageBadges();
+      renderAll();
+    }
+
+    function startSupabasePolling(cfg) {
+      stopPolling();
+      pollTimer = setInterval(async () => {
+        if (storageMode !== 'cloud' || isUploadingPhoto) return;
+        try {
+          const remoteData = await fetchSupabaseState(cfg);
+          if (remoteData) {
+            applyStatePayload(remoteData);
+            renderAll();
+          }
+        } catch (e) {
+          // Keep current state silently during transient network hiccups
+        }
+      }, 6000);
+    }
+
+    async function initStorage() {
+      loadLocalData();
+      const cfg = getSupabaseConfig();
+      if (!cfg) {
+        switchToLocalMode();
+        await tryAutoLogin();
+        return;
+      }
+
+      setLoading(true, 'Подключение к Supabase...');
+      try {
+        const remoteData = await fetchSupabaseState(cfg);
+        if (remoteData) {
+          applyStatePayload(remoteData);
+        }
+        storageMode = 'cloud';
+        updateStorageBadges();
+        startSupabasePolling(cfg);
+        renderAll();
+        await tryAutoLogin();
+      } catch (err) {
+        console.warn('Supabase unavailable, using local fallback:', err);
+        switchToLocalMode();
+        await tryAutoLogin();
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function loadLocalData() {
+      const pArr = safeJsonParse(safeLsGet(LS_PLAYERS, '[]'), []);
+      const gArr = safeJsonParse(safeLsGet(LS_GAMES, '[]'), []);
+      const phArr = safeJsonParse(safeLsGet(LS_PHOTOS, '[]'), []);
+
+      playersMap.clear();
+      if (Array.isArray(pArr)) {
+        pArr.forEach(p => { if (p && p.id) playersMap.set(p.id, p); });
+      }
+      gamesList = Array.isArray(gArr) ? gArr.filter(g => g && g.id) : [];
+      photosList = Array.isArray(phArr) ? phArr.filter(ph => ph && ph.id) : [];
+    }
+
+    function saveLocalData() {
+      safeLsSet(LS_PLAYERS, JSON.stringify(Array.from(playersMap.values())));
+      safeLsSet(LS_GAMES, JSON.stringify(gamesList));
+      safeLsSet(LS_PHOTOS, JSON.stringify(photosList));
+    }
+
+    async function syncClubState() {
+      saveLocalData();
+      const cfg = getSupabaseConfig();
+      if (!cfg) return;
+      try {
+        await pushSupabaseState(cfg, {
+          players: Array.from(playersMap.values()),
+          games: gamesList,
+          photos: photosList,
+        });
+        if (storageMode !== 'cloud') {
+          storageMode = 'cloud';
+          updateStorageBadges();
+          startSupabasePolling(cfg);
+        }
+      } catch (err) {
+        console.warn('Supabase sync failed, kept locally:', err);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       CRUD OPERATIONS
+    ------------------------------------------------------------------------- */
+    async function upsertPlayer(playerObj) {
+      const { id, ...data } = playerObj;
+      playersMap.set(id, { id, ...data });
+      await syncClubState();
+    }
+
+    async function addGameRecord(gameData) {
+      const rec = { id: makeUid('game'), ...gameData };
+      gamesList.push(rec);
+      await syncClubState();
+      return rec;
+    }
+
+    async function deleteGameRecord(gameId) {
+      gamesList = gamesList.filter(g => g.id !== gameId);
+      await syncClubState();
+    }
+
+    async function addPhotoRecord(photoData) {
+      const rec = { id: makeUid('photo'), ...photoData };
+      photosList.push(rec);
+      await syncClubState();
+      return rec;
+    }
+
+    async function updatePhotoReactions(photoId, reactionsObj) {
+      const idx = photosList.findIndex(p => p.id === photoId);
+      if (idx >= 0) photosList[idx].reactions = reactionsObj;
+      await syncClubState();
+    }
+
+    async function deletePhotoRecord(photoId) {
+      photosList = photosList.filter(p => p.id !== photoId);
+      await syncClubState();
+    }
+
+    function evaluateAchievements(st, totalPlayers) {
+      const list = [
+        { id: 'g1',   icon: '🎴', title: 'Первая раздача',   desc: 'Сыграй свою первую партию',              rarity: 'common',    cur: st.games, target: 1 },
+        { id: 'g5',   icon: '🤝', title: 'Свой в гараже',    desc: 'Сыграй 5 партий в клубе',                rarity: 'common',    cur: st.games, target: 5 },
+        { id: 'g10',  icon: '🪑', title: 'Завсегдатай',      desc: 'Сыграй 10 партий в клубе',               rarity: 'rare',      cur: st.games, target: 10 },
+        { id: 'g25',  icon: '🛡️', title: 'Ветеран сукна',    desc: 'Сыграй 25 партий в клубе',               rarity: 'epic',      cur: st.games, target: 25 },
+        { id: 'g50',  icon: '🏛️', title: 'Легенда гаража',   desc: 'Сыграй 50 партий в клубе',               rarity: 'legendary', cur: st.games, target: 50 },
+
+        { id: 'w1',   icon: '🍀', title: 'Первая победа',    desc: 'Заверши 1 партию в плюс',                rarity: 'common',    cur: st.wins, target: 1 },
+        { id: 's3',   icon: '🎯', title: 'Хет-трик',         desc: '3 плюсовые партии подряд',               rarity: 'rare',      cur: st.maxWinStreak, target: 3 },
+        { id: 's5',   icon: '🔥', title: 'Огненная серия',   desc: '5 плюсовых партий подряд',               rarity: 'epic',      cur: st.maxWinStreak, target: 5 },
+        { id: 's7',   icon: '⚡', title: 'Неудержимый',      desc: '7 плюсовых партий подряд',               rarity: 'legendary', cur: st.maxWinStreak, target: 7 },
+
+        { id: 'b1k',  icon: '🎣', title: 'Крупный улов',     desc: 'Выиграй +1 000 ₽ за одну игру',          rarity: 'common',    cur: Math.max(0, st.bestGame), target: 1000 },
+        { id: 'b3k',  icon: '🌟', title: 'Золотая ночь',     desc: 'Выиграй +3 000 ₽ за одну игру',          rarity: 'rare',      cur: Math.max(0, st.bestGame), target: 3000 },
+        { id: 'b5k',  icon: '🐉', title: 'Монстр стола',     desc: 'Выиграй +5 000 ₽ за одну игру',          rarity: 'legendary', cur: Math.max(0, st.bestGame), target: 5000 },
+
+        { id: 'jew',  icon: '💎', title: 'Ювелир',           desc: 'Выйди в плюс ровно на 1–100 ₽',          rarity: 'rare',      cur: st.hasJeweler ? 1 : 0, target: 1 },
+        { id: 'zer',  icon: '⚖️', title: 'Чистый ноль',      desc: 'Выведи ровно столько, сколько завёл',    rarity: 'common',    cur: st.hasExactZero ? 1 : 0, target: 1 },
+        { id: 'cbk',  icon: '🔄', title: 'Камбэк вечера',    desc: 'Выйди в плюс после 2+ игр в минус',      rarity: 'rare',      cur: st.hasComeback ? 1 : 0, target: 1 },
+        { id: 'fln',  icon: '🪨', title: 'Кремень',          desc: 'Выведи > 0 ₽ в 5 играх подряд',          rarity: 'rare',      cur: st.maxCashoutStreak, target: 5 },
+
+        { id: 'top1', icon: '👑', title: 'Король гаража',    desc: '1-е место в рейтинге (мин. 2 игрока)',   rarity: 'legendary', cur: (st.rank === 1 && totalPlayers >= 2 && st.games > 0) ? 1 : 0, target: 1 },
+        { id: 'top3', icon: '🥉', title: 'В тройке лидеров', desc: 'Войди в Топ-3 рейтинга',                 rarity: 'rare',      cur: (st.rank >= 1 && st.rank <= 3 && st.games > 0) ? 1 : 0, target: 1 },
+
+        { id: 'n5k',  icon: '🏦', title: 'Копилка',          desc: 'Общий баланс +5 000 ₽',                  rarity: 'rare',      cur: Math.max(0, st.net), target: 5000 },
+        { id: 'n15k', icon: '💰', title: 'Сокровищница',     desc: 'Общий баланс +15 000 ₽',                 rarity: 'legendary', cur: Math.max(0, st.net), target: 15000 },
+
+        { id: 'wr65', icon: '🦈', title: 'Опасный соперник', desc: 'Винрейт от 65% при минимум 5 играх',     rarity: 'epic',      cur: (st.games >= 5 ? st.winrate : 0), target: 65, customUnlocked: st.games >= 5 && st.winrate >= 65 },
+        { id: 'act',  icon: '📅', title: 'Активный игрок',   desc: '5+ игр за текущий месяц',                rarity: 'rare',      cur: st.gamesThisMonth, target: 5 },
+        { id: 'hi',   icon: '🚀', title: 'Хайроллер',        desc: 'Заведи от 2 000 ₽ за одну игру',         rarity: 'epic',      cur: st.maxBuyIn, target: 2000 },
+
+        // Photo Feed achievements
+        { id: 'ph1',  icon: '📷', title: 'Папарацци гаража', desc: 'Загрузи первое фото в «Ленту фото»',     rarity: 'common',    cur: st.photosCount, target: 1 },
+        { id: 'ph5',  icon: '🎞️', title: 'Фотограф клуба',   desc: 'Опубликуй 5 фото в «Ленту фото»',        rarity: 'rare',      cur: st.photosCount, target: 5 },
+      ];
+
+      const mapped = list.map(a => {
+        const unlocked = a.customUnlocked !== undefined ? a.customUnlocked : a.cur >= a.target;
+        return {
+          ...a,
+          unlocked,
+          pct: Math.min(100, Math.round((Math.min(a.cur, a.target) / a.target) * 100)),
+        };
+      });
+
+      const unlockedSoFar = mapped.filter(a => a.unlocked).length;
+      const meta = {
+        id: 'col12',
+        icon: '🎖️',
+        title: 'Коллекционер',
+        desc: 'Открой 12 любых достижений',
+        rarity: 'epic',
+        cur: unlockedSoFar,
+        target: 12,
+        unlocked: unlockedSoFar >= 12,
+        pct: Math.min(100, Math.round((Math.min(unlockedSoFar, 12) / 12) * 100)),
+      };
+
+      return [...mapped, meta];
     }
 
     setLoading(true, 'Подключение к облаку...');
@@ -1473,12 +1673,34 @@
       containerEl.innerHTML = `
         <div class="h-full flex flex-col items-center justify-center text-slate-500 text-sm">
           <div class="text-2xl mb-1 opacity-60">📈</div>
-          <div>Добавьте первую партию, чтобы увидеть график</div>
+          <div>Добавь первую партию, чтобы увидеть график</div>
         </div>`;
       return;
     }
 
-    const sorted = [...sessions].sort((a, b) => (a.date || '') !== (b.date || '') ? (a.date || '').localeCompare(b.date || '') : (a.createdAt || 0) - (b.createdAt || 0));
+      const ok = await confirmAction('Удалить партию?', 'Запись пропадёт из твоей статистики и общей таблицы.', 'Удалить');
+      if (!ok) return;
+      try {
+        await deleteGameRecord(btn.dataset.delGame);
+        showToast('Партия удалена', '', 'slate', '🗑️');
+        renderAll();
+      } catch (e) {
+        showToast('Не удалось удалить', '', 'coral', '⚠️');
+      }
+    });
+  });
+}
+
+function renderRating(ranked) {
+  const emptyEl = document.getElementById('emptyClubState');
+  const podiumEl = document.getElementById('podiumSection');
+  const isEmpty = ranked.length === 0;
+  emptyEl.classList.toggle('hidden', !isEmpty);
+  podiumEl.classList.toggle('hidden', isEmpty);
+
+  if (!isEmpty) {
+    emptyEl.querySelector('p').textContent = 'Запиши первую партию в кабинете или загрузи демо-данные, чтобы увидеть подиум, рейтинг и ленту фото.';
+
     const points = [{ label: 'Старт', cum: 0, profit: 0 }];
     let cum = 0;
     for (const s of sorted) {
@@ -1928,7 +2150,7 @@
         <div class="glass rounded-3xl p-10 text-center">
           <div class="text-4xl mb-2">📸</div>
           <h3 class="text-lg font-extrabold text-white">Фото пока нет</h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1 mb-4">Загрузите первый кадр с игрового стола, победного стека или мем из гаража.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 mb-4">Загрузи первый кадр с игрового стола, победный стек или мем из гаража.</p>
           <button id="emptyUploadFocusBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
             Загрузить первое фото
           </button>
@@ -2538,8 +2760,11 @@
     // Data modal
     const dataModal = document.getElementById('dataModal');
     const openDataModal = () => {
-      const ta = document.getElementById('manualFirebaseConfigInput');
-      if (ta) ta.value = safeLsGet(LS_MANUAL_FB, '');
+      const cfg = getSupabaseConfig();
+      const urlInp = document.getElementById('supabaseUrlInput');
+      const keyInp = document.getElementById('supabaseKeyInput');
+      if (urlInp) urlInp.value = safeLsGet(LS_SB_URL, '') || (cfg ? cfg.url : DEFAULT_SUPABASE_URL);
+      if (keyInp) keyInp.value = safeLsGet(LS_SB_KEY, '') || (cfg ? cfg.key : DEFAULT_SUPABASE_KEY);
       updateStorageBadges();
       dataModal.classList.remove('hidden');
       dataModal.classList.add('flex');
@@ -2557,6 +2782,40 @@
       const f = e.target.files?.[0];
       e.target.value = '';
       importAllJson(f);
+    });
+
+    // Demo triggers
+    document.getElementById('loginDemoBtn')?.addEventListener('click', loadDemoData);
+    document.getElementById('loadDemoEmptyBtn')?.addEventListener('click', loadDemoData);
+    document.getElementById('modalLoadDemoBtn')?.addEventListener('click', () => { closeDataModal(); loadDemoData(); });
+    document.getElementById('modalClearDemoBtn')?.addEventListener('click', () => { closeDataModal(); clearDemoData(); });
+    document.getElementById('clearDemoBtn')?.addEventListener('click', clearDemoData);
+
+    // Supabase Connect / Reset
+    document.getElementById('connectSupabaseBtn')?.addEventListener('click', async () => {
+      const rawUrl = (document.getElementById('supabaseUrlInput').value || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+      const key = (document.getElementById('supabaseKeyInput').value || '').trim();
+      if (!rawUrl || !key) {
+        showToast('Заполни поля', 'Укажи URL проекта и ключ Supabase.', 'coral', '⚠️');
+        return;
+      }
+      safeLsSet(LS_SB_URL, rawUrl);
+      safeLsSet(LS_SB_KEY, key);
+      safeLsRemove(LS_SB_DISABLED);
+      closeDataModal();
+      await initStorage();
+      if (storageMode === 'cloud') {
+        showToast('Supabase подключён!', 'Синхронизация через poker_data активна', 'emerald', '☁️');
+      } else {
+        showToast('Облако не ответило', 'Проверь таблицу poker_data в Supabase; пока работает локально', 'coral', '⚠️');
+      }
+    });
+
+    document.getElementById('resetToLocalBtn')?.addEventListener('click', () => {
+      safeLsSet(LS_SB_DISABLED, '1');
+      switchToLocalMode();
+      closeDataModal();
+      showToast('Локальный режим', 'Данные хранятся только в твоём браузере', 'slate', '💾');
     });
 
     // Demo triggers
@@ -2616,7 +2875,7 @@
       const dateVal = document.getElementById('gameDate').value || getLocalToday();
 
       if (Number.isNaN(buyIn) || Number.isNaN(cashOut)) {
-        errEl.textContent = 'Введите корректные неотрицательные числа для полей «Завёл» и «Вывел».';
+        errEl.textContent = 'Введи корректные числа в поля «Завёл» и «Вывел».';
         errEl.classList.remove('hidden');
         return;
       }
@@ -2719,7 +2978,7 @@
       e.preventDefault();
       if (isUploadingPhoto || !currentPlayerId) return;
       if (!pendingPhotoDataUrl) {
-        photoErr.textContent = 'Сначала выберите или перетащите картинку.';
+        photoErr.textContent = 'Сначала выбери или перетащи картинку.';
         photoErr.classList.remove('hidden');
         return;
       }
