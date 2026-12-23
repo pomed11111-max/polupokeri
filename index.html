@@ -180,7 +180,7 @@
   <div id="confirmModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="glass rounded-2xl p-6 w-full max-w-sm border border-white/10 max-h-[90vh] overflow-y-auto">
       <h3 id="confirmTitle" class="text-lg font-extrabold text-white mb-2">Подтверждение</h3>
-      <p id="confirmMessage" class="text-sm text-slate-300 mb-6 leading-relaxed">Точно вы хотите удалить эти данные?</p>
+      <p id="confirmMessage" class="text-sm text-slate-300 mb-6 leading-relaxed">Ты уверен?</p>
       <div class="flex gap-2.5 justify-end">
         <button id="confirmCancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 transition">Отмена</button>
         <button id="confirmOk" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-500/90 hover:bg-rose-500 text-white transition">Подтвердить</button>
@@ -228,18 +228,6 @@
           </button>
           <button id="modalClearDemoBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 transition">
             🧹 Удалить демо-данные
-          </button>
-        </div>
-      </div>
-
-      <div class="space-y-2.5 pt-2 border-t border-white/10">
-        <div class="text-xs font-bold uppercase tracking-wider text-rose-300/90">Удаление данных</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button id="modalClearAllGamesBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 transition">
-            🗑 Удалить все партии
-          </button>
-          <button id="modalClearAllPlayersBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/45 text-rose-100 transition">
-            ⚠️ Удалить все профили
           </button>
         </div>
       </div>
@@ -519,14 +507,9 @@
           <div class="lg:col-span-5 glass rounded-3xl p-5 flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h3 class="text-base font-extrabold text-white">История моих игр</h3>
-              <div class="flex items-center gap-1.5">
-                <button id="clearMyGamesBtn" type="button" class="hidden text-[11px] font-bold text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 px-2.5 py-1 rounded-lg transition">
-                  Очистить все
-                </button>
-                <button id="myHistorySortBtn" type="button" class="text-[11px] font-bold text-slate-300 bg-white/5 hover:bg-white/10 px-2.5 py-1 rounded-lg transition">
-                  ↓ Сначала новые
-                </button>
-              </div>
+              <button id="myHistorySortBtn" type="button" class="text-[11px] font-bold text-slate-300 bg-white/5 hover:bg-white/10 px-2.5 py-1 rounded-lg transition">
+                ↓ Сначала новые
+              </button>
             </div>
             <div id="myHistoryList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
           </div>
@@ -558,7 +541,7 @@
             </div>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[700px]">
+            <table class="w-full text-left border-collapse min-w-[660px]">
               <thead>
                 <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                   <th class="py-2.5 px-3">Место</th>
@@ -568,7 +551,6 @@
                   <th class="py-2.5 px-3 text-right">Винрейт</th>
                   <th class="py-2.5 px-3 text-right">Лучшая</th>
                   <th class="py-2.5 px-3">Ачивки</th>
-                  <th class="py-2.5 px-3 text-right w-14"></th>
                 </tr>
               </thead>
               <tbody id="leaderboardBody" class="divide-y divide-white/5 text-sm"></tbody>
@@ -706,19 +688,9 @@
 
       <!-- TAB 5: PROFILE -->
       <section id="tab-profile" class="tab-panel hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <button id="backFromProfileBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
-            ← Назад к рейтингу
-          </button>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="profileClearGamesBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/25 text-xs font-bold text-amber-200 transition">
-              🧹 Удалить все партии
-            </button>
-            <button id="profileDeleteBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-xs font-bold text-rose-200 transition">
-              🗑 Удалить профиль
-            </button>
-          </div>
-        </div>
+        <button id="backFromProfileBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
+          ← Назад к рейтингу
+        </button>
 
         <div class="glass rounded-3xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-4">
@@ -862,7 +834,7 @@
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[c]));
     }
 
@@ -979,22 +951,12 @@
           modal.classList.remove('flex');
           okBtn.removeEventListener('click', onOk);
           cancelBtn.removeEventListener('click', onCancel);
-          modal.removeEventListener('click', onBackdrop);
-          window.removeEventListener('keydown', onKey);
           resolve(val);
         };
         const onOk = () => close(true);
         const onCancel = () => close(false);
-        const onBackdrop = (e) => {
-          if (e.target === modal) close(false);
-        };
-        const onKey = (e) => {
-          if (e.key === 'Escape') close(false);
-        };
         okBtn.addEventListener('click', onOk);
         cancelBtn.addEventListener('click', onCancel);
-        modal.addEventListener('click', onBackdrop);
-        window.addEventListener('keydown', onKey);
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       });
@@ -1411,167 +1373,6 @@
       return await syncClubState();
     }
 
-    async function deletePlayerGames(playerId) {
-      gamesList.forEach(g => {
-        if (g.playerId === playerId) markDeletedId(g.id);
-      });
-      gamesList = gamesList.filter(g => g.playerId !== playerId);
-      return await syncClubState();
-    }
-
-    async function deletePlayerProfile(playerId) {
-      markDeletedId(playerId);
-      playersMap.delete(playerId);
-
-      gamesList.forEach(g => {
-        if (g.playerId === playerId) markDeletedId(g.id);
-      });
-      gamesList = gamesList.filter(g => g.playerId !== playerId);
-
-      photosList.forEach(ph => {
-        if (ph.authorId === playerId) markDeletedId(ph.id);
-      });
-      photosList = photosList.filter(ph => ph.authorId !== playerId);
-
-      photosList = photosList.map(ph => {
-        if (!ph.reactions) return ph;
-        let changed = false;
-        const newRx = { ...ph.reactions };
-        for (const emoji of REACTION_EMOJIS) {
-          if (Array.isArray(newRx[emoji]) && newRx[emoji].includes(playerId)) {
-            newRx[emoji] = newRx[emoji].filter(id => id !== playerId);
-            changed = true;
-          }
-        }
-        return changed ? { ...ph, reactions: newRx, updatedAt: Date.now() } : ph;
-      });
-
-      if (seenAchievements[playerId]) {
-        delete seenAchievements[playerId];
-        saveSeenAchievements();
-      }
-
-      if (currentPlayerId === playerId) {
-        resetToLoginScreen();
-      } else if (viewedProfileId === playerId) {
-        viewedProfileId = null;
-        switchTab('rating');
-      }
-
-      return await syncClubState();
-    }
-
-    async function deleteAllGames() {
-      gamesList.forEach(g => markDeletedId(g.id));
-      gamesList = [];
-      return await syncClubState();
-    }
-
-    async function deleteAllProfiles() {
-      Array.from(playersMap.keys()).forEach(id => markDeletedId(id));
-      gamesList.forEach(g => markDeletedId(g.id));
-      photosList.forEach(ph => markDeletedId(ph.id));
-
-      playersMap.clear();
-      gamesList = [];
-      photosList = [];
-      seenAchievements = {};
-      saveSeenAchievements();
-
-      resetToLoginScreen();
-      return await syncClubState();
-    }
-
-    async function confirmAndDeleteGame(gameId) {
-      const game = gamesList.find(g => g.id === gameId);
-      const details = game
-        ? ` (${formatDateRu(game.date)}, итог ${formatRub((Number(game.cashOut) || 0) - (Number(game.buyIn) || 0), true)})`
-        : '';
-      const ok = await confirmAction(
-        'Удалить данные о партии?',
-        `Точно вы хотите удалить эти данные${details}? Запись пропадёт из статистики и общей таблицы.`,
-        'Да, удалить'
-      );
-      if (!ok) return;
-      await deleteGameRecord(gameId);
-      showToast('Партия удалена', '', 'slate', '🗑️');
-    }
-
-    async function confirmAndDeletePlayerGames(playerId) {
-      if (!playerId) return;
-      const p = playersMap.get(playerId);
-      const pName = p ? p.name : playerId;
-      const count = gamesList.filter(g => g.playerId === playerId).length;
-      if (count === 0) {
-        showToast('Партий нет', `У игрока «${pName}» нет записанных игр.`, 'slate', 'ℹ️');
-        return;
-      }
-      const ok = await confirmAction(
-        'Удалить все партии игрока?',
-        `Точно вы хотите удалить эти данные? Все записи о победах и партиях игрока «${pName}» (${count}) будут удалены без возможности восстановления.`,
-        'Да, удалить'
-      );
-      if (!ok) return;
-      await deletePlayerGames(playerId);
-      showToast('Партии удалены', `Очищено записей: ${count}`, 'slate', '🧹');
-    }
-
-    async function confirmAndDeletePlayer(playerId) {
-      if (!playerId) return;
-      const p = playersMap.get(playerId);
-      const pName = p ? p.name : playerId;
-      const gamesCount = gamesList.filter(g => g.playerId === playerId).length;
-      const photosCount = photosList.filter(ph => ph.authorId === playerId).length;
-      const isMe = playerId === currentPlayerId;
-      const extraParts = [];
-      if (gamesCount > 0) extraParts.push(`партий: ${gamesCount}`);
-      if (photosCount > 0) extraParts.push(`фото: ${photosCount}`);
-      const extraText = extraParts.length > 0 ? ` Вместе с ним удалятся его данные (${extraParts.join(', ')}).` : '';
-      const selfText = isMe ? ' Вы выйдете из текущего аккаунта.' : '';
-      const ok = await confirmAction(
-        `Удалить профиль «${pName}»?`,
-        `Точно вы хотите удалить эти данные? Профиль игрока «${pName}» будет удалён без возможности восстановления.${extraText}${selfText}`,
-        'Да, удалить профиль'
-      );
-      if (!ok) return;
-      await deletePlayerProfile(playerId);
-      showToast('Профиль удалён', `Игрок «${pName}» удалён`, 'slate', '🗑️');
-    }
-
-    async function confirmAndClearAllGames() {
-      if (gamesList.length === 0) {
-        showToast('Нечего удалять', 'Список партий уже пуст.', 'slate', 'ℹ️');
-        return;
-      }
-      const count = gamesList.length;
-      const ok = await confirmAction(
-        'Удалить все партии?',
-        `Точно вы хотите удалить эти данные? Все записи о победах и партиях (${count}) будут удалены у всех игроков. Профили и фото останутся.`,
-        'Да, удалить все'
-      );
-      if (!ok) return;
-      await deleteAllGames();
-      showToast('Все партии удалены', `Очищено записей: ${count}`, 'slate', '🧹');
-    }
-
-    async function confirmAndClearAllProfiles() {
-      if (playersMap.size === 0 && gamesList.length === 0 && photosList.length === 0) {
-        showToast('База уже пуста', '', 'slate', 'ℹ️');
-        return;
-      }
-      const pCount = playersMap.size;
-      const gCount = gamesList.length;
-      const phCount = photosList.length;
-      const ok = await confirmAction(
-        'Удалить все профили игроков?',
-        `Точно вы хотите удалить эти данные? Все профили (${pCount}), партии (${gCount}) и фото (${phCount}) будут полностью удалены без возможности восстановления.`,
-        'Да, удалить всё'
-      );
-      if (!ok) return;
-      await deleteAllProfiles();
-      showToast('Все профили удалены', 'База полностью очищена', 'slate', '🗑️');
-    }
-
     async function addPhotoRecord(photoData) {
       const rec = { id: makeUid('photo'), ...photoData, createdAt: photoData.createdAt || Date.now(), updatedAt: Date.now() };
       unmarkDeletedId(rec.id);
@@ -1958,22 +1759,13 @@
           chipsBox.innerHTML = ranked.map(st => {
             const av = st.player.avatar || '♠';
             const col = st.player.color || '#22c58b';
-            return `<div class="inline-flex items-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition overflow-hidden">
-              <button type="button" data-login-name="${escapeHtml(st.player.name)}" class="quick-login-chip inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 text-xs font-bold text-white transition">
-                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px]" style="background:${escapeHtml(col)}30;color:${escapeHtml(col)}">${escapeHtml(av)}</span>
-                <span>${escapeHtml(st.player.name)}</span>
-              </button>
-              <button type="button" data-del-player="${escapeHtml(st.id)}" title="Удалить профиль" class="del-player-btn pr-2.5 pl-1 py-1.5 text-[11px] text-slate-400 hover:text-rose-300 transition">✕</button>
-            </div>`;
+            return `<button type="button" data-login-name="${escapeHtml(st.player.name)}" class="quick-login-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-white transition">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px]" style="background:${escapeHtml(col)}30;color:${escapeHtml(col)}">${escapeHtml(av)}</span>
+              <span>${escapeHtml(st.player.name)}</span>
+            </button>`;
           }).join('');
           chipsBox.querySelectorAll('.quick-login-chip').forEach(btn => {
             btn.addEventListener('click', () => loginAs(btn.dataset.loginName));
-          });
-          chipsBox.querySelectorAll('.del-player-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              confirmAndDeletePlayer(btn.dataset.delPlayer);
-            });
           });
         } else {
           quickSec.classList.add('hidden');
@@ -2022,9 +1814,7 @@
 
       const listEl = document.getElementById('myHistoryList');
       const sortBtn = document.getElementById('myHistorySortBtn');
-      const clearBtn = document.getElementById('clearMyGamesBtn');
       if (sortBtn) sortBtn.textContent = myHistorySort === 'desc' ? '↓ Сначала новые' : '↑ Сначала старые';
-      if (clearBtn) clearBtn.classList.toggle('hidden', st.gamesArr.length === 0);
 
       if (st.gamesArr.length === 0) {
         listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Пока нет записанных партий</div>`;
@@ -2050,7 +1840,12 @@
       }).join('');
 
       listEl.querySelectorAll('.del-game-btn').forEach(btn => {
-        btn.addEventListener('click', () => confirmAndDeleteGame(btn.dataset.delGame));
+        btn.addEventListener('click', async () => {
+          const ok = await confirmAction('Удалить партию?', 'Запись пропадёт из твоей статистики и общей таблицы.', 'Удалить');
+          if (!ok) return;
+          await deleteGameRecord(btn.dataset.delGame);
+          showToast('Партия удалена', '', 'slate', '🗑️');
+        });
       });
     }
 
@@ -2101,7 +1896,7 @@
 
       const tbody = document.getElementById('leaderboardBody');
       if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500 text-sm">Нет данных</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500 text-sm">Нет данных</td></tr>`;
       } else {
         tbody.innerHTML = sorted.map((st, idx) => {
           const col = st.player.color || '#22c58b';
@@ -2124,9 +1919,6 @@
               <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.winrate}%</td>
               <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.games > 0 ? formatRub(st.bestGame, true) : '—'}</td>
               <td class="py-3 px-3"><div class="flex items-center gap-1">${preview}<span class="text-[11px] text-slate-400 font-mono ml-1">${st.unlockedCount}/${st.achievements.length}</span></div></td>
-              <td class="py-3 px-3 text-right">
-                <button type="button" data-del-player="${escapeHtml(st.id)}" title="Удалить профиль" class="del-player-btn w-8 h-8 rounded-xl bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-sm inline-flex items-center justify-center transition">🗑</button>
-              </td>
             </tr>
           `;
         }).join('');
@@ -2134,12 +1926,6 @@
 
       document.querySelectorAll('.open-profile-trigger').forEach(el => {
         el.addEventListener('click', () => openProfile(el.dataset.openProfile));
-      });
-      tbody.querySelectorAll('.del-player-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          confirmAndDeletePlayer(btn.dataset.delPlayer);
-        });
       });
 
       const feedEl = document.getElementById('clubFeedList');
@@ -2159,16 +1945,10 @@
                   <div class="text-[11px] text-slate-400 font-mono tabular-nums">${escapeHtml(formatDateRu(s.date))} • ${formatNum(s.buyIn)} → ${formatNum(s.cashOut)} ₽</div>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="font-mono font-extrabold text-sm tabular-nums ${profit > 0 ? 'text-emerald-300' : profit < 0 ? 'text-rose-300' : 'text-slate-300'}">${formatRub(profit, true)}</span>
-                <button data-del-game="${escapeHtml(s.id)}" type="button" title="Удалить запись о партии" class="del-game-btn w-7 h-7 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-xs transition">✕</button>
-              </div>
+              <span class="font-mono font-extrabold text-sm tabular-nums shrink-0 ${profit > 0 ? 'text-emerald-300' : profit < 0 ? 'text-rose-300' : 'text-slate-300'}">${formatRub(profit, true)}</span>
             </div>
           `;
         }).join('');
-        feedEl.querySelectorAll('.del-game-btn').forEach(btn => {
-          btn.addEventListener('click', () => confirmAndDeleteGame(btn.dataset.delGame));
-        });
       }
     }
 
@@ -2339,7 +2119,7 @@
       scopeEl.querySelectorAll('.del-photo-btn').forEach(btn => {
         btn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          const ok = await confirmAction('Удалить фото?', 'Точно вы хотите удалить эти данные? Публикация будет удалена из «Ленты фото».', 'Да, удалить');
+          const ok = await confirmAction('Удалить фото?', 'Публикация будет удалена из «Ленты фото».', 'Удалить');
           if (!ok) return;
           await deletePhotoRecord(btn.dataset.delPhoto);
           showToast('Фото удалено', '', 'slate', '🗑️');
@@ -2463,9 +2243,6 @@
       document.getElementById('profileRankBadge').textContent = getPlayerTitle(st.games, st.net);
       document.getElementById('profileMeta').textContent = `Место: ${st.games > 0 ? '#' + st.rank : '—'} • Ачивок: ${st.unlockedCount}/${st.achievements.length} • Фото: ${st.photosCount}`;
 
-      const clearGamesBtn = document.getElementById('profileClearGamesBtn');
-      if (clearGamesBtn) clearGamesBtn.classList.toggle('hidden', st.gamesArr.length === 0);
-
       const isOwn = st.id === currentPlayerId;
       const cust = document.getElementById('profileCustomizePanel');
       cust.classList.toggle('hidden', !isOwn);
@@ -2493,18 +2270,12 @@
         ? `<div class="text-xs text-slate-500 py-6 text-center">Партий пока нет</div>`
         : [...st.gamesArr].reverse().map(s => {
             const p = (Number(s.cashOut) || 0) - (Number(s.buyIn) || 0);
-            return `<div class="glass-soft rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-              <span class="font-mono text-slate-400 shrink-0">${escapeHtml(formatDateRu(s.date))}</span>
-              <span class="font-mono text-slate-300 truncate">${formatNum(s.buyIn)} → ${formatNum(s.cashOut)} ₽</span>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="font-mono font-bold ${p >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatRub(p, true)}</span>
-                <button data-del-game="${escapeHtml(s.id)}" type="button" title="Удалить запись" class="del-game-btn w-6 h-6 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-[11px] transition">✕</button>
-              </div>
+            return `<div class="glass-soft rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+              <span class="font-mono text-slate-400">${escapeHtml(formatDateRu(s.date))}</span>
+              <span class="font-mono text-slate-300">${formatNum(s.buyIn)} → ${formatNum(s.cashOut)} ₽</span>
+              <span class="font-mono font-bold ${p >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${formatRub(p, true)}</span>
             </div>`;
           }).join('');
-      hist.querySelectorAll('.del-game-btn').forEach(btn => {
-        btn.addEventListener('click', () => confirmAndDeleteGame(btn.dataset.delGame));
-      });
 
       const unlocked = st.achievements.filter(a => a.unlocked);
       const bg = document.getElementById('profileBadgesGrid');
@@ -2534,16 +2305,6 @@
     /* =========================================================================
        NAVIGATION & INSTANT UNBLOCKING LOGIN
     ========================================================================= */
-    function resetToLoginScreen() {
-      safeLsRemove(LS_LAST_LOGIN);
-      currentPlayerId = null;
-      viewedProfileId = null;
-      document.getElementById('appShell')?.classList.add('hidden');
-      document.getElementById('loginScreen')?.classList.remove('hidden');
-      const li = document.getElementById('loginInput');
-      if (li) li.value = '';
-    }
-
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
@@ -2587,7 +2348,6 @@
       if (errEl) errEl.classList.add('hidden');
 
       if (!playersMap.has(id)) {
-        unmarkDeletedId(id);
         const color = ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)];
         const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
         playersMap.set(id, { id, name: cleanName, avatar, color, createdAt: Date.now(), updatedAt: Date.now(), isDemo: false });
@@ -2649,7 +2409,6 @@
         { id: 'demo_olga',   name: 'Ольга',  avatar: '🍀', color: '#f472b6', isDemo: true, createdAt: Date.now() - 60000 },
       ];
       demoPlayers.forEach(p => {
-        unmarkDeletedId(p.id);
         if (!playersMap.has(p.id)) playersMap.set(p.id, { ...p, updatedAt: Date.now() });
       });
 
@@ -2725,30 +2484,18 @@
     }
 
     async function clearDemoData() {
-      const ok = await confirmAction('Удалить демо-данные?', 'Точно вы хотите удалить эти данные? Удалятся только демо-записи. Твои реальные игры и фото останутся.', 'Удалить демо');
+      const ok = await confirmAction('Удалить демо-данные?', 'Удалятся только демо-записи. Твои реальные игры и фото останутся.', 'Удалить демо');
       if (!ok) return;
-      let currentWasDemo = false;
       gamesList.forEach(g => { if (g.isDemo) markDeletedId(g.id); });
       photosList.forEach(p => { if (p.isDemo) markDeletedId(p.id); });
       Array.from(playersMap.keys()).forEach(id => {
         if (playersMap.get(id)?.isDemo) {
-          if (id === currentPlayerId) currentWasDemo = true;
           markDeletedId(id);
           playersMap.delete(id);
-          if (seenAchievements[id]) {
-            delete seenAchievements[id];
-            saveSeenAchievements();
-          }
         }
       });
       gamesList = gamesList.filter(g => !g.isDemo);
       photosList = photosList.filter(p => !p.isDemo);
-      if (currentWasDemo) {
-        resetToLoginScreen();
-      } else if (viewedProfileId && !playersMap.has(viewedProfileId)) {
-        viewedProfileId = null;
-        switchTab('rating');
-      }
       await syncClubState({ quietError: true });
       showToast('Демо-данные удалены', '', 'slate', '🧹');
     }
@@ -2793,24 +2540,17 @@
         if (!ok) return;
 
         data.players.forEach(p => {
-          if (p && p.id && p.name) {
-            unmarkDeletedId(p.id);
-            playersMap.set(p.id, p);
-          }
+          if (p && p.id && p.name) playersMap.set(p.id, p);
         });
         data.games.forEach(g => {
           if (g && g.playerId) {
-            const gid = g.id || makeUid('game');
-            unmarkDeletedId(gid);
-            gamesList.push({ ...g, id: gid });
+            gamesList.push({ ...g, id: g.id || makeUid('game') });
           }
         });
         if (Array.isArray(data.photos)) {
           data.photos.forEach(ph => {
             if (ph && ph.imageDataUrl) {
-              const phid = ph.id || makeUid('photo');
-              unmarkDeletedId(phid);
-              photosList.push({ ...ph, id: phid });
+              photosList.push({ ...ph, id: ph.id || makeUid('photo') });
             }
           });
         }
@@ -2835,7 +2575,11 @@
       });
 
       document.getElementById('logoutBtn')?.addEventListener('click', () => {
-        resetToLoginScreen();
+        safeLsRemove(LS_LAST_LOGIN);
+        currentPlayerId = null;
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('loginInput').value = '';
         renderAll();
       });
 
@@ -2853,15 +2597,6 @@
         });
       });
       document.getElementById('backFromProfileBtn')?.addEventListener('click', () => switchTab('rating'));
-      document.getElementById('profileClearGamesBtn')?.addEventListener('click', () => {
-        if (viewedProfileId) confirmAndDeletePlayerGames(viewedProfileId);
-      });
-      document.getElementById('profileDeleteBtn')?.addEventListener('click', () => {
-        if (viewedProfileId) confirmAndDeletePlayer(viewedProfileId);
-      });
-      document.getElementById('clearMyGamesBtn')?.addEventListener('click', () => {
-        if (currentPlayerId) confirmAndDeletePlayerGames(currentPlayerId);
-      });
 
       if (typeof document !== 'undefined') {
         document.addEventListener('visibilitychange', () => {
@@ -2897,8 +2632,6 @@
       document.getElementById('modalLoadDemoBtn')?.addEventListener('click', () => { closeDataModal(); loadDemoData(false); });
       document.getElementById('clearDemoBtn')?.addEventListener('click', clearDemoData);
       document.getElementById('modalClearDemoBtn')?.addEventListener('click', async () => { closeDataModal(); await clearDemoData(); });
-      document.getElementById('modalClearAllGamesBtn')?.addEventListener('click', async () => { closeDataModal(); await confirmAndClearAllGames(); });
-      document.getElementById('modalClearAllPlayersBtn')?.addEventListener('click', async () => { closeDataModal(); await confirmAndClearAllProfiles(); });
 
       document.getElementById('exportJsonBtn')?.addEventListener('click', exportAllJson);
       document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
@@ -3136,8 +2869,6 @@
         updateLightboxContent();
       });
       window.addEventListener('keydown', (e) => {
-        const confirmOpen = !document.getElementById('confirmModal')?.classList.contains('hidden');
-        if (confirmOpen) return;
         const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
         if (!lbOpen) return;
         if (e.key === 'Escape') closeLightbox();
