@@ -541,7 +541,7 @@
             </div>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[660px]">
+            <table class="w-full text-left border-collapse min-w-[700px]">
               <thead>
                 <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                   <th class="py-2.5 px-3">Место</th>
@@ -551,6 +551,7 @@
                   <th class="py-2.5 px-3 text-right">Винрейт</th>
                   <th class="py-2.5 px-3 text-right">Лучшая</th>
                   <th class="py-2.5 px-3">Ачивки</th>
+                  <th class="py-2.5 px-2 text-right w-10"></th>
                 </tr>
               </thead>
               <tbody id="leaderboardBody" class="divide-y divide-white/5 text-sm"></tbody>
@@ -688,9 +689,14 @@
 
       <!-- TAB 5: PROFILE -->
       <section id="tab-profile" class="tab-panel hidden space-y-5">
-        <button id="backFromProfileBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
-          ← Назад к рейтингу
-        </button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="backFromProfileBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
+            ← Назад к рейтингу
+          </button>
+          <button id="deleteProfilePlayerBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-xs font-bold text-rose-200 transition">
+            🗑️ Удалить игрока
+          </button>
+        </div>
 
         <div class="glass rounded-3xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-4">
@@ -834,7 +840,7 @@
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
       }[c]));
     }
 
@@ -1042,13 +1048,73 @@
       safeLsSet(LS_SEEN_ACH, JSON.stringify(seenAchievements));
     }
 
+    function snapshotUnlockedAchievements() {
+      const { byPlayer } = computeAllStats();
+      const snap = new Map();
+      byPlayer.forEach((st, pid) => {
+        snap.set(pid, st.achievements.filter(a => a.unlocked));
+      });
+      return snap;
+    }
+
+    function syncAllSeenAchievements() {
+      const { byPlayer } = computeAllStats();
+      let changed = false;
+      byPlayer.forEach((st, pid) => {
+        const unlockedIds = st.achievements.filter(a => a.unlocked).map(a => a.id);
+        const prev = Array.isArray(seenAchievements[pid]) ? seenAchievements[pid] : [];
+        const next = prev.filter(id => unlockedIds.includes(id));
+        if (next.length !== prev.length) {
+          seenAchievements[pid] = next;
+          changed = true;
+        }
+      });
+      for (const pid of Object.keys(seenAchievements)) {
+        if (!playersMap.has(pid)) {
+          delete seenAchievements[pid];
+          changed = true;
+        }
+      }
+      if (changed) saveSeenAchievements();
+    }
+
+    function handleAchievementRevocations(prevSnap, targetPlayerId = null) {
+      const { byPlayer } = computeAllStats();
+      let changed = false;
+      const revokedForTarget = [];
+
+      byPlayer.forEach((st, pid) => {
+        const unlockedIds = st.achievements.filter(a => a.unlocked).map(a => a.id);
+        const unlockedSet = new Set(unlockedIds);
+        const prevUnlockedList = prevSnap.get(pid) || [];
+        const lostList = prevUnlockedList.filter(a => !unlockedSet.has(a.id));
+
+        if (pid === targetPlayerId && lostList.length > 0) {
+          revokedForTarget.push(...lostList);
+        }
+
+        const prevSeen = Array.isArray(seenAchievements[pid]) ? seenAchievements[pid] : [];
+        const nextSeen = prevSeen.filter(id => unlockedSet.has(id));
+        if (nextSeen.length !== prevSeen.length) {
+          seenAchievements[pid] = nextSeen;
+          changed = true;
+        }
+      });
+
+      if (changed) saveSeenAchievements();
+
+      if (revokedForTarget.length > 0) {
+        const names = revokedForTarget.map(a => `${a.icon} ${a.title}`).join(', ');
+        showToast(`Отозваны ачивки (${revokedForTarget.length})`, names, 'coral', '↩️');
+      }
+    }
+
     function markCurrentAchievementsSeen(playerId) {
       if (!playerId) return;
       const { byPlayer } = computeAllStats();
       const st = byPlayer.get(playerId);
       if (!st) return;
-      const unlockedIds = st.achievements.filter(a => a.unlocked).map(a => a.id);
-      seenAchievements[playerId] = Array.from(new Set([...(seenAchievements[playerId] || []), ...unlockedIds]));
+      seenAchievements[playerId] = st.achievements.filter(a => a.unlocked).map(a => a.id);
       saveSeenAchievements();
     }
 
@@ -1057,14 +1123,19 @@
       const { byPlayer } = computeAllStats();
       const st = byPlayer.get(playerId);
       if (!st) return;
-      const seen = new Set(seenAchievements[playerId] || []);
-      const newly = st.achievements.filter(a => a.unlocked && !seen.has(a.id));
+      const unlockedList = st.achievements.filter(a => a.unlocked);
+      const unlockedSet = new Set(unlockedList.map(a => a.id));
+      const seen = new Set((seenAchievements[playerId] || []).filter(id => unlockedSet.has(id)));
+      const newly = unlockedList.filter(a => !seen.has(a.id));
       if (newly.length > 0) {
         newly.forEach(a => seen.add(a.id));
         seenAchievements[playerId] = Array.from(seen);
         saveSeenAchievements();
         const names = newly.map(a => `${a.icon} ${a.title}`).join(', ');
         showToast(`Новые ачивки (${newly.length})!`, names, 'gold', '🏆');
+      } else {
+        seenAchievements[playerId] = Array.from(seen);
+        saveSeenAchievements();
       }
     }
 
@@ -1204,6 +1275,7 @@
         'photo'
       );
 
+      syncAllSeenAchievements();
       saveLocalData();
     }
 
@@ -1359,6 +1431,79 @@
       return await syncClubState();
     }
 
+    async function deletePlayerRecord(playerId) {
+      if (!playerId) return;
+      const prevSnap = snapshotUnlockedAchievements();
+
+      markDeletedId(playerId);
+      playersMap.delete(playerId);
+
+      gamesList.forEach(g => {
+        if (g.playerId === playerId) markDeletedId(g.id);
+      });
+      gamesList = gamesList.filter(g => g.playerId !== playerId);
+
+      photosList.forEach(ph => {
+        if (ph.authorId === playerId) markDeletedId(ph.id);
+      });
+      photosList = photosList.filter(ph => ph.authorId !== playerId).map(ph => {
+        if (!ph.reactions) return ph;
+        const cleanedRx = {};
+        let touched = false;
+        for (const emoji of REACTION_EMOJIS) {
+          const arr = Array.isArray(ph.reactions[emoji]) ? ph.reactions[emoji] : [];
+          const next = arr.filter(id => id !== playerId);
+          if (next.length !== arr.length) touched = true;
+          cleanedRx[emoji] = next;
+        }
+        return touched ? { ...ph, reactions: cleanedRx, updatedAt: Date.now() } : ph;
+      });
+
+      delete seenAchievements[playerId];
+      saveSeenAchievements();
+
+      if (viewedProfileId === playerId) {
+        viewedProfileId = null;
+        if (activeTab === 'profile') activeTab = 'rating';
+      }
+
+      if (currentPlayerId === playerId) {
+        safeLsRemove(LS_LAST_LOGIN);
+        currentPlayerId = null;
+        document.getElementById('appShell')?.classList.add('hidden');
+        document.getElementById('loginScreen')?.classList.remove('hidden');
+        const li = document.getElementById('loginInput');
+        if (li) li.value = '';
+      } else {
+        handleAchievementRevocations(prevSnap, currentPlayerId);
+      }
+
+      if (activeTab === 'rating') {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-rating')?.classList.remove('hidden');
+      }
+
+      return await syncClubState();
+    }
+
+    async function handleDeletePlayer(playerId) {
+      const p = playersMap.get(playerId);
+      const name = p ? p.name : playerId;
+      const gCount = gamesList.filter(g => g.playerId === playerId).length;
+      const phCount = photosList.filter(ph => ph.authorId === playerId).length;
+      const isSelf = playerId === currentPlayerId;
+
+      const msg = isSelf
+        ? `Удалить свой профиль «${name}»? Вместе с ним удалятся все твои партии (${gCount}) и фото (${phCount}).`
+        : `Удалить игрока «${name}»? Вместе с ним удалятся все его партии (${gCount}) и фото (${phCount}). Это действие нельзя отменить.`;
+
+      const ok = await confirmAction(`Удалить игрока «${name}»?`, msg, 'Удалить игрока');
+      if (!ok) return;
+
+      await deletePlayerRecord(playerId);
+      showToast('Игрок удалён', `${name} убран из клуба`, 'slate', '🗑️');
+    }
+
     async function addGameRecord(gameData) {
       const rec = { id: makeUid('game'), ...gameData, createdAt: gameData.createdAt || Date.now(), updatedAt: Date.now() };
       unmarkDeletedId(rec.id);
@@ -1368,8 +1513,14 @@
     }
 
     async function deleteGameRecord(gameId) {
+      const targetGame = gamesList.find(g => g.id === gameId);
+      const ownerId = targetGame ? targetGame.playerId : currentPlayerId;
+      const prevSnap = snapshotUnlockedAchievements();
+
       markDeletedId(gameId);
       gamesList = gamesList.filter(g => g.id !== gameId);
+
+      handleAchievementRevocations(prevSnap, ownerId);
       return await syncClubState();
     }
 
@@ -1390,8 +1541,14 @@
     }
 
     async function deletePhotoRecord(photoId) {
+      const targetPhoto = photosList.find(p => p.id === photoId);
+      const ownerId = targetPhoto ? targetPhoto.authorId : currentPlayerId;
+      const prevSnap = snapshotUnlockedAchievements();
+
       markDeletedId(photoId);
       photosList = photosList.filter(p => p.id !== photoId);
+
+      handleAchievementRevocations(prevSnap, ownerId);
       return await syncClubState();
     }
 
@@ -1841,10 +1998,10 @@
 
       listEl.querySelectorAll('.del-game-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          const ok = await confirmAction('Удалить партию?', 'Запись пропадёт из твоей статистики и общей таблицы.', 'Удалить');
+          const ok = await confirmAction('Удалить партию?', 'Запись пропадёт из статистики и общей таблицы, а связанные ачивки будут пересчитаны.', 'Удалить');
           if (!ok) return;
           await deleteGameRecord(btn.dataset.delGame);
-          showToast('Партия удалена', '', 'slate', '🗑️');
+          showToast('Партия удалена', 'Статистика и ачивки пересчитаны', 'slate', '🗑️');
         });
       });
     }
@@ -1896,7 +2053,7 @@
 
       const tbody = document.getElementById('leaderboardBody');
       if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500 text-sm">Нет данных</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500 text-sm">Нет данных</td></tr>`;
       } else {
         tbody.innerHTML = sorted.map((st, idx) => {
           const col = st.player.color || '#22c58b';
@@ -1919,6 +2076,9 @@
               <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.winrate}%</td>
               <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${st.games > 0 ? formatRub(st.bestGame, true) : '—'}</td>
               <td class="py-3 px-3"><div class="flex items-center gap-1">${preview}<span class="text-[11px] text-slate-400 font-mono ml-1">${st.unlockedCount}/${st.achievements.length}</span></div></td>
+              <td class="py-3 px-2 text-right">
+                <button type="button" data-del-player="${escapeHtml(st.id)}" title="Удалить игрока" class="del-player-btn w-7 h-7 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-400 hover:text-rose-300 text-xs transition inline-flex items-center justify-center">🗑️</button>
+              </td>
             </tr>
           `;
         }).join('');
@@ -1926,6 +2086,12 @@
 
       document.querySelectorAll('.open-profile-trigger').forEach(el => {
         el.addEventListener('click', () => openProfile(el.dataset.openProfile));
+      });
+      tbody.querySelectorAll('.del-player-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleDeletePlayer(btn.dataset.delPlayer);
+        });
       });
 
       const feedEl = document.getElementById('clubFeedList');
@@ -2119,7 +2285,7 @@
       scopeEl.querySelectorAll('.del-photo-btn').forEach(btn => {
         btn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          const ok = await confirmAction('Удалить фото?', 'Публикация будет удалена из «Ленты фото».', 'Удалить');
+          const ok = await confirmAction('Удалить фото?', 'Публикация будет удалена из «Ленты фото», а связанные ачивки будут пересчитаны.', 'Удалить');
           if (!ok) return;
           await deletePhotoRecord(btn.dataset.delPhoto);
           showToast('Фото удалено', '', 'slate', '🗑️');
@@ -2486,16 +2652,19 @@
     async function clearDemoData() {
       const ok = await confirmAction('Удалить демо-данные?', 'Удалятся только демо-записи. Твои реальные игры и фото останутся.', 'Удалить демо');
       if (!ok) return;
+      const prevSnap = snapshotUnlockedAchievements();
       gamesList.forEach(g => { if (g.isDemo) markDeletedId(g.id); });
       photosList.forEach(p => { if (p.isDemo) markDeletedId(p.id); });
       Array.from(playersMap.keys()).forEach(id => {
         if (playersMap.get(id)?.isDemo) {
           markDeletedId(id);
           playersMap.delete(id);
+          delete seenAchievements[id];
         }
       });
       gamesList = gamesList.filter(g => !g.isDemo);
       photosList = photosList.filter(p => !p.isDemo);
+      handleAchievementRevocations(prevSnap, currentPlayerId);
       await syncClubState({ quietError: true });
       showToast('Демо-данные удалены', '', 'slate', '🧹');
     }
@@ -2597,6 +2766,9 @@
         });
       });
       document.getElementById('backFromProfileBtn')?.addEventListener('click', () => switchTab('rating'));
+      document.getElementById('deleteProfilePlayerBtn')?.addEventListener('click', () => {
+        if (viewedProfileId) handleDeletePlayer(viewedProfileId);
+      });
 
       if (typeof document !== 'undefined') {
         document.addEventListener('visibilitychange', () => {
